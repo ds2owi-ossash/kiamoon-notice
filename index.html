@@ -311,7 +311,11 @@
       color: var(--danger-text);
       line-height: 1.4;
     }
+    .gate-field { margin-bottom: 12px; }
+    .gate-field:last-of-type { margin-bottom: 0; }
+    .gate-field .field-input { width: 100%; }
     .gate-btn { margin-top: 14px; width: 100%; height: 48px; font-size: 15.5px; }
+    .gate-cancel { margin-top: 8px; width: 100%; height: 44px; }
     .gate-foot {
       margin: 16px 0 0;
       font-size: 11.5px;
@@ -375,6 +379,32 @@
       white-space: nowrap;
     }
     .top-actions { display: flex; align-items: center; gap: 6px; }
+    .user-pill {
+      flex: 0 1 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 124px;
+      height: 40px;
+      padding: 0 11px 0 9px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+    .user-pill:hover { background: var(--surface-2); }
+    .user-pill:active { transform: scale(0.96); }
+    .user-pill-icon { flex: none; font-size: 14px; line-height: 1; }
+    .user-pill-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .urgent-btn {
       background: var(--danger-soft);
       border-color: transparent;
@@ -975,6 +1005,93 @@
     }
     textarea.field-input { min-height: 132px; resize: vertical; }
     .field-hint { margin: 6px 2px 0; font-size: 11.5px; color: var(--faint); line-height: 1.45; }
+    .field-opt { font-weight: 600; color: var(--faint); }
+
+    /* 제목 빠른 선택 */
+    .title-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 8px;
+    }
+    .quick-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--field-bg);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .quick-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .quick-chip:active { transform: scale(0.97); }
+    .quick-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+      font-weight: 750;
+    }
+    .quick-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* 요약: 일자 · 시간 · 장소 */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 10px;
+    }
+    .summary-cell { min-width: 0; }
+    .summary-cell-wide { grid-column: 1 / -1; }
+    .summary-label {
+      display: block;
+      margin: 0 0 5px 2px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .summary-input { min-height: 46px; }
+    .summary-preview {
+      margin: 8px 2px 0;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .author-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .author-badge-icon { flex: none; font-size: 15px; line-height: 1; }
+    .author-badge-name { min-width: 0; overflow-wrap: anywhere; }
+    .author-badge-note {
+      margin-left: auto;
+      flex: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--faint);
+      white-space: nowrap;
+    }
 
     .segmented {
       display: flex;
@@ -1153,6 +1270,49 @@
     .pin-error { margin: 10px 0 0; }
     .pin-modal.shake { animation: shake 0.34s ease; }
 
+    /* ---------- 내 정보 ---------- */
+    .overlay-profile { z-index: 65; }
+    .profile-modal { max-width: 420px; }
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--field-bg);
+    }
+    .profile-avatar {
+      flex: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .profile-info { min-width: 0; }
+    .profile-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .profile-emp { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .profile-desc {
+      margin: 12px 2px 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .profile-foot { flex-wrap: wrap; }
+    .profile-foot .btn { flex: 1 1 auto; }
+    .profile-foot .btn.danger-ghost { flex: 0 0 auto; }
+
     /* ---------- 사진 확대(라이트박스) ---------- */
     .overlay-lightbox {
       background: rgba(0, 0, 0, 0.93);
@@ -1251,9 +1411,18 @@
       }
       .detail-foot .btn.danger-ghost { flex: 0 0 auto; }
     }
-    @media (max-width: 380px) {
+    @media (max-width: 520px) {
       .brand-sub { display: none; }
+      .topbar-inner { padding: 8px 12px; gap: 6px; }
+      .top-actions { gap: 4px; }
+      .top-actions .icon-btn { width: 36px; height: 36px; border-radius: 11px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
+      .brand-title { font-size: 17px; }
+      .user-pill { max-width: 88px; height: 36px; padding: 0 8px; font-size: 12.5px; }
+    }
+    @media (max-width: 380px) {
       .card-thumb { width: 64px; height: 64px; }
+      .user-pill { max-width: 76px; padding: 0 7px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1266,25 +1435,39 @@
 <body>
 
   <!-- ============================================================
-       입장 게이트 (회사 코드)
+       입장 게이트 (회사 코드 + 사번 + 이름)
        ============================================================ -->
   <section id="gate" class="gate" aria-labelledby="gateTitle">
     <div id="gateCard" class="gate-card">
       <div class="gate-mark" aria-hidden="true">📢</div>
       <h1 id="gateTitle" class="gate-title">Kiamoon</h1>
-      <p class="gate-sub">우리 회사 공지 · 회의록</p>
+      <p id="gateSub" class="gate-sub">우리 회사 공지 · 회의록</p>
       <form id="gateForm" class="gate-form" novalidate>
-        <label class="gate-label" for="gateInput">회사 코드</label>
-        <div class="gate-input-wrap">
-          <input id="gateInput" class="field-input" type="password" inputmode="text"
-                 autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
-                 enterkeyhint="go" placeholder="회사 코드를 입력하세요" />
-          <button id="gateEye" class="gate-eye" type="button" aria-label="회사 코드 보기">👁</button>
+        <div class="gate-field">
+          <label class="gate-label" for="gateInput">회사 코드</label>
+          <div class="gate-input-wrap">
+            <input id="gateInput" class="field-input" type="password" inputmode="text"
+                   autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+                   enterkeyhint="next" placeholder="회사 코드를 입력하세요" />
+            <button id="gateEye" class="gate-eye" type="button" aria-label="회사 코드 보기">👁</button>
+          </div>
+        </div>
+        <div class="gate-field">
+          <label class="gate-label" for="gateEmpId">사번</label>
+          <input id="gateEmpId" class="field-input" type="text" maxlength="20" inputmode="numeric"
+                 autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                 enterkeyhint="next" placeholder="사번을 입력하세요 (예: 1234567)" />
+        </div>
+        <div class="gate-field">
+          <label class="gate-label" for="gateName">이름</label>
+          <input id="gateName" class="field-input" type="text" maxlength="20"
+                 autocomplete="name" enterkeyhint="go" placeholder="이름을 입력하세요 (예: 홍길동)" />
         </div>
         <p id="gateError" class="gate-error" role="alert" hidden></p>
-        <button type="submit" class="btn primary gate-btn">입장하기</button>
+        <button id="gateSubmit" type="submit" class="btn primary gate-btn">입장하기</button>
+        <button id="gateCancel" class="btn gate-cancel" type="button" hidden>취소</button>
       </form>
-      <p class="gate-foot">회사 코드를 아시는 분만 이용할 수 있습니다.<br />한 번 입력하면 이 기기에서는 기억해요.</p>
+      <p class="gate-foot">회사 코드를 아시는 분만 이용할 수 있습니다.<br />한 번 입력하면 이 기기에서 기억해요.<br />사번은 이 기기에만 저장되고, 공지에는 이름만 표시돼요.</p>
     </div>
   </section>
 
@@ -1302,6 +1485,9 @@
           </div>
         </div>
         <div class="top-actions">
+          <button id="userBtn" class="user-pill" type="button" aria-label="내 정보 · 변경" title="내 정보 · 변경">
+            <span class="user-pill-icon" aria-hidden="true">👤</span><span id="userPillName" class="user-pill-name"></span>
+          </button>
           <button id="urgentBtn" class="icon-btn urgent-btn" type="button" aria-label="긴급 공지 다시 보기" title="긴급 공지 다시 보기" hidden>
             <span aria-hidden="true">🚨</span><span id="urgentCount" class="dot-count">0</span>
           </button>
@@ -1405,14 +1591,31 @@
       <form id="composeForm" class="compose-form" novalidate>
         <div id="composeFields" class="modal-body">
           <div class="field">
-            <label class="field-label" for="inputAuthor">작성자</label>
-            <input id="inputAuthor" class="field-input" type="text" maxlength="20"
-                   autocomplete="name" placeholder="예: 홍길동 (비우면 '직원')" />
+            <span class="field-label">작성자</span>
+            <div id="composeAuthor" class="author-badge">
+              <span class="author-badge-icon" aria-hidden="true">👤</span>
+              <span id="composeAuthorName" class="author-badge-name">직원</span>
+              <span class="author-badge-note">자동 입력</span>
+            </div>
           </div>
           <div class="field">
             <label class="field-label" for="inputTitle">제목 <span class="req">*</span></label>
+            <div id="titleQuickChips" class="title-quick-chips" role="group" aria-label="제목 빠른 선택">
+              <button class="quick-chip" type="button" data-title="그룹회의" aria-pressed="false">그룹회의</button>
+              <button class="quick-chip" type="button" data-title="품질" aria-pressed="false">품질</button>
+              <button class="quick-chip" type="button" data-title="부서" aria-pressed="false">부서</button>
+              <button class="quick-chip" type="button" data-title="노동조합" aria-pressed="false">노동조합</button>
+              <button class="quick-chip" type="button" data-title="그룹장" aria-pressed="false">그룹장</button>
+              <button class="quick-chip" type="button" data-title="대의원" aria-pressed="false">대의원</button>
+              <button class="quick-chip" type="button" data-title="특근" aria-pressed="false">특근</button>
+              <button class="quick-chip" type="button" data-title="품질파트장" aria-pressed="false">품질파트장</button>
+              <button class="quick-chip" type="button" data-title="스테이션" aria-pressed="false">스테이션</button>
+              <button class="quick-chip" type="button" data-title="인사명령" aria-pressed="false">인사명령</button>
+              <button class="quick-chip" type="button" data-title="외부" aria-pressed="false">외부</button>
+            </div>
             <input id="inputTitle" class="field-input" type="text" maxlength="100"
                    placeholder="예: '27년 1월 생산특근 시행 안내" />
+            <p class="field-hint">항목을 누르면 '항목 공지'로 채워져요. 뒤에 내용을 이어 적어도 돼요.</p>
           </div>
           <div class="field">
             <span class="field-label">카테고리</span>
@@ -1430,9 +1633,24 @@
             </span>
           </label>
           <div class="field">
-            <label class="field-label" for="inputSummary">요약</label>
-            <input id="inputSummary" class="field-input" type="text" maxlength="150"
-                   placeholder="목록에 크게 보여요 (한 줄 요약)" />
+            <span class="field-label">요약 정보 <span class="field-opt">(선택)</span></span>
+            <div class="summary-grid">
+              <div class="summary-cell">
+                <label class="summary-label" for="inputDate">📅 일자</label>
+                <input id="inputDate" class="field-input summary-input" type="date" />
+              </div>
+              <div class="summary-cell">
+                <label class="summary-label" for="inputTime">⏰ 시간</label>
+                <input id="inputTime" class="field-input summary-input" type="time" />
+              </div>
+              <div class="summary-cell summary-cell-wide">
+                <label class="summary-label" for="inputPlace">📍 장소</label>
+                <input id="inputPlace" class="field-input summary-input" type="text" maxlength="60"
+                       placeholder="예: 4공장 회의실" />
+              </div>
+            </div>
+            <p id="summaryPreview" class="summary-preview" hidden></p>
+            <p class="field-hint">입력한 항목만 모아 카드에 한 줄로 보여요. 모두 비워도 괜찮아요.</p>
           </div>
           <div class="field">
             <label class="field-label" for="inputBody">본문</label>
@@ -1491,6 +1709,33 @@
   </div>
 
   <!-- ============================================================
+       내 정보 (이름·사번 변경 / 로그아웃)
+       ============================================================ -->
+  <div id="profileModal" class="overlay overlay-profile" hidden>
+    <div class="modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <div class="modal-head">
+        <h2 id="profileTitle" class="modal-title">👤 내 정보</h2>
+        <button id="profileClose" class="icon-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-card">
+          <div class="profile-avatar" aria-hidden="true">👤</div>
+          <div class="profile-info">
+            <p id="profileNameText" class="profile-name"></p>
+            <p id="profileEmpText" class="profile-emp"></p>
+          </div>
+        </div>
+        <p class="profile-desc">공지를 올리면 이 이름이 작성자로 자동으로 들어가요. 사번은 이 기기에만 저장되고 공지에는 표시되지 않아요.</p>
+      </div>
+      <div class="modal-foot profile-foot">
+        <button id="profileEditBtn" class="btn primary" type="button">정보 수정</button>
+        <button id="profileCloseBtn" class="btn" type="button">닫기</button>
+        <button id="profileLogoutBtn" class="btn danger-ghost" type="button">로그아웃</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
        사진 크게 보기
        ============================================================ -->
   <div id="lightbox" class="overlay overlay-lightbox" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
@@ -1520,11 +1765,12 @@
       var PUBLIC_URL = SUPABASE_URL + "/storage/v1/object/public/" + BUCKET_NAME + "/";
 
       var LS = {
-        gate: "kiamoon_access_v1",
+        gate: "kiamoon_access_v1",        /* 예전 버전: 회사 코드만 저장하던 키 (지금은 정리용으로만 사용) */
+        profile: "kiamoon_profile_v1",    /* { codeVersion, empId, name } */
+        lastAuthor: "kiamoon_last_author_v1", /* 예전 버전: 마지막 작성자 (정리용) */
         theme: "kiamoon_theme_v1",
         dismissed: "kiamoon_urgent_dismissed_v1",
-        cache: "kiamoon_notice_cache_v1",
-        author: "kiamoon_last_author_v1"
+        cache: "kiamoon_notice_cache_v1"
       };
 
       var CATEGORIES = ["일반", "회의록", "일정표"];
@@ -1574,7 +1820,9 @@
         deleteBusy: false,
         submitBusy: false,
         photoBusy: false,
-        pendingPhoto: null
+        pendingPhoto: null,
+        user: null,
+        gateMode: "entry"
       };
 
       var el = {};
@@ -1602,6 +1850,9 @@
       }
       function storeSet(key, value) {
         try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+      }
+      function storeRemove(key) {
+        try { localStorage.removeItem(key); return true; } catch (e) { return false; }
       }
 
       function todayStr() {
@@ -1655,6 +1906,43 @@
         return Math.max(1, Math.round(bytes / 1024)) + "KB";
       }
 
+      function formatSummaryDate(value) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || "").trim());
+        if (!m) return "";
+        var y = parseInt(m[1], 10);
+        var mo = parseInt(m[2], 10);
+        var day = parseInt(m[3], 10);
+        var dt = new Date(y, mo - 1, day);
+        if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== day) return "";
+        var weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+        return mo + "/" + day + "(" + weekdays[dt.getDay()] + ")";
+      }
+
+      function formatSummaryTime(value) {
+        var m = /^(\d{2}):(\d{2})/.exec(String(value || "").trim());
+        if (!m) return "";
+        var hh = parseInt(m[1], 10);
+        var mm = parseInt(m[2], 10);
+        if (hh > 23 || mm > 59) return "";
+        return m[1] + ":" + m[2];
+      }
+
+      function cleanPlace(value) {
+        return String(value == null ? "" : value).replace(/\s+/g, " ").trim().slice(0, 60);
+      }
+
+      function buildSummary() {
+        var parts = [];
+        var dateText = formatSummaryDate(el.inputDate ? el.inputDate.value : "");
+        if (dateText) parts.push("📅 " + dateText);
+        var timeText = formatSummaryTime(el.inputTime ? el.inputTime.value : "");
+        if (timeText) parts.push("⏰ " + timeText);
+        var placeText = cleanPlace(el.inputPlace ? el.inputPlace.value : "");
+        if (placeText) parts.push("📍 " + placeText);
+        if (!parts.length) return "";
+        return parts.join(" · ").slice(0, 150);
+      }
+
       function randomToken(len) {
         var chars = "abcdefghijklmnopqrstuvwxyz0123456789";
         var out = "";
@@ -1692,6 +1980,48 @@
         var s = String(value).replace(/\r\n?/g, "\n").trim();
         if (s.length > maxLen) s = s.slice(0, maxLen);
         return s;
+      }
+
+      function normalizeName(value) {
+        return cleanText(value, 20).replace(/\s+/g, " ");
+      }
+
+      function isValidEmpId(value) {
+        return /^[0-9A-Za-z][0-9A-Za-z-]{0,19}$/.test(String(value || ""));
+      }
+
+      function readProfile() {
+        var raw = storeGet(LS.profile);
+        if (!raw) return null;
+        var p = null;
+        try { p = JSON.parse(raw); } catch (e) { p = null; }
+        if (!p || typeof p !== "object") return null;
+        if (String(p.codeVersion) !== String(COMPANY_CODE)) return null;
+        var empId = String(p.empId == null ? "" : p.empId).trim().slice(0, 20);
+        var name = normalizeName(p.name);
+        if (!empId || !isValidEmpId(empId) || !name) return null;
+        return { codeVersion: COMPANY_CODE, empId: empId, name: name };
+      }
+
+      function saveProfile(empId, name) {
+        var profile = { codeVersion: COMPANY_CODE, empId: empId, name: name };
+        storeSet(LS.profile, JSON.stringify(profile));
+        storeRemove(LS.gate);
+        return profile;
+      }
+
+      function clearProfile() {
+        storeRemove(LS.profile);
+        storeRemove(LS.gate);
+        storeRemove(LS.lastAuthor);
+      }
+
+      function syncUserUI() {
+        var name = state.user && state.user.name ? state.user.name : "";
+        if (el.userPillName) el.userPillName.textContent = name || "내 정보";
+        if (el.composeAuthorName) el.composeAuthorName.textContent = name || "직원";
+        if (el.profileNameText) el.profileNameText.textContent = name;
+        if (el.profileEmpText) el.profileEmpText.textContent = state.user ? "사번 " + state.user.empId : "";
       }
 
       function catLabel(cat) {
@@ -1886,7 +2216,7 @@
       }
 
       function anyOverlayOpen() {
-        var nodes = [el.urgentModal, el.detailModal, el.composeModal, el.pinModal, el.lightbox];
+        var nodes = [el.urgentModal, el.detailModal, el.composeModal, el.pinModal, el.profileModal, el.lightbox];
         for (var i = 0; i < nodes.length; i++) {
           if (nodes[i] && !nodes[i].hidden) return true;
         }
@@ -1930,29 +2260,104 @@
         el.gateCard.classList.add("shake");
       }
 
-      function onGateSubmit(e) {
-        if (e) e.preventDefault();
-        var entered = el.gateInput.value.trim();
+      function gateFail(message, input, shouldShake) {
+        showGateError(message);
+        if (shouldShake) shakeGate();
+        try {
+          if (input) {
+            input.focus();
+            if (input.select) input.select();
+          }
+        } catch (e) { /* ignore */ }
+      }
+
+      function setGateMode(mode) {
+        state.gateMode = mode === "edit" ? "edit" : "entry";
         el.gateError.hidden = true;
-        if (!entered) {
-          showGateError("회사 코드를 입력해 주세요.");
-          try { el.gateInput.focus(); } catch (e0) { /* ignore */ }
-          return;
-        }
-        if (entered.toLowerCase() === String(COMPANY_CODE).toLowerCase()) {
-          storeSet(LS.gate, COMPANY_CODE);
-          el.gateInput.value = "";
-          openApp();
+        el.gateError.textContent = "";
+        el.gateInput.type = "password";
+        el.gateEye.textContent = "👁";
+        el.gateEye.setAttribute("aria-label", "회사 코드 보기");
+        if (state.gateMode === "edit" && state.user) {
+          el.gateSub.textContent = "내 정보 변경";
+          el.gateInput.value = COMPANY_CODE;
+          el.gateEmpId.value = state.user.empId;
+          el.gateName.value = state.user.name;
+          el.gateSubmit.textContent = "저장하고 계속하기";
+          el.gateCancel.hidden = false;
         } else {
-          showGateError("회사 코드가 올바르지 않습니다. 다시 확인해 주세요.");
-          shakeGate();
-          try { el.gateInput.select(); } catch (e1) { /* ignore */ }
+          el.gateSub.textContent = "우리 회사 공지 · 회의록";
+          el.gateInput.value = "";
+          el.gateEmpId.value = "";
+          el.gateName.value = "";
+          el.gateSubmit.textContent = "입장하기";
+          el.gateCancel.hidden = true;
         }
       }
 
-      function openApp() {
+      function showGate(mode) {
+        setGateMode(mode);
+        el.gate.hidden = false;
+        el.app.hidden = true;
+        try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+        var target = state.gateMode === "edit" ? el.gateName : el.gateInput;
+        try { target.focus(); } catch (e0) { /* ignore */ }
+      }
+
+      function onGateSubmit(e) {
+        if (e) e.preventDefault();
+        el.gateError.hidden = true;
+        el.gateError.textContent = "";
+
+        var code = el.gateInput.value.trim();
+        var empId = el.gateEmpId.value.trim();
+        var name = normalizeName(el.gateName.value);
+
+        if (!code) {
+          gateFail("회사 코드를 입력해 주세요.", el.gateInput, false);
+          return;
+        }
+        if (code.toLowerCase() !== String(COMPANY_CODE).toLowerCase()) {
+          gateFail("회사 코드가 올바르지 않습니다. 다시 확인해 주세요.", el.gateInput, true);
+          return;
+        }
+        if (!empId) {
+          gateFail("사번을 입력해 주세요.", el.gateEmpId, false);
+          return;
+        }
+        if (!isValidEmpId(empId)) {
+          gateFail("사번은 숫자·영문으로 입력해 주세요. (공백·특수문자 없이)", el.gateEmpId, false);
+          return;
+        }
+        if (!name) {
+          gateFail("이름을 입력해 주세요.", el.gateName, false);
+          return;
+        }
+
+        var wasEdit = state.gateMode === "edit";
+        state.user = saveProfile(empId, name);
+        el.gateInput.value = "";
+        el.gateEmpId.value = "";
+        el.gateName.value = "";
+        syncUserUI();
+
+        if (wasEdit && state.loadedOnce) {
+          openApp({ skipReload: true });
+          toast("내 정보를 저장했습니다.");
+        } else {
+          openApp();
+        }
+      }
+
+      function openApp(opts) {
+        opts = opts || {};
         el.gate.hidden = true;
         el.app.hidden = false;
+        syncUserUI();
+        if (opts.skipReload) {
+          render();
+          return;
+        }
         try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
         loadNotices().then(function (ok) {
           if (ok || state.notices.length) {
@@ -1961,6 +2366,54 @@
             }, 350);
           }
         });
+      }
+
+      /* ============================================================
+         내 정보 / 로그아웃
+         ============================================================ */
+      function openProfileModal() {
+        if (!state.user) return;
+        syncUserUI();
+        showOverlay(el.profileModal);
+        setTimeout(function () {
+          try { el.profileEditBtn.focus(); } catch (e) { /* ignore */ }
+        }, 50);
+      }
+
+      function closeProfileModal() {
+        hideOverlay(el.profileModal);
+      }
+
+      function onProfileEdit() {
+        hideOverlay(el.profileModal);
+        showGate("edit");
+      }
+
+      function onProfileLogout() {
+        var overlays = [el.urgentModal, el.detailModal, el.composeModal, el.pinModal, el.profileModal, el.lightbox];
+        for (var i = 0; i < overlays.length; i++) {
+          if (overlays[i] && !overlays[i].hidden) hideOverlay(overlays[i]);
+        }
+        clearProfile();
+        state.user = null;
+        state.notices = [];
+        state.loadedOnce = false;
+        state.error = null;
+        state.fromCache = false;
+        state.lastLoadedAt = null;
+        state.urgentList = [];
+        state.urgentIdx = 0;
+        state.detailId = null;
+        state.pendingDeleteId = null;
+        state.filter = "all";
+        state.query = "";
+        el.searchInput.value = "";
+        el.searchClear.hidden = true;
+        syncChips();
+        syncUserUI();
+        render();
+        showGate("entry");
+        toast("로그아웃했습니다.");
       }
 
       /* ============================================================
@@ -2140,6 +2593,7 @@
       }
 
       function renderHeader() {
+        syncUserUI();
         var urgentCount = 0;
         for (var i = 0; i < state.notices.length; i++) {
           if (state.notices[i].urgent) urgentCount++;
@@ -2612,6 +3066,39 @@
       /* ============================================================
          새 공지 작성
          ============================================================ */
+      function updateSummaryPreview() {
+        if (!el.summaryPreview) return;
+        var text = buildSummary();
+        el.summaryPreview.textContent = text;
+        el.summaryPreview.hidden = !text;
+      }
+
+      function syncQuickTitleChips() {
+        if (!el.titleQuickChips) return;
+        var val = el.inputTitle ? String(el.inputTitle.value || "").trim() : "";
+        var chips = el.titleQuickChips.querySelectorAll(".quick-chip");
+        for (var i = 0; i < chips.length; i++) {
+          var item = chips[i].getAttribute("data-title") || "";
+          var active = item !== "" && val === item + " 공지";
+          chips[i].classList.toggle("active", active);
+          chips[i].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      }
+
+      function applyQuickTitle(btn) {
+        if (!btn) return;
+        var item = btn.getAttribute("data-title");
+        if (!item) return;
+        el.inputTitle.value = item + " 공지";
+        syncQuickTitleChips();
+        clearComposeError();
+        try {
+          el.inputTitle.focus();
+          var len = el.inputTitle.value.length;
+          if (el.inputTitle.setSelectionRange) el.inputTitle.setSelectionRange(len, len);
+        } catch (e) { /* ignore */ }
+      }
+
       function showComposeError(message) {
         el.composeError.textContent = message;
         el.composeError.hidden = false;
@@ -2735,11 +3222,16 @@
         clearPendingPhoto();
         clearComposeError();
         setPhotoBusy(false);
-        var lastAuthor = storeGet(LS.author);
-        el.inputAuthor.value = lastAuthor || "";
+        syncUserUI();
+        syncQuickTitleChips();
+        updateSummaryPreview();
       }
 
       function openCompose() {
+        if (!state.user) {
+          showGate("entry");
+          return;
+        }
         resetComposeForm();
         showOverlay(el.composeModal);
         el.composeFields.scrollTop = 0;
@@ -2759,11 +3251,15 @@
         if (state.submitBusy) return;
         clearComposeError();
 
-        var author = el.inputAuthor.value.trim().slice(0, 20) || "직원";
+        if (!state.user || !state.user.name) {
+          showComposeError("입장 정보가 없습니다. 내 정보에서 이름을 먼저 확인해 주세요.");
+          return;
+        }
+        var author = normalizeName(state.user.name).slice(0, 20) || "직원";
         var title = el.inputTitle.value.trim().slice(0, 100);
         var category = getSelectedCategory();
         var urgent = !!el.inputUrgent.checked;
-        var summary = el.inputSummary.value.trim().slice(0, 150);
+        var summary = buildSummary();
         var body = el.inputBody.value.trim().slice(0, 5000);
 
         if (!title) {
@@ -2829,8 +3325,6 @@
           try { data = await res.json(); } catch (e3) { data = null; }
           var created = (Array.isArray(data) && data.length) ? normalizeRow(data[0]) : null;
 
-          if (author && author !== "직원") storeSet(LS.author, author);
-
           if (created) {
             var next = state.notices.filter(function (n) { return n.id !== created.id; });
             next.unshift(created);
@@ -2880,6 +3374,20 @@
           el.gateInput.type = isPw ? "text" : "password";
           el.gateEye.textContent = isPw ? "🙈" : "👁";
           el.gateEye.setAttribute("aria-label", isPw ? "회사 코드 숨기기" : "회사 코드 보기");
+        });
+        el.gateCancel.addEventListener("click", function () {
+          if (state.user) openApp({ skipReload: state.loadedOnce });
+          else showGate("entry");
+        });
+
+        /* 내 정보 */
+        el.userBtn.addEventListener("click", openProfileModal);
+        el.profileClose.addEventListener("click", closeProfileModal);
+        el.profileCloseBtn.addEventListener("click", closeProfileModal);
+        el.profileEditBtn.addEventListener("click", onProfileEdit);
+        el.profileLogoutBtn.addEventListener("click", onProfileLogout);
+        el.profileModal.addEventListener("click", function (e) {
+          if (e.target === el.profileModal) closeProfileModal();
         });
 
         el.themeBtn.addEventListener("click", function () {
@@ -2941,6 +3449,20 @@
         el.composeClose.addEventListener("click", closeComposeModal);
         el.composeCancel.addEventListener("click", closeComposeModal);
         el.composeForm.addEventListener("submit", onComposeSubmit);
+        if (el.titleQuickChips) {
+          var qChips = el.titleQuickChips.querySelectorAll(".quick-chip");
+          for (var q = 0; q < qChips.length; q++) {
+            (function (chip) {
+              chip.addEventListener("click", function () { applyQuickTitle(chip); });
+            })(qChips[q]);
+          }
+        }
+        el.inputTitle.addEventListener("input", syncQuickTitleChips);
+        el.inputDate.addEventListener("input", updateSummaryPreview);
+        el.inputDate.addEventListener("change", updateSummaryPreview);
+        el.inputTime.addEventListener("input", updateSummaryPreview);
+        el.inputTime.addEventListener("change", updateSummaryPreview);
+        el.inputPlace.addEventListener("input", updateSummaryPreview);
         el.inputPhoto.addEventListener("change", onPhotoPicked);
         el.photoRemove.addEventListener("click", function () {
           clearPendingPhoto();
@@ -2974,6 +3496,7 @@
         if (e.key !== "Escape" && e.key !== "Esc") return;
         if (!el.lightbox.hidden) { closeLightbox(); return; }
         if (!el.pinModal.hidden) { closePinModal(); return; }
+        if (!el.profileModal.hidden) { closeProfileModal(); return; }
         if (!el.composeModal.hidden) { closeComposeModal(); return; }
         if (!el.detailModal.hidden) { closeDetailModal(); return; }
         if (!el.urgentModal.hidden) { closeUrgentModal(); return; }
@@ -2984,8 +3507,9 @@
          ============================================================ */
       function cacheEls() {
         var ids = [
-          "gate", "gateCard", "gateForm", "gateInput", "gateError", "gateEye",
-          "app", "urgentBtn", "urgentCount", "themeBtn", "refreshBtn", "fabNew",
+          "gate", "gateCard", "gateForm", "gateSub", "gateInput", "gateError", "gateEye",
+          "gateEmpId", "gateName", "gateSubmit", "gateCancel",
+          "app", "userBtn", "userPillName", "urgentBtn", "urgentCount", "themeBtn", "refreshBtn", "fabNew",
           "searchInput", "searchClear", "connBanner", "resultCount", "list",
           "urgentModal", "urgentPager", "urgentPrev", "urgentNext", "urgentIdxText",
           "urgentX", "urgentTitle", "urgentMeta", "urgentSummary",
@@ -2993,10 +3517,13 @@
           "detailModal", "detailCard", "detailBadges", "detailClose", "detailContent",
           "detailDelete", "detailCloseBtn",
           "composeModal", "composeForm", "composeClose", "composeFields",
-          "inputAuthor", "inputTitle", "inputSummary", "inputBody", "inputUrgent",
+          "composeAuthor", "composeAuthorName", "titleQuickChips", "inputTitle",
+          "inputDate", "inputTime", "inputPlace", "summaryPreview", "inputBody", "inputUrgent",
           "inputPhoto", "photoPickLabel", "photoPickText", "photoPreview", "photoPreviewImg",
           "photoInfoText", "photoRemove", "composeError", "composeSubmit", "composeCancel",
           "pinModal", "pinForm", "pinTarget", "pinInput", "pinError", "pinClose", "pinCancel", "pinConfirm",
+          "profileModal", "profileClose", "profileCloseBtn", "profileNameText", "profileEmpText",
+          "profileEditBtn", "profileLogoutBtn",
           "lightbox", "lightboxImg", "lightboxError", "lightboxCaption", "lightboxClose",
           "toast"
         ];
@@ -3011,11 +3538,12 @@
         bindEvents();
         syncChips();
 
-        if (storeGet(LS.gate) === COMPANY_CODE) {
+        var profile = readProfile();
+        if (profile) {
+          state.user = profile;
           openApp();
         } else {
-          el.gate.hidden = false;
-          el.app.hidden = true;
+          showGate("entry");
         }
       }
 
