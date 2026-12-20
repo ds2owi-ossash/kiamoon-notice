@@ -58,6 +58,8 @@
       --cat-schedule-fg: #9A4A0B;
       --cat-general-bg: #EEF1F5;
       --cat-general-fg: #5B6270;
+      --alarm-bg: rgba(36, 87, 214, 0.10);
+      --alarm-fg: #1E45B8;
       --overlay: rgba(12, 16, 24, 0.52);
       --shadow-modal: 0 18px 50px rgba(10, 16, 30, 0.22);
       --topbar-bg: rgba(255, 255, 255, 0.86);
@@ -97,6 +99,8 @@
       --cat-schedule-fg: #F5CF6B;
       --cat-general-bg: #242933;
       --cat-general-fg: #B1B9C7;
+      --alarm-bg: rgba(126, 166, 255, 0.15);
+      --alarm-fg: #A9C2FF;
       --overlay: rgba(0, 0, 0, 0.66);
       --shadow-modal: 0 18px 50px rgba(0, 0, 0, 0.55);
       --topbar-bg: rgba(14, 16, 20, 0.84);
@@ -604,6 +608,7 @@
     .badge-cat.cat-meeting { background: var(--cat-meeting-bg); color: var(--cat-meeting-fg); }
     .badge-cat.cat-schedule { background: var(--cat-schedule-bg); color: var(--cat-schedule-fg); }
     .badge-cat.cat-general { background: var(--cat-general-bg); color: var(--cat-general-fg); }
+    .badge-alarm { background: var(--alarm-bg); color: var(--alarm-fg); }
 
     .card-title {
       margin: 0 0 4px;
@@ -720,6 +725,7 @@
     .overlay-detail { z-index: 60; }
     .overlay-compose { z-index: 60; }
     .overlay-pin { z-index: 70; }
+    .overlay-alarm { z-index: 75; }
     .overlay-lightbox { z-index: 80; }
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -967,6 +973,166 @@
     .body-table td.th-col { text-align: left; font-weight: 700; }
     .body-table tbody tr:last-child td { border-bottom: none; }
     .detail-foot .btn.danger-ghost { flex: 0 0 auto; }
+
+    /* ---------- 내 알람 설정 (자세히 보기) ---------- */
+    .alarm-box {
+      margin: 0 0 14px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-2);
+    }
+    .alarm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .alarm-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .alarm-status {
+      flex: none;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--alarm-bg);
+      color: var(--alarm-fg);
+      font-size: 11.5px;
+      font-weight: 750;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .alarm-box.is-off .alarm-status {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .alarm-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .alarm-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 0 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .alarm-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .alarm-chip:active { transform: scale(0.97); }
+    .alarm-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+      font-weight: 800;
+    }
+    .alarm-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .alarm-custom {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .alarm-custom-input {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+    .alarm-custom-unit {
+      flex: none;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .alarm-apply { flex: none; min-height: 40px; font-weight: 750; }
+    .alarm-schedule {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      font-weight: 650;
+      line-height: 1.45;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .alarm-schedule.is-on { color: var(--text); font-weight: 750; }
+    .alarm-ics-btn {
+      width: 100%;
+      min-height: 42px;
+      font-weight: 750;
+      background: var(--surface);
+    }
+
+    /* ---------- 일정 알람 팝업 ---------- */
+    .alarm-modal { max-width: 420px; }
+    .alarm-modal-top {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 14px 4px 18px;
+    }
+    .alarm-modal-heading {
+      flex: 1 1 auto;
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+    .alarm-modal-body { padding: 6px 18px 14px; }
+    .alarm-modal-notice {
+      margin: 4px 0 8px;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+    }
+    .alarm-modal-time {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 750;
+      line-height: 1.45;
+      color: var(--alarm-fg);
+      overflow-wrap: anywhere;
+    }
+    .alarm-modal-summary {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--text);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+    }
+    .alarm-actions {
+      flex: none;
+      display: flex;
+      gap: 8px;
+      padding: 4px 18px calc(16px + env(safe-area-inset-bottom));
+    }
+    .alarm-actions .btn { flex: 1; }
 
     /* ---------- 새 공지 작성 폼 ---------- */
     .compose-form {
@@ -1571,10 +1737,55 @@
         <div id="detailBadges" class="detail-badges"></div>
         <button id="detailClose" class="icon-btn" type="button" aria-label="닫기">✕</button>
       </div>
-      <div id="detailContent" class="modal-body"></div>
+      <div id="detailContent" class="modal-body">
+        <div id="detailAlarmSection" class="alarm-box" hidden>
+          <div class="alarm-head">
+            <span class="alarm-title">⏰ 내 알람 설정</span>
+            <span id="alarmStatus" class="alarm-status">울리지 않음</span>
+          </div>
+          <div id="alarmChips" class="alarm-chips" role="group" aria-label="알람 시점">
+            <button class="alarm-chip" type="button" data-minutes="" aria-pressed="false">울리지 않음</button>
+            <button class="alarm-chip" type="button" data-minutes="0" aria-pressed="false">정각</button>
+            <button class="alarm-chip" type="button" data-minutes="5" aria-pressed="false">5분 전</button>
+            <button class="alarm-chip" type="button" data-minutes="10" aria-pressed="false">10분 전</button>
+            <button class="alarm-chip" type="button" data-minutes="30" aria-pressed="false">30분 전</button>
+            <button class="alarm-chip" type="button" data-minutes="60" aria-pressed="false">1시간 전</button>
+          </div>
+          <div class="alarm-custom">
+            <input id="alarmCustomInput" class="field-input alarm-custom-input" type="number"
+                   min="1" max="1440" step="1" inputmode="numeric" placeholder="직접 입력"
+                   aria-label="몇 분 전에 알림 (1~1440분)" />
+            <span class="alarm-custom-unit">분 전</span>
+            <button id="alarmCustomApply" class="btn small alarm-apply" type="button">적용</button>
+          </div>
+          <p id="alarmScheduleText" class="alarm-schedule">알람이 꺼져 있습니다</p>
+          <button id="alarmIcsBtn" class="btn alarm-ics-btn" type="button">📅 내 폰 캘린더에 알람 넣기</button>
+        </div>
+      </div>
       <div class="modal-foot detail-foot">
         <button id="detailDelete" class="btn danger-ghost" type="button">🗑 삭제</button>
         <button id="detailCloseBtn" class="btn" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       일정 알람 팝업 (앱이 열려 있을 때 울림)
+       ============================================================ -->
+  <div id="alarmModal" class="overlay overlay-alarm" hidden>
+    <div class="modal alarm-modal" role="alertdialog" aria-modal="true" aria-labelledby="alarmModalTitle">
+      <div class="alarm-modal-top">
+        <h2 id="alarmModalTitle" class="alarm-modal-heading">⏰ 일정 알림</h2>
+        <button id="alarmModalX" class="icon-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body alarm-modal-body">
+        <p id="alarmModalNotice" class="alarm-modal-notice"></p>
+        <p id="alarmModalTime" class="alarm-modal-time"></p>
+        <p id="alarmModalSummary" class="alarm-modal-summary"></p>
+      </div>
+      <div class="alarm-actions">
+        <button id="alarmDetailBtn" class="btn" type="button">자세히 보기</button>
+        <button id="alarmOkBtn" class="btn primary" type="button">확인</button>
       </div>
     </div>
   </div>
@@ -1770,8 +1981,13 @@
         lastAuthor: "kiamoon_last_author_v1", /* 예전 버전: 마지막 작성자 (정리용) */
         theme: "kiamoon_theme_v1",
         dismissed: "kiamoon_urgent_dismissed_v1",
-        cache: "kiamoon_notice_cache_v1"
+        cache: "kiamoon_notice_cache_v1",
+        alarms: "kiamoon_alarms_v1"      /* { [noticeId]: { minutesBefore, triggerAtMs, fired } } — 이 기기 개인 알람 */
       };
+
+      var ALARM_POLL_MS = 20000;        /* 앱이 열려 있는 동안 알람 확인 주기 */
+      var ALARM_WINDOW_MS = 3600000;    /* 알람 시각이 지난 뒤에도 1시간 안이면 울림 */
+      var ALARM_PRESET_MINUTES = [0, 5, 10, 30, 60];
 
       var CATEGORIES = ["일반", "회의록", "일정표"];
       var CATEGORY_ICON = { "회의록": "📋", "일정표": "📅", "일반": "📢" };
@@ -1816,6 +2032,9 @@
         urgentList: [],
         urgentIdx: 0,
         detailId: null,
+        detailSched: null,
+        alarmQueue: [],
+        alarmNoticeId: null,
         pendingDeleteId: null,
         deleteBusy: false,
         submitBusy: false,
@@ -2216,7 +2435,7 @@
       }
 
       function anyOverlayOpen() {
-        var nodes = [el.urgentModal, el.detailModal, el.composeModal, el.pinModal, el.profileModal, el.lightbox];
+        var nodes = [el.urgentModal, el.detailModal, el.alarmModal, el.composeModal, el.pinModal, el.profileModal, el.lightbox];
         for (var i = 0; i < nodes.length; i++) {
           if (nodes[i] && !nodes[i].hidden) return true;
         }
@@ -2356,10 +2575,12 @@
         syncUserUI();
         if (opts.skipReload) {
           render();
+          checkDueAlarms();
           return;
         }
         try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
         loadNotices().then(function (ok) {
+          checkDueAlarms();
           if (ok || state.notices.length) {
             setTimeout(function () {
               if (!anyOverlayOpen()) openUrgentModal(false);
@@ -2390,7 +2611,7 @@
       }
 
       function onProfileLogout() {
-        var overlays = [el.urgentModal, el.detailModal, el.composeModal, el.pinModal, el.profileModal, el.lightbox];
+        var overlays = [el.urgentModal, el.detailModal, el.alarmModal, el.composeModal, el.pinModal, el.profileModal, el.lightbox];
         for (var i = 0; i < overlays.length; i++) {
           if (overlays[i] && !overlays[i].hidden) hideOverlay(overlays[i]);
         }
@@ -2404,6 +2625,9 @@
         state.urgentList = [];
         state.urgentIdx = 0;
         state.detailId = null;
+        state.detailSched = null;
+        state.alarmQueue = [];
+        state.alarmNoticeId = null;
         state.pendingDeleteId = null;
         state.filter = "all";
         state.query = "";
@@ -2515,6 +2739,7 @@
             throw makeApiError(res.status, info, "삭제하지 못했습니다.");
           }
           state.notices = state.notices.filter(function (n) { return n.id !== id; });
+          clearAlarmFor(id);
           saveCache(state.notices);
           state.deleteBusy = false;
           state.pendingDeleteId = null;
@@ -2684,6 +2909,8 @@
         var badges = make("div", "badges");
         if (n.urgent) badges.appendChild(make("span", "badge badge-urgent", "🚨 긴급"));
         badges.appendChild(make("span", "badge " + badgeClass(n.category), catLabel(n.category)));
+        var alarmText = alarmBadgeText(n);
+        if (alarmText) badges.appendChild(make("span", "badge badge-alarm", "⏰ " + alarmText));
         main.appendChild(badges);
 
         main.appendChild(make("h2", "card-title", n.title));
@@ -2872,6 +3099,7 @@
       function closeDetailModal() {
         hideOverlay(el.detailModal);
         state.detailId = null;
+        state.detailSched = null;
       }
 
       function renderDetail(n) {
@@ -2902,6 +3130,15 @@
 
         if (n.summary) {
           el.detailContent.appendChild(make("p", "detail-summary", n.summary));
+        }
+
+        var sched = parseNoticeSchedule(n);
+        state.detailSched = sched;
+        if (sched) {
+          renderAlarmSection(n, sched);
+          el.detailContent.appendChild(el.detailAlarmSection);
+        } else if (el.detailAlarmSection) {
+          el.detailAlarmSection.hidden = true;
         }
 
         if (n.image_url) {
@@ -2996,6 +3233,530 @@
           var line = lines[i];
           if (line.trim() !== "") container.appendChild(make("p", "body-line", line));
           i++;
+        }
+      }
+
+      /* ============================================================
+         공지 일시 파싱 (📅 M/D(요일) · ⏰ HH:MM · 📍 장소)
+         ============================================================ */
+      var WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
+      function parseNoticeSchedule(notice) {
+        if (!notice) return null;
+        var summary = String(notice.summary || "").replace(/\s+/g, " ").trim();
+        if (!summary) return null;
+
+        var created = parseDate(notice.created_at);
+        var ref = created || new Date();
+        var refYear = ref.getFullYear();
+        var refMonthIdx = ref.getMonth();
+
+        var year = 0;
+        var month = 0;
+        var day = 0;
+        var m;
+
+        /* 1) 연도까지 있는 날짜: 📅 2026-12-23 / 2026-12-23 (YYYY-MM-DD, YYYY.MM.DD) */
+        m = /📅\s*(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})/.exec(summary) ||
+            /(?:^|[^\d])(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/.exec(summary);
+        if (m) {
+          year = parseInt(m[1], 10);
+          month = parseInt(m[2], 10);
+          day = parseInt(m[3], 10);
+        } else {
+          /* 2) 월/일: 📅 12/23(수) — 없으면 요일이 붙은 M/D(요일)도 인정 */
+          m = /📅\s*(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\(\s*[일월화수목금토]\s*\))?/.exec(summary) ||
+              /(?:^|[^\d])(\d{1,2})\s*\/\s*(\d{1,2})\s*\(\s*[일월화수목금토]\s*\)/.exec(summary);
+          if (!m) return null;
+          month = parseInt(m[1], 10);
+          day = parseInt(m[2], 10);
+          year = refYear;
+          /* 해가 바뀌는 일정 보정: 기준 달보다 6개월 넘게 앞선 달이면 다음 해로 */
+          if ((month - 1) < (refMonthIdx - 6)) year = refYear + 1;
+        }
+
+        if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+        var check = new Date(year, month - 1, day);
+        if (check.getFullYear() !== year || check.getMonth() !== month - 1 || check.getDate() !== day) return null;
+
+        /* 시간: ⏰ HH:MM 우선, 없으면 HH:MM 형태 */
+        var tm = /⏰\s*(\d{1,2})\s*:\s*(\d{1,2})/.exec(summary) ||
+                 /(?:^|[^\d])(\d{1,2}):(\d{2})(?!\d)/.exec(summary);
+        if (!tm) return null;
+        var hour = parseInt(tm[1], 10);
+        var minute = parseInt(tm[2], 10);
+        if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
+
+        var place = "";
+        var pm = /📍\s*([^·\n]+)/.exec(summary);
+        if (pm) place = cleanPlace(pm[1].slice(0, 60));
+
+        var dt = new Date(year, month - 1, day, hour, minute, 0, 0);
+        if (isNaN(dt.getTime())) return null;
+
+        return {
+          year: year,
+          month: month,
+          day: day,
+          hour: hour,
+          minute: minute,
+          ms: dt.getTime(),
+          date: dt,
+          place: place
+        };
+      }
+
+      /* ============================================================
+         구성원별 개인 알람 (localStorage · 이 기기에만 저장)
+         ============================================================ */
+      function readAlarms() {
+        var raw = storeGet(LS.alarms);
+        if (!raw) return {};
+        try {
+          var o = JSON.parse(raw);
+          if (!o || typeof o !== "object" || Array.isArray(o)) return {};
+          var out = {};
+          for (var k in o) {
+            if (!Object.prototype.hasOwnProperty.call(o, k)) continue;
+            var a = o[k];
+            if (!a || typeof a !== "object") continue;
+            var mb = (a.minutesBefore === null || typeof a.minutesBefore === "undefined") ? null : Number(a.minutesBefore);
+            if (mb !== null && (!isFinite(mb) || mb < 0 || mb > 1440)) mb = null;
+            var trig = Number(a.triggerAtMs);
+            if (!isFinite(trig)) trig = 0;
+            out[k] = { minutesBefore: mb, triggerAtMs: trig, fired: a.fired === true };
+          }
+          return out;
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveAlarms(map) {
+        return storeSet(LS.alarms, JSON.stringify(map || {}));
+      }
+
+      function getAlarmFor(id) {
+        if (!id) return null;
+        var map = readAlarms();
+        return map[id] || null;
+      }
+
+      function setAlarmFor(id, minutesBefore, scheduleMs) {
+        if (!id) return false;
+        var map = readAlarms();
+        if (minutesBefore === null) {
+          delete map[id];
+        } else {
+          var mb = Math.round(Number(minutesBefore));
+          if (!isFinite(mb) || mb < 0 || mb > 1440) return false;
+          map[id] = {
+            minutesBefore: mb,
+            triggerAtMs: scheduleMs - mb * 60000,
+            fired: false
+          };
+        }
+        saveAlarms(map);
+        return true;
+      }
+
+      function clearAlarmFor(id) {
+        if (!id) return;
+        var map = readAlarms();
+        if (Object.prototype.hasOwnProperty.call(map, id)) {
+          delete map[id];
+          saveAlarms(map);
+        }
+      }
+
+      function formatMinutesBefore(minutes) {
+        var m = Number(minutes);
+        if (!isFinite(m)) return "";
+        if (m === 0) return "정각";
+        if (m < 60) return m + "분 전";
+        var h = Math.floor(m / 60);
+        var rem = m % 60;
+        if (rem === 0) return h + "시간 전";
+        return h + "시간 " + rem + "분 전";
+      }
+
+      function formatAlarmDateTime(ms) {
+        var d = new Date(ms);
+        if (isNaN(d.getTime())) return "";
+        return (d.getMonth() + 1) + "/" + d.getDate() + "(" + WEEKDAYS_KO[d.getDay()] + ") " +
+          pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+      }
+
+      function activeAlarmMinutes(id) {
+        var alarm = getAlarmFor(id);
+        return (alarm && alarm.minutesBefore !== null) ? alarm.minutesBefore : null;
+      }
+
+      function alarmBadgeText(n) {
+        if (!n) return "";
+        var alarm = getAlarmFor(n.id);
+        if (!alarm || alarm.minutesBefore === null) return "";
+        if (!parseNoticeSchedule(n)) return "";
+        return formatMinutesBefore(alarm.minutesBefore);
+      }
+
+      function renderAlarmSection(n, sched) {
+        var box = el.detailAlarmSection;
+        if (!box) return;
+        if (!n || !sched) {
+          box.hidden = true;
+          return;
+        }
+        box.hidden = false;
+
+        var alarm = getAlarmFor(n.id);
+        var active = !!(alarm && alarm.minutesBefore !== null);
+        var mb = active ? alarm.minutesBefore : null;
+        var isPreset = active && ALARM_PRESET_MINUTES.indexOf(mb) !== -1;
+        var isCustom = active && !isPreset;
+
+        box.classList.toggle("is-off", !active);
+
+        if (el.alarmStatus) el.alarmStatus.textContent = active ? formatMinutesBefore(mb) : "울리지 않음";
+
+        if (el.alarmChips) {
+          var chips = el.alarmChips.querySelectorAll(".alarm-chip");
+          for (var i = 0; i < chips.length; i++) {
+            var raw = chips[i].getAttribute("data-minutes");
+            var on = (raw === "" || raw == null) ? !active : (active && String(mb) === String(raw));
+            chips[i].classList.toggle("active", on);
+            chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+          }
+        }
+
+        if (el.alarmCustomInput) el.alarmCustomInput.value = isCustom ? String(mb) : "";
+
+        if (el.alarmScheduleText) {
+          if (active) {
+            var line = "알림 예정: " + formatAlarmDateTime(alarm.triggerAtMs);
+            if (alarm.fired) line += " · 알림 완료";
+            else if (alarm.triggerAtMs < Date.now()) line += " (지난 시각)";
+            el.alarmScheduleText.textContent = line;
+            el.alarmScheduleText.classList.add("is-on");
+          } else {
+            el.alarmScheduleText.textContent = "알람이 꺼져 있습니다";
+            el.alarmScheduleText.classList.remove("is-on");
+          }
+        }
+      }
+
+      function onAlarmChipClick(chip) {
+        var n = state.detailId ? findNotice(state.detailId) : null;
+        var sched = state.detailSched;
+        if (!chip || !n || !sched) return;
+        var raw = chip.getAttribute("data-minutes");
+        var mins = (raw === "" || raw == null) ? null : parseInt(raw, 10);
+        if (mins !== null && (!isFinite(mins) || mins < 0 || mins > 1440)) return;
+        var had = activeAlarmMinutes(n.id) !== null;
+        setAlarmFor(n.id, mins, sched.ms);
+        renderAlarmSection(n, sched);
+        renderList();
+        if (mins === null && had) toast("알람을 껐습니다.");
+      }
+
+      function applyAlarmCustom() {
+        var n = state.detailId ? findNotice(state.detailId) : null;
+        var sched = state.detailSched;
+        if (!n || !sched) return;
+        var raw = String(el.alarmCustomInput ? el.alarmCustomInput.value : "").trim();
+        if (!/^\d+$/.test(raw)) {
+          toast("1~1440 사이의 분을 숫자로 입력해 주세요.");
+          return;
+        }
+        var mins = parseInt(raw, 10);
+        if (mins < 1 || mins > 1440) {
+          toast("1분부터 1440분(24시간)까지 입력할 수 있습니다.");
+          return;
+        }
+        setAlarmFor(n.id, mins, sched.ms);
+        renderAlarmSection(n, sched);
+        renderList();
+        toast(formatMinutesBefore(mins) + " 알람을 설정했습니다.");
+      }
+
+      /* ============================================================
+         캘린더(.ics) 내보내기
+         ============================================================ */
+      function icsEscape(value) {
+        return String(value == null ? "" : value)
+          .replace(/\\/g, "\\\\")
+          .replace(/\r\n?/g, "\n")
+          .replace(/\n/g, "\\n")
+          .replace(/;/g, "\\;")
+          .replace(/,/g, "\\,");
+      }
+
+      function icsUtcStamp(ms) {
+        var d = new Date(ms);
+        return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + "T" +
+          pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + "Z";
+      }
+
+      function utf8ByteLength(str) {
+        var len = 0;
+        for (var i = 0; i < str.length; i++) {
+          var code = str.charCodeAt(i);
+          if (code < 0x80) len += 1;
+          else if (code < 0x800) len += 2;
+          else if (code >= 0xD800 && code <= 0xDBFF) { len += 4; i++; }
+          else len += 3;
+        }
+        return len;
+      }
+
+      function icsFold(line) {
+        var text = String(line == null ? "" : line);
+        var out = [];
+        var cur = "";
+        var curBytes = 0;
+        var i = 0;
+        while (i < text.length) {
+          var code = text.charCodeAt(i);
+          var piece = text.charAt(i);
+          if (code >= 0xD800 && code <= 0xDBFF && i + 1 < text.length) {
+            piece = text.substring(i, i + 2);
+            i += 2;
+          } else {
+            i += 1;
+          }
+          var b = utf8ByteLength(piece);
+          var max = out.length === 0 ? 75 : 74;
+          if (curBytes + b > max && cur !== "") {
+            out.push(cur);
+            cur = "";
+            curBytes = 0;
+          }
+          cur += piece;
+          curBytes += b;
+        }
+        out.push(cur);
+        return out.join("\r\n ");
+      }
+
+      function buildNoticeIcs(n, sched, minutesBefore) {
+        var startMs = sched.ms;
+        var endMs = startMs + 60 * 60000;
+        var safeId = String(n.id || "notice").replace(/[^A-Za-z0-9_-]/g, "") || "notice";
+        var title = n.title || "공지";
+
+        var lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Kiamoon//Notice Alarm//KO",
+          "CALSCALE:GREGORIAN",
+          "METHOD:PUBLISH",
+          "BEGIN:VEVENT",
+          "UID:kiamoon-" + safeId + "-" + startMs + "@kiamoon",
+          "DTSTAMP:" + icsUtcStamp(Date.now()),
+          "DTSTART:" + icsUtcStamp(startMs),
+          "DTEND:" + icsUtcStamp(endMs),
+          "SUMMARY:" + icsEscape(title)
+        ];
+        if (sched.place) lines.push("LOCATION:" + icsEscape(sched.place));
+
+        var desc = [];
+        if (n.summary) desc.push(n.summary);
+        if (n.author) desc.push("작성자: " + n.author);
+        var preview = bodyPreview(n.body);
+        if (preview) desc.push(preview);
+        if (desc.length) lines.push("DESCRIPTION:" + icsEscape(desc.join("\n")));
+
+        if (minutesBefore !== null && typeof minutesBefore === "number" && isFinite(minutesBefore)) {
+          lines.push("BEGIN:VALARM");
+          lines.push("ACTION:DISPLAY");
+          lines.push("DESCRIPTION:" + icsEscape(title + " 알림"));
+          lines.push("TRIGGER:-PT" + Math.max(0, Math.round(minutesBefore)) + "M");
+          lines.push("END:VALARM");
+        }
+        lines.push("END:VEVENT");
+        lines.push("END:VCALENDAR");
+
+        var folded = [];
+        for (var i = 0; i < lines.length; i++) folded.push(icsFold(lines[i]));
+        return folded.join("\r\n") + "\r\n";
+      }
+
+      function downloadIcsFile(text, filename) {
+        try {
+          if (typeof Blob === "undefined" || !window.URL || typeof window.URL.createObjectURL !== "function") return false;
+          var blob = new Blob([text], { type: "text/calendar;charset=utf-8" });
+          var url = window.URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename || "kiamoon-alarm.ics";
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () {
+            try { document.body.removeChild(a); } catch (e1) { /* ignore */ }
+            try { window.URL.revokeObjectURL(url); } catch (e2) { /* ignore */ }
+          }, 1000);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function exportNoticeCalendar() {
+        var n = state.detailId ? findNotice(state.detailId) : null;
+        var sched = state.detailSched || (n ? parseNoticeSchedule(n) : null);
+        if (!n || !sched) {
+          toast("일정이 있는 공지에서만 캘린더로 내보낼 수 있습니다.");
+          return;
+        }
+        var alarm = getAlarmFor(n.id);
+        var minutesBefore = (alarm && alarm.minutesBefore !== null) ? alarm.minutesBefore : null;
+        var ics = buildNoticeIcs(n, sched, minutesBefore);
+        if (!downloadIcsFile(ics, "kiamoon-alarm.ics")) {
+          toast("이 기기에서는 캘린더 파일을 저장할 수 없습니다.");
+          return;
+        }
+        if (minutesBefore === null) {
+          toast("캘린더 파일을 내려받았습니다. 알람이 꺼져 있어 일정만 추가됩니다.");
+        } else {
+          toast("캘린더 파일을 내려받았습니다. (" + formatMinutesBefore(minutesBefore) + " 알림)");
+        }
+      }
+
+      /* ============================================================
+         앱이 열려 있을 때 알람 확인 · 소리 · 진동 · 팝업
+         ============================================================ */
+      function playAlarmChime() {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          var ctx = new AC();
+          if (!ctx || typeof ctx.createOscillator !== "function") return;
+          try {
+            if (ctx.state === "suspended" && typeof ctx.resume === "function") ctx.resume();
+          } catch (e0) { /* ignore */ }
+          var base = (typeof ctx.currentTime === "number") ? ctx.currentTime : 0;
+          var notes = [659.25, 783.99, 1046.5];
+          for (var ni = 0; ni < notes.length; ni++) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = notes[ni];
+            var start = base + ni * 0.22;
+            var end = start + 0.38;
+            try {
+              gain.gain.setValueAtTime(0.0001, start);
+              gain.gain.exponentialRampToValueAtTime(0.16, start + 0.03);
+              gain.gain.exponentialRampToValueAtTime(0.0001, end);
+            } catch (e1) { /* ignore */ }
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(end + 0.02);
+          }
+          setTimeout(function () {
+            try { if (ctx && typeof ctx.close === "function") ctx.close(); } catch (e2) { /* ignore */ }
+          }, 1600);
+        } catch (e) { /* AudioContext unavailable or blocked */ }
+      }
+
+      function vibrateAlarm() {
+        try {
+          if (typeof navigator !== "undefined" && navigator && typeof navigator.vibrate === "function") {
+            navigator.vibrate([200, 120, 200]);
+          }
+        } catch (e) { /* ignore */ }
+      }
+
+      function checkDueAlarms() {
+        if (!state.user) return;
+        var map = readAlarms();
+        var now = Date.now();
+        var due = [];
+        var changed = false;
+        for (var id in map) {
+          if (!Object.prototype.hasOwnProperty.call(map, id)) continue;
+          var a = map[id];
+          if (!a || a.minutesBefore === null || a.fired) continue;
+          if (now >= a.triggerAtMs && now - a.triggerAtMs < ALARM_WINDOW_MS) {
+            a.fired = true;
+            changed = true;
+            due.push(id);
+          }
+        }
+        if (!changed) return;
+        saveAlarms(map);
+        due.sort(function (x, y) {
+          var ax = map[x] ? map[x].triggerAtMs : 0;
+          var ay = map[y] ? map[y].triggerAtMs : 0;
+          return ax - ay;
+        });
+        for (var di = 0; di < due.length; di++) {
+          if (state.alarmQueue.indexOf(due[di]) === -1) state.alarmQueue.push(due[di]);
+        }
+        playAlarmChime();
+        vibrateAlarm();
+        if (el.alarmModal && el.alarmModal.hidden) showNextDueAlarm();
+        if (state.detailId) {
+          var dn = findNotice(state.detailId);
+          if (dn && state.detailSched) renderAlarmSection(dn, state.detailSched);
+        }
+      }
+
+      function showNextDueAlarm() {
+        var id = state.alarmQueue.shift();
+        if (!id) return;
+        var n = findNotice(id);
+        var alarm = getAlarmFor(id);
+        state.alarmNoticeId = id;
+
+        if (el.alarmModalNotice) el.alarmModalNotice.textContent = n ? n.title : "공지를 찾을 수 없습니다";
+
+        var parts = [];
+        if (alarm) {
+          var mbText = (alarm.minutesBefore !== null) ? formatMinutesBefore(alarm.minutesBefore) : "";
+          parts.push("알림 " + formatAlarmDateTime(alarm.triggerAtMs) + (mbText ? " (" + mbText + ")" : ""));
+        }
+        if (n) {
+          var sched = parseNoticeSchedule(n);
+          if (sched) parts.push("일정 " + formatAlarmDateTime(sched.ms));
+        }
+        if (el.alarmModalTime) el.alarmModalTime.textContent = parts.join(" · ");
+
+        var summaryText = "";
+        if (n) summaryText = n.summary || bodyPreview(n.body) || "";
+        if (el.alarmModalSummary) {
+          el.alarmModalSummary.textContent = summaryText;
+          el.alarmModalSummary.hidden = !summaryText;
+        }
+        if (el.alarmDetailBtn) el.alarmDetailBtn.disabled = !n;
+
+        showOverlay(el.alarmModal);
+        try { el.alarmOkBtn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+      }
+
+      function dismissAlarmModal(openDetailFlag) {
+        var id = state.alarmNoticeId;
+        state.alarmNoticeId = null;
+        hideOverlay(el.alarmModal);
+        if (openDetailFlag && id) {
+          var n = findNotice(id);
+          if (n) openDetail(id);
+          else toast("공지를 찾을 수 없습니다.");
+        }
+        if (state.alarmQueue.length) {
+          setTimeout(function () {
+            if (el.alarmModal && el.alarmModal.hidden) showNextDueAlarm();
+          }, 240);
+        }
+      }
+
+      function startAlarmWatcher() {
+        try { setInterval(checkDueAlarms, ALARM_POLL_MS); } catch (e) { /* ignore */ }
+        if (document && typeof document.addEventListener === "function") {
+          document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) checkDueAlarms();
+          });
         }
       }
 
@@ -3445,6 +4206,36 @@
           if (state.detailId) openPinModal(state.detailId);
         });
 
+        /* 내 알람 설정 · 캘린더 내보내기 */
+        if (el.alarmChips) {
+          var alarmChips = el.alarmChips.querySelectorAll(".alarm-chip");
+          for (var ac = 0; ac < alarmChips.length; ac++) {
+            (function (chip) {
+              chip.addEventListener("click", function () { onAlarmChipClick(chip); });
+            })(alarmChips[ac]);
+          }
+        }
+        if (el.alarmCustomApply) el.alarmCustomApply.addEventListener("click", applyAlarmCustom);
+        if (el.alarmCustomInput) {
+          el.alarmCustomInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.keyCode === 13) {
+              e.preventDefault();
+              applyAlarmCustom();
+            }
+          });
+        }
+        if (el.alarmIcsBtn) el.alarmIcsBtn.addEventListener("click", exportNoticeCalendar);
+
+        /* 일정 알람 팝업 */
+        if (el.alarmModalX) el.alarmModalX.addEventListener("click", function () { dismissAlarmModal(false); });
+        if (el.alarmOkBtn) el.alarmOkBtn.addEventListener("click", function () { dismissAlarmModal(false); });
+        if (el.alarmDetailBtn) el.alarmDetailBtn.addEventListener("click", function () { dismissAlarmModal(true); });
+        if (el.alarmModal) {
+          el.alarmModal.addEventListener("click", function (e) {
+            if (e.target === el.alarmModal) dismissAlarmModal(false);
+          });
+        }
+
         /* 새 공지 */
         el.composeClose.addEventListener("click", closeComposeModal);
         el.composeCancel.addEventListener("click", closeComposeModal);
@@ -3496,6 +4287,7 @@
         if (e.key !== "Escape" && e.key !== "Esc") return;
         if (!el.lightbox.hidden) { closeLightbox(); return; }
         if (!el.pinModal.hidden) { closePinModal(); return; }
+        if (el.alarmModal && !el.alarmModal.hidden) { dismissAlarmModal(false); return; }
         if (!el.profileModal.hidden) { closeProfileModal(); return; }
         if (!el.composeModal.hidden) { closeComposeModal(); return; }
         if (!el.detailModal.hidden) { closeDetailModal(); return; }
@@ -3516,6 +4308,10 @@
           "urgentDetailBtn", "urgentTodayBtn", "urgentCloseBtn",
           "detailModal", "detailCard", "detailBadges", "detailClose", "detailContent",
           "detailDelete", "detailCloseBtn",
+          "detailAlarmSection", "alarmStatus", "alarmChips", "alarmCustomInput",
+          "alarmCustomApply", "alarmScheduleText", "alarmIcsBtn",
+          "alarmModal", "alarmModalX", "alarmModalNotice", "alarmModalTime", "alarmModalSummary",
+          "alarmDetailBtn", "alarmOkBtn",
           "composeModal", "composeForm", "composeClose", "composeFields",
           "composeAuthor", "composeAuthorName", "titleQuickChips", "inputTitle",
           "inputDate", "inputTime", "inputPlace", "summaryPreview", "inputBody", "inputUrgent",
@@ -3537,6 +4333,7 @@
         applyTheme(currentTheme());
         bindEvents();
         syncChips();
+        startAlarmWatcher();
 
         var profile = readProfile();
         if (profile) {
