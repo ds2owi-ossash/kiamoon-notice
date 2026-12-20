@@ -974,6 +974,17 @@
     .body-table tbody tr:last-child td { border-bottom: none; }
     .detail-foot .btn.danger-ghost { flex: 0 0 auto; }
 
+    /* KIA 카렌더 1탭 담기 버튼 (자세히 보기 하단) */
+    .detail-cal-btn {
+      flex: none;
+      display: flex;
+      width: auto;
+      margin: 0 16px 10px;
+      min-height: 46px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
     /* ---------- 내 알람 설정 (자세히 보기) ---------- */
     .alarm-box {
       margin: 0 0 14px;
@@ -1207,6 +1218,32 @@
       font-weight: 750;
     }
     .quick-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* 노동조합 하위 선택 */
+    .union-sub-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 8px;
+      padding: 8px 8px 8px 12px;
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      background: var(--accent-soft);
+    }
+    .union-sub-chip {
+      min-height: 30px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      background: var(--surface);
+    }
+    .union-sub-chip:hover { background: var(--surface-2); border-color: var(--accent); color: var(--text); }
+    .union-sub-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 750;
+    }
+    .union-sub-chip.active:hover { background: var(--accent); color: var(--accent-fg); }
 
     /* 요약: 일자 · 시간 · 장소 */
     .summary-grid {
@@ -1762,6 +1799,7 @@
           <button id="alarmIcsBtn" class="btn alarm-ics-btn" type="button">📅 내 폰 캘린더에 알람 넣기</button>
         </div>
       </div>
+      <a id="detailSendToCalBtn" class="btn primary detail-cal-btn" target="_blank" rel="noopener" hidden>📅 내 KIA 카렌더에 넣기</a>
       <div class="modal-foot detail-foot">
         <button id="detailDelete" class="btn danger-ghost" type="button">🗑 삭제</button>
         <button id="detailCloseBtn" class="btn" type="button">닫기</button>
@@ -1823,6 +1861,14 @@
               <button class="quick-chip" type="button" data-title="스테이션" aria-pressed="false">스테이션</button>
               <button class="quick-chip" type="button" data-title="인사명령" aria-pressed="false">인사명령</button>
               <button class="quick-chip" type="button" data-title="외부" aria-pressed="false">외부</button>
+            </div>
+            <div id="unionSubChips" class="union-sub-chips" role="group" aria-label="노동조합 하위 항목" hidden>
+              <button class="quick-chip union-sub-chip" type="button" data-union-sub="지부선거" aria-pressed="false">지부선거</button>
+              <button class="quick-chip union-sub-chip" type="button" data-union-sub="대의원선거" aria-pressed="false">대의원선거</button>
+              <button class="quick-chip union-sub-chip" type="button" data-union-sub="금속선거" aria-pressed="false">금속선거</button>
+              <button class="quick-chip union-sub-chip" type="button" data-union-sub="민주노총선거" aria-pressed="false">민주노총선거</button>
+              <button class="quick-chip union-sub-chip" type="button" data-union-sub="집행부이.취임식" aria-pressed="false">집행부이.취임식</button>
+              <button class="quick-chip union-sub-chip" type="button" data-union-sub="임단협1,2차선거" aria-pressed="false">임단협1,2차선거</button>
             </div>
             <input id="inputTitle" class="field-input" type="text" maxlength="100"
                    placeholder="예: '27년 1월 생산특근 시행 안내" />
@@ -3132,6 +3178,17 @@
           el.detailContent.appendChild(make("p", "detail-summary", n.summary));
         }
 
+        var noticeDate = parseNoticeDate(n);
+        if (el.detailSendToCalBtn) {
+          if (noticeDate) {
+            el.detailSendToCalBtn.setAttribute("href", buildNoticeCalendarUrl(n, noticeDate));
+            el.detailSendToCalBtn.hidden = false;
+          } else {
+            el.detailSendToCalBtn.hidden = true;
+            el.detailSendToCalBtn.removeAttribute("href");
+          }
+        }
+
         var sched = parseNoticeSchedule(n);
         state.detailSched = sched;
         if (sched) {
@@ -3241,7 +3298,7 @@
          ============================================================ */
       var WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
 
-      function parseNoticeSchedule(notice) {
+      function parseNoticeDate(notice) {
         if (!notice) return null;
         var summary = String(notice.summary || "").replace(/\s+/g, " ").trim();
         if (!summary) return null;
@@ -3279,31 +3336,109 @@
         var check = new Date(year, month - 1, day);
         if (check.getFullYear() !== year || check.getMonth() !== month - 1 || check.getDate() !== day) return null;
 
-        /* 시간: ⏰ HH:MM 우선, 없으면 HH:MM 형태 */
-        var tm = /⏰\s*(\d{1,2})\s*:\s*(\d{1,2})/.exec(summary) ||
-                 /(?:^|[^\d])(\d{1,2}):(\d{2})(?!\d)/.exec(summary);
-        if (!tm) return null;
-        var hour = parseInt(tm[1], 10);
-        var minute = parseInt(tm[2], 10);
-        if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
-
         var place = "";
         var pm = /📍\s*([^·\n]+)/.exec(summary);
         if (pm) place = cleanPlace(pm[1].slice(0, 60));
 
-        var dt = new Date(year, month - 1, day, hour, minute, 0, 0);
-        if (isNaN(dt.getTime())) return null;
+        /* 시간: ⏰ HH:MM 우선, 없으면 HH:MM 형태 — 없어도 날짜는 유효 */
+        var hour = null;
+        var minute = null;
+        var tm = /⏰\s*(\d{1,2})\s*:\s*(\d{1,2})/.exec(summary) ||
+                 /(?:^|[^\d])(\d{1,2}):(\d{2})(?!\d)/.exec(summary);
+        if (tm) {
+          var hh = parseInt(tm[1], 10);
+          var mm = parseInt(tm[2], 10);
+          if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+            hour = hh;
+            minute = mm;
+          }
+        }
 
         return {
           year: year,
           month: month,
           day: day,
+          ymd: year + "-" + pad2(month) + "-" + pad2(day),
+          hasTime: hour !== null,
           hour: hour,
           minute: minute,
-          ms: dt.getTime(),
-          date: dt,
+          time: hour !== null ? pad2(hour) + ":" + pad2(minute) : "",
           place: place
         };
+      }
+
+      function parseNoticeSchedule(notice) {
+        var d = parseNoticeDate(notice);
+        if (!d || !d.hasTime) return null;
+        var dt = new Date(d.year, d.month - 1, d.day, d.hour, d.minute, 0, 0);
+        if (isNaN(dt.getTime())) return null;
+
+        return {
+          year: d.year,
+          month: d.month,
+          day: d.day,
+          hour: d.hour,
+          minute: d.minute,
+          ms: dt.getTime(),
+          date: dt,
+          place: d.place,
+          ymd: d.ymd,
+          time: d.time
+        };
+      }
+
+      /* ============================================================
+         KIA 2027 카렌더로 공지 1탭 담기
+         ============================================================ */
+      var KIA_CALENDAR_URL = "https://ds2owi-ossash.github.io/kia-2027-calendar/";
+
+      function truncateNoticeText(value, maxLen) {
+        var s = String(value == null ? "" : value).replace(/\s+/g, " ").trim();
+        if (!maxLen || s.length <= maxLen) return s;
+        var cut = s.slice(0, maxLen - 1);
+        var lastCode = cut.charCodeAt(cut.length - 1);
+        if (lastCode >= 0xD800 && lastCode <= 0xDBFF) cut = cut.slice(0, -1);
+        return cut.replace(/\s+$/, "") + "…";
+      }
+
+      function noticeCalendarCategory(notice) {
+        var hay = String((notice && notice.title) || "") + " " + String((notice && notice.category) || "");
+        if (hay.indexOf("노동조합") !== -1 || hay.indexOf("조합") !== -1) return "조합활동";
+        if (hay.indexOf("회의") !== -1) return "회의";
+        return "일반";
+      }
+
+      function buildNoticeCalendarMemo(notice, d) {
+        var parts = [];
+        var place = (d && d.place) ? d.place : "";
+        if (place) parts.push("📍 " + place);
+        var summary = String((notice && notice.summary) || "").replace(/\s+/g, " ").trim();
+        /* 날짜·시간·장소 표시를 뺀 요약 본문만 메모에 담는다 */
+        var rest = summary
+          .replace(/📅\s*[^·]*/g, " ")
+          .replace(/⏰\s*[^·]*/g, " ")
+          .replace(/📍\s*[^·]*/g, " ")
+          .replace(/·/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (rest) parts.push(rest);
+        if (notice && notice.author) parts.push("작성자: " + notice.author);
+        var preview = bodyPreview(notice && notice.body);
+        if (preview) parts.push(preview);
+        return truncateNoticeText(parts.join(" · "), 200);
+      }
+
+      function buildNoticeCalendarUrl(notice, d) {
+        if (!notice || !d || !/^\d{4}-\d{2}-\d{2}$/.test(d.ymd || "")) return "";
+        var title = truncateNoticeText(notice.title || "공지", 60) || "공지";
+        var params = new URLSearchParams();
+        params.set("addNotice", "1");
+        params.set("date", d.ymd);
+        params.set("title", title);
+        params.set("time", d.hasTime ? d.time : "");
+        params.set("category", noticeCalendarCategory(notice));
+        params.set("memo", buildNoticeCalendarMemo(notice, d));
+        return KIA_CALENDAR_URL + "?" + params.toString();
       }
 
       /* ============================================================
@@ -3834,16 +3969,64 @@
         el.summaryPreview.hidden = !text;
       }
 
+      var UNION_QUICK_ITEM = "노동조합";
+
+      function isUnionTitlePrefix(val) {
+        var v = String(val || "").trim();
+        if (!v) return false;
+        return v === UNION_QUICK_ITEM || v.indexOf(UNION_QUICK_ITEM + " ") === 0;
+      }
+
+      function unionSubTitle(item) {
+        return UNION_QUICK_ITEM + " " + item + " 공지";
+      }
+
+      function syncUnionSubChips(val) {
+        if (!el.unionSubChips) return;
+        var v = String(val == null ? "" : val).trim();
+        var show = isUnionTitlePrefix(v);
+        el.unionSubChips.hidden = !show;
+        var chips = el.unionSubChips.querySelectorAll(".union-sub-chip");
+        for (var i = 0; i < chips.length; i++) {
+          var item = chips[i].getAttribute("data-union-sub") || "";
+          var base = item ? unionSubTitle(item) : "";
+          var active = show && base !== "" && v.indexOf(base) === 0;
+          chips[i].classList.toggle("active", active);
+          chips[i].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      }
+
+      function resetUnionSubChips() {
+        if (!el.unionSubChips) return;
+        el.unionSubChips.hidden = true;
+        var chips = el.unionSubChips.querySelectorAll(".union-sub-chip");
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].classList.remove("active");
+          chips[i].setAttribute("aria-pressed", "false");
+        }
+      }
+
       function syncQuickTitleChips() {
         if (!el.titleQuickChips) return;
         var val = el.inputTitle ? String(el.inputTitle.value || "").trim() : "";
         var chips = el.titleQuickChips.querySelectorAll(".quick-chip");
         for (var i = 0; i < chips.length; i++) {
           var item = chips[i].getAttribute("data-title") || "";
-          var active = item !== "" && val === item + " 공지";
+          var active = item === UNION_QUICK_ITEM
+            ? isUnionTitlePrefix(val)
+            : (item !== "" && val === item + " 공지");
           chips[i].classList.toggle("active", active);
           chips[i].setAttribute("aria-pressed", active ? "true" : "false");
         }
+        syncUnionSubChips(val);
+      }
+
+      function focusTitleAtEnd() {
+        try {
+          el.inputTitle.focus();
+          var len = el.inputTitle.value.length;
+          if (el.inputTitle.setSelectionRange) el.inputTitle.setSelectionRange(len, len);
+        } catch (e) { /* ignore */ }
       }
 
       function applyQuickTitle(btn) {
@@ -3853,11 +4036,17 @@
         el.inputTitle.value = item + " 공지";
         syncQuickTitleChips();
         clearComposeError();
-        try {
-          el.inputTitle.focus();
-          var len = el.inputTitle.value.length;
-          if (el.inputTitle.setSelectionRange) el.inputTitle.setSelectionRange(len, len);
-        } catch (e) { /* ignore */ }
+        focusTitleAtEnd();
+      }
+
+      function applyUnionSubTitle(btn) {
+        if (!btn) return;
+        var item = btn.getAttribute("data-union-sub");
+        if (!item) return;
+        el.inputTitle.value = unionSubTitle(item);
+        syncQuickTitleChips();
+        clearComposeError();
+        focusTitleAtEnd();
       }
 
       function showComposeError(message) {
@@ -3985,6 +4174,7 @@
         setPhotoBusy(false);
         syncUserUI();
         syncQuickTitleChips();
+        resetUnionSubChips();
         updateSummaryPreview();
       }
 
@@ -4248,6 +4438,14 @@
             })(qChips[q]);
           }
         }
+        if (el.unionSubChips) {
+          var uChips = el.unionSubChips.querySelectorAll(".union-sub-chip");
+          for (var u = 0; u < uChips.length; u++) {
+            (function (chip) {
+              chip.addEventListener("click", function () { applyUnionSubTitle(chip); });
+            })(uChips[u]);
+          }
+        }
         el.inputTitle.addEventListener("input", syncQuickTitleChips);
         el.inputDate.addEventListener("input", updateSummaryPreview);
         el.inputDate.addEventListener("change", updateSummaryPreview);
@@ -4309,11 +4507,11 @@
           "detailModal", "detailCard", "detailBadges", "detailClose", "detailContent",
           "detailDelete", "detailCloseBtn",
           "detailAlarmSection", "alarmStatus", "alarmChips", "alarmCustomInput",
-          "alarmCustomApply", "alarmScheduleText", "alarmIcsBtn",
+          "alarmCustomApply", "alarmScheduleText", "alarmIcsBtn", "detailSendToCalBtn",
           "alarmModal", "alarmModalX", "alarmModalNotice", "alarmModalTime", "alarmModalSummary",
           "alarmDetailBtn", "alarmOkBtn",
           "composeModal", "composeForm", "composeClose", "composeFields",
-          "composeAuthor", "composeAuthorName", "titleQuickChips", "inputTitle",
+          "composeAuthor", "composeAuthorName", "titleQuickChips", "unionSubChips", "inputTitle",
           "inputDate", "inputTime", "inputPlace", "summaryPreview", "inputBody", "inputUrgent",
           "inputPhoto", "photoPickLabel", "photoPickText", "photoPreview", "photoPreviewImg",
           "photoInfoText", "photoRemove", "composeError", "composeSubmit", "composeCancel",
