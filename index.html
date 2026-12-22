@@ -33,6 +33,15 @@
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "light");
       }
+      try {
+        var fs = localStorage.getItem("kiamoon_font_scale");
+        var fe = document.documentElement;
+        if (fe && fe.classList) {
+          fe.classList.remove("font-scale-md", "font-scale-lg");
+          if (fs === "md") fe.classList.add("font-scale-md");
+          else if (fs === "lg") fe.classList.add("font-scale-lg");
+        }
+      } catch (e2) { /* ignore */ }
     })();
   </script>
   <style>
@@ -141,6 +150,11 @@
       --sk-b: #242933;
     }
 
+    /* 🔠 글자 크기 3단계 (보통/중간/크게) — --font-scale 로 모든 글자 크기를 함께 키운다 */
+    :root { --font-scale: 1; }
+    html.font-scale-md { --font-scale: 1.12; }
+    html.font-scale-lg { --font-scale: 1.25; }
+
     /* ============================================================
        기본
        ============================================================ */
@@ -201,7 +215,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--font-scale, 1));
       font-weight: 650;
       line-height: 1.2;
       cursor: pointer;
@@ -230,7 +244,7 @@
       border-color: transparent;
     }
     .btn.danger-ghost:hover { background: var(--danger-soft); filter: brightness(0.98); }
-    .btn.small { min-height: 36px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
+    .btn.small { min-height: 36px; padding: 0 12px; font-size: calc(13px * var(--font-scale, 1)); border-radius: 10px; }
     .btn.block { width: 100%; }
 
     .icon-btn {
@@ -242,7 +256,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 17px;
+      font-size: calc(17px * var(--font-scale, 1));
       line-height: 1;
       display: inline-grid;
       place-items: center;
@@ -293,19 +307,19 @@
       background: var(--accent-soft);
       display: grid;
       place-items: center;
-      font-size: 30px;
+      font-size: calc(30px * var(--font-scale, 1));
       line-height: 1;
     }
     .gate-title {
       margin: 0;
-      font-size: 27px;
+      font-size: calc(27px * var(--font-scale, 1));
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.2;
     }
     .gate-sub {
       margin: 6px 0 24px;
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale, 1));
       font-weight: 550;
       color: var(--muted);
     }
@@ -313,7 +327,7 @@
     .gate-label {
       display: block;
       margin: 0 0 6px 2px;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 700;
       color: var(--muted);
     }
@@ -329,7 +343,7 @@
       border: 0;
       border-radius: 10px;
       background: transparent;
-      font-size: 17px;
+      font-size: calc(17px * var(--font-scale, 1));
       cursor: pointer;
       color: var(--muted);
       display: grid;
@@ -339,7 +353,7 @@
     .gate-eye:hover { background: var(--surface-2); }
     .gate-error {
       margin: 8px 2px 0;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 650;
       color: var(--danger-text);
       line-height: 1.4;
@@ -347,11 +361,11 @@
     .gate-field { margin-bottom: 12px; }
     .gate-field:last-of-type { margin-bottom: 0; }
     .gate-field .field-input { width: 100%; }
-    .gate-btn { margin-top: 14px; width: 100%; height: 48px; font-size: 15.5px; }
+    .gate-btn { margin-top: 14px; width: 100%; height: 48px; font-size: calc(15.5px * var(--font-scale, 1)); }
     .gate-cancel { margin-top: 8px; width: 100%; height: 44px; }
     .gate-foot {
       margin: 16px 0 0;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       color: var(--faint);
       line-height: 1.5;
     }
@@ -392,20 +406,20 @@
       background: var(--accent-soft);
       display: grid;
       place-items: center;
-      font-size: 18px;
+      font-size: calc(18px * var(--font-scale, 1));
       line-height: 1;
     }
     .brand-text { min-width: 0; }
     .brand-title {
       margin: 0;
-      font-size: 18.5px;
+      font-size: calc(18.5px * var(--font-scale, 1));
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.2;
     }
     .brand-sub {
       margin: 1px 0 0;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       font-weight: 600;
       color: var(--muted);
       letter-spacing: 0.01em;
@@ -424,14 +438,14 @@
       border-radius: 999px;
       background: var(--surface);
       color: var(--text);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       font-weight: 700;
       cursor: pointer;
       transition: background 0.12s ease, transform 0.08s ease;
     }
     .user-pill:hover { background: var(--surface-2); }
     .user-pill:active { transform: scale(0.96); }
-    .user-pill-icon { flex: none; font-size: 14px; line-height: 1; }
+    .user-pill-icon { flex: none; font-size: calc(14px * var(--font-scale, 1)); line-height: 1; }
     .user-pill-name {
       min-width: 0;
       overflow: hidden;
@@ -454,7 +468,7 @@
       border-radius: 9px;
       background: var(--urgent-bg);
       color: var(--urgent-fg);
-      font-size: 10.5px;
+      font-size: calc(10.5px * var(--font-scale, 1));
       font-weight: 800;
       line-height: 18px;
       text-align: center;
@@ -487,14 +501,14 @@
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--surface);
-      font-size: 16px;
+      font-size: calc(16px * var(--font-scale, 1));
       line-height: 1.3;
       outline: none;
       -webkit-appearance: none;
       appearance: none;
       transition: border-color 0.12s ease, box-shadow 0.12s ease;
     }
-    .search-input::placeholder { color: var(--faint); font-size: 14px; }
+    .search-input::placeholder { color: var(--faint); font-size: calc(14px * var(--font-scale, 1)); }
     .search-input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
     .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
     .search-clear {
@@ -508,7 +522,7 @@
       border-radius: 10px;
       background: transparent;
       color: var(--muted);
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale, 1));
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -534,7 +548,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--font-scale, 1));
       font-weight: 650;
       cursor: pointer;
       white-space: nowrap;
@@ -555,7 +569,7 @@
       min-height: 20px;
       margin: 8px 2px 8px;
     }
-    .result-count { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .result-count { font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 600; color: var(--muted); }
 
     /* ---------- 연결 안내 배너 ---------- */
     .banner {
@@ -563,20 +577,20 @@
       padding: 12px 14px;
       margin-bottom: 10px;
       border: 1px solid;
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       line-height: 1.5;
     }
     .banner-error { background: var(--danger-soft); border-color: var(--danger-border); }
     .banner-warn { background: var(--warn-soft); border-color: var(--warn-border); }
     .banner-head { display: flex; align-items: flex-start; gap: 6px; }
     .banner-icon { flex: none; line-height: 1.35; }
-    .banner-title { font-size: 13.5px; font-weight: 750; color: var(--text); }
-    .banner-msg { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
-    .banner-detail { margin: 4px 0 0; color: var(--faint); font-size: 11.5px; }
+    .banner-title { font-size: calc(13.5px * var(--font-scale, 1)); font-weight: 750; color: var(--text); }
+    .banner-msg { margin: 4px 0 0; color: var(--muted); font-size: calc(12.5px * var(--font-scale, 1)); }
+    .banner-detail { margin: 4px 0 0; color: var(--faint); font-size: calc(11.5px * var(--font-scale, 1)); }
     .banner-sql { margin-top: 8px; }
     .banner-sql summary {
       cursor: pointer;
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       font-weight: 700;
       color: var(--muted);
       padding: 2px 0;
@@ -588,7 +602,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
+      font-size: calc(11px * var(--font-scale, 1));
       line-height: 1.5;
       color: var(--text);
       white-space: pre;
@@ -627,7 +641,7 @@
       gap: 3px;
       padding: 3px 8px;
       border-radius: 7px;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       font-weight: 750;
       line-height: 1.3;
       letter-spacing: -0.01em;
@@ -642,7 +656,7 @@
 
     .card-title {
       margin: 0 0 4px;
-      font-size: 16.5px;
+      font-size: calc(16.5px * var(--font-scale, 1));
       font-weight: 750;
       line-height: 1.38;
       letter-spacing: -0.015em;
@@ -651,7 +665,7 @@
     }
     .card-summary {
       margin: 0 0 8px;
-      font-size: 13.8px;
+      font-size: calc(13.8px * var(--font-scale, 1));
       line-height: 1.55;
       color: var(--muted);
       display: -webkit-box;
@@ -666,7 +680,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 5px;
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       color: var(--faint);
     }
     .card-author { color: var(--muted); font-weight: 650; }
@@ -694,7 +708,7 @@
       border-radius: 7px;
       background: rgba(0, 0, 0, 0.68);
       color: #FFFFFF;
-      font-size: 10.5px;
+      font-size: calc(10.5px * var(--font-scale, 1));
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.01em;
@@ -709,9 +723,9 @@
       border-radius: 18px;
       background: var(--surface);
     }
-    .empty-icon { font-size: 34px; line-height: 1.2; }
-    .empty-title { margin: 10px 0 4px; font-size: 16px; font-weight: 750; letter-spacing: -0.01em; }
-    .empty-desc { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+    .empty-icon { font-size: calc(34px * var(--font-scale, 1)); line-height: 1.2; }
+    .empty-title { margin: 10px 0 4px; font-size: calc(16px * var(--font-scale, 1)); font-weight: 750; letter-spacing: -0.01em; }
+    .empty-desc { margin: 0 0 16px; font-size: calc(13.5px * var(--font-scale, 1)); color: var(--muted); }
 
     .sk-card {
       height: 104px;
@@ -738,7 +752,7 @@
       border-radius: 999px;
       background: var(--accent);
       color: var(--accent-fg);
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale, 1));
       font-weight: 750;
       letter-spacing: -0.01em;
       display: inline-flex;
@@ -750,7 +764,7 @@
     }
     .fab:hover { filter: brightness(1.06); }
     .fab:active { transform: scale(0.96); }
-    .fab-plus { font-size: 20px; line-height: 1; font-weight: 600; }
+    .fab-plus { font-size: calc(20px * var(--font-scale, 1)); line-height: 1; font-weight: 600; }
 
     /* ============================================================
        오버레이 / 모달
@@ -809,7 +823,7 @@
     }
     .modal-title {
       margin: 0;
-      font-size: 18px;
+      font-size: calc(18px * var(--font-scale, 1));
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.35;
@@ -851,7 +865,7 @@
       border-radius: 8px;
       background: var(--urgent-bg);
       color: var(--urgent-fg);
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 800;
       letter-spacing: -0.01em;
     }
@@ -870,28 +884,28 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       cursor: pointer;
       display: grid;
       place-items: center;
       padding: 0;
     }
     .pager-btn:disabled { opacity: 0.35; cursor: default; }
-    .pager-text { min-width: 38px; text-align: center; font-size: 12px; font-weight: 650; color: var(--muted); }
+    .pager-text { min-width: 38px; text-align: center; font-size: calc(12px * var(--font-scale, 1)); font-weight: 650; color: var(--muted); }
     .urgent-modal .modal-body { padding: 6px 18px 14px; }
     .urgent-title {
       margin: 8px 0 6px;
-      font-size: 19.5px;
+      font-size: calc(19.5px * var(--font-scale, 1));
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.4;
       overflow-wrap: anywhere;
       word-break: keep-all;
     }
-    .urgent-meta { margin: 0 0 12px; font-size: 12.5px; color: var(--faint); line-height: 1.45; }
+    .urgent-meta { margin: 0 0 12px; font-size: calc(12.5px * var(--font-scale, 1)); color: var(--faint); line-height: 1.45; }
     .urgent-summary {
       margin: 0;
-      font-size: 15.5px;
+      font-size: calc(15.5px * var(--font-scale, 1));
       font-weight: 600;
       line-height: 1.62;
       color: var(--text);
@@ -913,9 +927,9 @@
     .urgent-popup-modal { max-width: 400px; border-radius: 22px; }
     .urgent-popup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 14px 4px 18px; }
     .urgent-popup-body { padding: 4px 18px 14px; }
-    .urgent-popup-title { margin: 4px 0 6px; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; overflow-wrap: anywhere; }
-    .urgent-popup-meta { margin: 0 0 8px; font-size: 12px; color: var(--faint); font-weight: 650; }
-    .urgent-popup-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap; }
+    .urgent-popup-title { margin: 4px 0 6px; font-size: calc(19px * var(--font-scale, 1)); font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; overflow-wrap: anywhere; }
+    .urgent-popup-meta { margin: 0 0 8px; font-size: calc(12px * var(--font-scale, 1)); color: var(--faint); font-weight: 650; }
+    .urgent-popup-text { margin: 0; font-size: calc(14px * var(--font-scale, 1)); line-height: 1.6; color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap; }
     .urgent-popup-foot .btn { min-height: 46px; }
     .urgent-until-field[hidden] { display: none; }
 
@@ -935,7 +949,7 @@
 
     .detail-title {
       margin: 8px 0 8px;
-      font-size: 20.5px;
+      font-size: calc(20.5px * var(--font-scale, 1));
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.4;
@@ -948,7 +962,7 @@
       align-items: center;
       gap: 4px 8px;
       margin-bottom: 14px;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       color: var(--faint);
     }
     .detail-author { color: var(--muted); font-weight: 650; }
@@ -958,7 +972,7 @@
       background: var(--accent-soft);
       border-left: 3px solid var(--accent);
       border-radius: 4px 12px 12px 4px;
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale, 1));
       font-weight: 650;
       line-height: 1.58;
       white-space: pre-wrap;
@@ -1003,7 +1017,7 @@
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.68);
       color: #FFFFFF;
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       font-weight: 700;
       line-height: 1;
       display: inline-flex;
@@ -1015,14 +1029,14 @@
     .photo-hint {
       margin: 0 0 14px;
       text-align: center;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       color: var(--faint);
     }
     .urgent-photo { margin: 10px 0 2px; }
     .urgent-photo .photo-open img { max-height: 220px; }
     .body-line {
       margin: 0 0 8px;
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale, 1));
       line-height: 1.7;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
@@ -1038,7 +1052,7 @@
     .body-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--font-scale, 1));
     }
     .body-table th,
     .body-table td {
@@ -1051,7 +1065,7 @@
     .body-table th {
       background: var(--surface-2);
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 750;
     }
     .body-table td.th-col { text-align: left; font-weight: 700; }
@@ -1085,7 +1099,7 @@
       margin-bottom: 8px;
     }
     .alarm-title {
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       font-weight: 800;
       letter-spacing: -0.01em;
       color: var(--text);
@@ -1096,7 +1110,7 @@
       border-radius: 999px;
       background: var(--alarm-bg);
       color: var(--alarm-fg);
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       font-weight: 750;
       line-height: 1.45;
       white-space: nowrap;
@@ -1122,7 +1136,7 @@
       border-radius: 999px;
       background: var(--surface);
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 700;
       line-height: 1;
       white-space: nowrap;
@@ -1155,7 +1169,7 @@
     }
     .alarm-custom-unit {
       flex: none;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 650;
       color: var(--muted);
       white-space: nowrap;
@@ -1163,7 +1177,7 @@
     .alarm-apply { flex: none; min-height: 40px; font-weight: 750; }
     .alarm-schedule {
       margin: 0 0 8px;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 650;
       line-height: 1.45;
       color: var(--muted);
@@ -1189,7 +1203,7 @@
     .alarm-modal-heading {
       flex: 1 1 auto;
       margin: 0;
-      font-size: 17px;
+      font-size: calc(17px * var(--font-scale, 1));
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.35;
@@ -1197,7 +1211,7 @@
     .alarm-modal-body { padding: 6px 18px 14px; }
     .alarm-modal-notice {
       margin: 4px 0 8px;
-      font-size: 16.5px;
+      font-size: calc(16.5px * var(--font-scale, 1));
       font-weight: 800;
       line-height: 1.4;
       overflow-wrap: anywhere;
@@ -1205,7 +1219,7 @@
     }
     .alarm-modal-time {
       margin: 0 0 8px;
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--font-scale, 1));
       font-weight: 750;
       line-height: 1.45;
       color: var(--alarm-fg);
@@ -1213,7 +1227,7 @@
     }
     .alarm-modal-summary {
       margin: 0;
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--font-scale, 1));
       font-weight: 600;
       line-height: 1.6;
       color: var(--text);
@@ -1240,7 +1254,7 @@
     .field-label {
       display: block;
       margin: 0 0 6px 2px;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 700;
       color: var(--muted);
     }
@@ -1251,7 +1265,7 @@
       border-radius: 12px;
       background: var(--field-bg);
       padding: 11px 12px;
-      font-size: 16px;
+      font-size: calc(16px * var(--font-scale, 1));
       line-height: 1.45;
       color: var(--text);
       outline: none;
@@ -1259,13 +1273,13 @@
       appearance: none;
       transition: border-color 0.12s ease, box-shadow 0.12s ease;
     }
-    .field-input::placeholder { color: var(--faint); font-size: 14px; }
+    .field-input::placeholder { color: var(--faint); font-size: calc(14px * var(--font-scale, 1)); }
     .field-input:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-ring);
     }
     textarea.field-input { min-height: 132px; resize: vertical; }
-    .field-hint { margin: 6px 2px 0; font-size: 11.5px; color: var(--faint); line-height: 1.45; }
+    .field-hint { margin: 6px 2px 0; font-size: calc(11.5px * var(--font-scale, 1)); color: var(--faint); line-height: 1.45; }
     .field-opt { font-weight: 600; color: var(--faint); }
 
     /* 제목 빠른 선택 */
@@ -1285,7 +1299,7 @@
       border-radius: 999px;
       background: var(--field-bg);
       color: var(--muted);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       font-weight: 650;
       line-height: 1;
       white-space: nowrap;
@@ -1317,7 +1331,7 @@
     .union-sub-chip {
       min-height: 30px;
       padding: 0 10px;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       background: var(--surface);
     }
     .union-sub-chip:hover { background: var(--surface-2); border-color: var(--accent); color: var(--text); }
@@ -1340,7 +1354,7 @@
     .family-event-modal { max-width: 420px; }
     .family-event-hint {
       margin: 10px 2px 0;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       color: var(--faint);
       line-height: 1.45;
     }
@@ -1356,7 +1370,7 @@
     .summary-label {
       display: block;
       margin: 0 0 5px 2px;
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       font-weight: 700;
       color: var(--muted);
     }
@@ -1367,7 +1381,7 @@
       border-radius: 10px;
       background: var(--accent-soft);
       color: var(--text);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       font-weight: 650;
       line-height: 1.45;
       overflow-wrap: anywhere;
@@ -1382,15 +1396,15 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--surface-2);
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale, 1));
       font-weight: 700;
     }
-    .author-badge-icon { flex: none; font-size: 15px; line-height: 1; }
+    .author-badge-icon { flex: none; font-size: calc(15px * var(--font-scale, 1)); line-height: 1; }
     .author-badge-name { min-width: 0; overflow-wrap: anywhere; }
     .author-badge-note {
       margin-left: auto;
       flex: none;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       font-weight: 600;
       color: var(--faint);
       white-space: nowrap;
@@ -1421,7 +1435,7 @@
       justify-content: center;
       height: 38px;
       border-radius: 10px;
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--font-scale, 1));
       font-weight: 700;
       color: var(--muted);
       white-space: nowrap;
@@ -1434,7 +1448,7 @@
     }
     .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
     @media (max-width: 420px) {
-      .seg span { font-size: 12.5px; }
+      .seg span { font-size: calc(12.5px * var(--font-scale, 1)); }
     }
 
     .switch-row {
@@ -1481,11 +1495,11 @@
     .switch-input:checked + .switch-ui { background: var(--urgent-bg); }
     .switch-input:checked + .switch-ui::after { transform: translateX(16px); }
     .switch-input:focus-visible + .switch-ui { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .switch-text { font-size: 14px; font-weight: 700; line-height: 1.4; }
+    .switch-text { font-size: calc(14px * var(--font-scale, 1)); font-weight: 700; line-height: 1.4; }
     .switch-text small {
       display: block;
       margin-top: 2px;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       font-weight: 500;
       color: var(--muted);
     }
@@ -1500,7 +1514,7 @@
       border-radius: 12px;
       background: var(--field-bg);
       color: var(--muted);
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale, 1));
       font-weight: 650;
       cursor: pointer;
       transition: border-color 0.12s ease, color 0.12s ease;
@@ -1508,10 +1522,10 @@
     .photo-pick:hover { border-color: var(--accent); color: var(--text); }
     .photo-pick.is-busy { opacity: 0.6; pointer-events: none; }
     .sr-only:focus-visible + .photo-pick { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .photo-pick-icon { font-size: 16px; line-height: 1; }
+    .photo-pick-icon { font-size: calc(16px * var(--font-scale, 1)); line-height: 1; }
     .photo-count-text {
       margin: 8px 2px 0;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 650;
       color: var(--accent);
     }
@@ -1545,7 +1559,7 @@
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.68);
       color: #FFFFFF;
-      font-size: 11px;
+      font-size: calc(11px * var(--font-scale, 1));
       font-weight: 700;
       line-height: 1;
       display: inline-flex;
@@ -1564,7 +1578,7 @@
       border-radius: 50%;
       background: rgba(0, 0, 0, 0.68);
       color: #FFFFFF;
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       line-height: 1;
       cursor: pointer;
       display: grid;
@@ -1578,7 +1592,7 @@
       border-radius: 10px;
       background: var(--danger-soft);
       color: var(--danger-text);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       font-weight: 650;
       line-height: 1.45;
       overflow-wrap: anywhere;
@@ -1596,15 +1610,15 @@
     }
     .pin-target {
       margin: 2px 0 6px;
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale, 1));
       font-weight: 700;
       line-height: 1.5;
       overflow-wrap: anywhere;
     }
-    .pin-desc { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .pin-desc { margin: 0 0 12px; font-size: calc(12.5px * var(--font-scale, 1)); color: var(--muted); line-height: 1.5; }
     .pin-input {
       text-align: center;
-      font-size: 22px;
+      font-size: calc(22px * var(--font-scale, 1));
       letter-spacing: 0.35em;
       padding: 12px 12px 12px calc(12px + 0.35em);
     }
@@ -1631,22 +1645,22 @@
       background: var(--accent-soft);
       display: grid;
       place-items: center;
-      font-size: 22px;
+      font-size: calc(22px * var(--font-scale, 1));
       line-height: 1;
     }
     .profile-info { min-width: 0; }
     .profile-name {
       margin: 0;
-      font-size: 18px;
+      font-size: calc(18px * var(--font-scale, 1));
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.35;
       overflow-wrap: anywhere;
     }
-    .profile-emp { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .profile-emp { margin: 2px 0 0; font-size: calc(13px * var(--font-scale, 1)); font-weight: 600; color: var(--muted); }
     .profile-desc {
       margin: 12px 2px 0;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       line-height: 1.55;
       color: var(--muted);
     }
@@ -1699,7 +1713,7 @@
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.24);
       color: #FFFFFF;
-      font-size: 19px;
+      font-size: calc(19px * var(--font-scale, 1));
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -1717,7 +1731,7 @@
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.24);
       color: #FFFFFF;
-      font-size: 16px;
+      font-size: calc(16px * var(--font-scale, 1));
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -1737,7 +1751,7 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.24);
       color: #FFFFFF;
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -1751,13 +1765,13 @@
       max-width: 900px;
       text-align: center;
       color: rgba(255, 255, 255, 0.78);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       line-height: 1.45;
       overflow-wrap: anywhere;
       pointer-events: none;
     }
     .lightbox-caption:empty { display: none; }
-    .lightbox-error { color: #FFFFFF; font-size: 14px; text-align: center; padding: 24px; margin: auto; }
+    .lightbox-error { color: #FFFFFF; font-size: calc(14px * var(--font-scale, 1)); text-align: center; padding: 24px; margin: auto; }
 
     /* ---------- 토스트 ---------- */
     .toast {
@@ -1770,7 +1784,7 @@
       border-radius: 12px;
       background: var(--toast-bg);
       color: var(--toast-fg);
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--font-scale, 1));
       font-weight: 650;
       line-height: 1.4;
       text-align: center;
@@ -1795,7 +1809,7 @@
       gap: 12px;
       background: var(--bg);
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--font-scale, 1));
       font-weight: 600;
     }
     .boot[hidden] { display: none; }
@@ -1831,7 +1845,7 @@
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       font-weight: 750;
       cursor: pointer;
       white-space: nowrap;
@@ -1844,7 +1858,7 @@
     }
     .gate-info {
       margin: 8px 2px 0;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 600;
       color: var(--warn-text);
       line-height: 1.4;
@@ -1862,7 +1876,7 @@
       background: var(--warn-soft);
       color: var(--warn-text);
       font-family: inherit;
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       font-weight: 750;
       cursor: pointer;
       white-space: nowrap;
@@ -1877,7 +1891,7 @@
       background: var(--warn-soft);
       border-color: var(--warn-border);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 750;
     }
     .admin-btn:hover { background: var(--warn-soft); filter: brightness(0.98); }
@@ -1892,9 +1906,9 @@
     .admin-section:first-child { padding-top: 4px; }
     .admin-section:last-child { border-bottom: 0; }
     .admin-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .admin-h3 { margin: 0 0 8px; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .admin-h3 { margin: 0 0 8px; font-size: calc(14.5px * var(--font-scale, 1)); font-weight: 800; letter-spacing: -0.01em; }
     .admin-sec-head .admin-h3 { margin-bottom: 0; }
-    .admin-count { font-size: 12px; font-weight: 650; color: var(--faint); }
+    .admin-count { font-size: calc(12px * var(--font-scale, 1)); font-weight: 650; color: var(--faint); }
     .admin-filter-seg { margin: 8px 0 10px; }
     .admin-member-list { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto; }
     .admin-member {
@@ -1908,30 +1922,30 @@
     }
     .admin-member.is-off { opacity: 0.62; }
     .admin-member-info { flex: 1 1 auto; min-width: 0; }
-    .admin-member-name { margin: 0; font-size: 13.5px; font-weight: 750; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-    .admin-member-meta { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+    .admin-member-name { margin: 0; font-size: calc(13.5px * var(--font-scale, 1)); font-weight: 750; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .admin-member-meta { margin: 2px 0 0; font-size: calc(11.5px * var(--font-scale, 1)); color: var(--muted); overflow-wrap: anywhere; }
     .admin-member-actions { flex: none; display: flex; flex-direction: column; gap: 4px; }
-    .admin-member-actions .btn { min-height: 30px; padding: 0 8px; font-size: 11.5px; border-radius: 8px; }
-    .admin-tag { display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 750; }
+    .admin-member-actions .btn { min-height: 30px; padding: 0 8px; font-size: calc(11.5px * var(--font-scale, 1)); border-radius: 8px; }
+    .admin-tag { display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: calc(10.5px * var(--font-scale, 1)); font-weight: 750; }
     .admin-tag.role-admin { background: var(--accent-soft); color: var(--accent); }
     .admin-tag.kicked { background: var(--danger-soft); color: var(--danger-text); }
     .admin-tag.me { background: var(--surface-2); color: var(--muted); }
     .admin-add { margin-top: 10px; }
-    .admin-add summary { cursor: pointer; font-size: 13px; font-weight: 750; color: var(--accent); padding: 4px 2px; }
+    .admin-add summary { cursor: pointer; font-size: calc(13px * var(--font-scale, 1)); font-weight: 750; color: var(--accent); padding: 4px 2px; }
     .admin-add-form { display: grid; gap: 8px; margin-top: 8px; }
     .admin-add-form .field-input { width: 100%; }
     .admin-inline { display: flex; gap: 6px; }
     .admin-inline .field-input { flex: 1 1 auto; min-width: 0; }
     .admin-inline .btn { flex: none; }
-    .admin-msg { margin: 8px 2px 0; font-size: 12px; font-weight: 650; color: var(--accent); }
+    .admin-msg { margin: 8px 2px 0; font-size: calc(12px * var(--font-scale, 1)); font-weight: 650; color: var(--accent); }
     .admin-msg.is-error { color: var(--danger-text); }
     .admin-notice-list { display: flex; flex-direction: column; gap: 6px; }
     .admin-notice { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--field-bg); }
     .admin-notice-info { flex: 1 1 auto; min-width: 0; }
-    .admin-notice-title { margin: 0; font-size: 13px; font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .admin-notice-meta { margin: 2px 0 0; font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .admin-notice-title { margin: 0; font-size: calc(13px * var(--font-scale, 1)); font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .admin-notice-meta { margin: 2px 0 0; font-size: calc(11px * var(--font-scale, 1)); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .admin-notice-actions { flex: none; display: flex; gap: 4px; }
-    .admin-notice-actions .btn { min-height: 32px; padding: 0 8px; font-size: 11.5px; border-radius: 8px; }
+    .admin-notice-actions .btn { min-height: 32px; padding: 0 8px; font-size: calc(11.5px * var(--font-scale, 1)); border-radius: 8px; }
 
     /* ============================================================
        모바일 시트(하단에서 올라오는 모달)
@@ -1968,11 +1982,11 @@
       .top-actions { gap: 4px; }
       .top-actions .icon-btn { width: 36px; height: 36px; border-radius: 11px; }
       .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
-      .brand-title { font-size: 17px; }
-      .user-pill { max-width: 88px; height: 36px; padding: 0 8px; font-size: 12.5px; }
+      .brand-title { font-size: calc(17px * var(--font-scale, 1)); }
+      .user-pill { max-width: 88px; height: 36px; padding: 0 8px; font-size: calc(12.5px * var(--font-scale, 1)); }
       .admin-btn { width: 36px; height: 36px; padding: 0; justify-content: center; }
       .admin-btn-text { display: none; }
-      .role-pill { height: 36px; padding: 0 8px; font-size: 11px; }
+      .role-pill { height: 36px; padding: 0 8px; font-size: calc(11px * var(--font-scale, 1)); }
     }
     @media (max-width: 380px) {
       .card-thumb { width: 64px; height: 64px; }
@@ -2005,7 +2019,7 @@
       border-radius: 11px;
       background: transparent;
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--font-scale, 1));
       font-weight: 750;
       cursor: pointer;
       white-space: nowrap;
@@ -2026,7 +2040,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -2043,10 +2057,10 @@
       box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
     }
     .att-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .att-cal-head .icon-btn { width: 38px; height: 38px; font-size: 20px; border-radius: 11px; padding: 0 0 2px; }
+    .att-cal-head .icon-btn { width: 38px; height: 38px; font-size: calc(20px * var(--font-scale, 1)); border-radius: 11px; padding: 0 0 2px; }
     .att-cal-title-wrap { flex: 1 1 auto; text-align: center; min-width: 0; }
-    .att-cal-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-    .att-cal-sub { margin: 2px 0 0; font-size: 11.5px; color: var(--faint); font-weight: 600; }
+    .att-cal-title { margin: 0; font-size: calc(18px * var(--font-scale, 1)); font-weight: 800; letter-spacing: -0.02em; }
+    .att-cal-sub { margin: 2px 0 0; font-size: calc(11.5px * var(--font-scale, 1)); color: var(--faint); font-weight: 600; }
     .att-quick-row { display: flex; align-items: center; gap: 6px; margin: 8px 0 6px; flex-wrap: wrap; }
     .att-mini-btn {
       min-height: 30px;
@@ -2055,20 +2069,20 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--muted);
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       font-weight: 700;
       cursor: pointer;
     }
     .att-mini-btn:hover { border-color: var(--border-strong); color: var(--text); }
     .att-mini-btn.active { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-    .att-load-state { margin-left: auto; font-size: 11.5px; color: var(--faint); font-weight: 600; }
+    .att-load-state { margin-left: auto; font-size: calc(11.5px * var(--font-scale, 1)); color: var(--faint); font-weight: 600; }
     .att-banner { margin: 6px 0; }
     .att-weekdays,
     .att-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
     .att-weekdays { margin-top: 6px; }
     .att-weekdays span {
       text-align: center;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       font-weight: 750;
       color: var(--muted);
       padding: 4px 0;
@@ -2098,7 +2112,7 @@
     .att-day-empty { border: 0; background: transparent; cursor: default; min-height: 62px; }
     .att-day.has-entry { background: var(--field-bg); }
     .att-day.is-today { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-ring); }
-    .att-day-num { font-size: 12.5px; font-weight: 750; line-height: 1.1; padding: 0 2px; }
+    .att-day-num { font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 750; line-height: 1.1; padding: 0 2px; }
     .att-day.is-sun .att-day-num { color: #D92D20; }
     .att-day.is-sat .att-day-num { color: #2457D6; }
     .att-day.is-today .att-day-num { color: var(--accent); font-weight: 800; }
@@ -2108,7 +2122,7 @@
       padding: 2px 4px;
       border-radius: 6px;
       color: #FFFFFF;
-      font-size: 10px;
+      font-size: calc(10px * var(--font-scale, 1));
       font-weight: 750;
       line-height: 1.25;
       white-space: nowrap;
@@ -2118,25 +2132,25 @@
     }
     .att-day-memo {
       display: block;
-      font-size: 9.5px;
+      font-size: calc(9.5px * var(--font-scale, 1));
       color: var(--faint);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       padding: 0 1px;
     }
-    .att-day-add { margin-top: auto; font-size: 11px; color: var(--faint); opacity: 0.45; text-align: right; line-height: 1; }
+    .att-day-add { margin-top: auto; font-size: calc(11px * var(--font-scale, 1)); color: var(--faint); opacity: 0.45; text-align: right; line-height: 1; }
     .att-day.has-entry .att-day-add { display: none; }
     .att-legend { display: flex; flex-wrap: wrap; gap: 5px 10px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border); }
-    .att-legend-item { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 650; color: var(--muted); }
+    .att-legend-item { display: inline-flex; align-items: center; gap: 4px; font-size: calc(11px * var(--font-scale, 1)); font-weight: 650; color: var(--muted); }
     .att-legend-dot { width: 9px; height: 9px; border-radius: 3px; flex: none; }
-    .att-sec-title { margin: 0 0 8px; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .att-sec-title { margin: 0 0 8px; font-size: calc(14.5px * var(--font-scale, 1)); font-weight: 800; letter-spacing: -0.01em; }
     .att-sum-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border); }
     .att-sum-row:last-child { border-bottom: 0; }
-    .att-sum-label { flex: none; min-width: 58px; padding: 2px 7px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 750; text-align: center; }
-    .att-sum-text { flex: 1 1 auto; font-size: 13px; font-weight: 650; color: var(--text); line-height: 1.5; overflow-wrap: anywhere; }
-    .att-share-desc { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-    .att-entry-date { margin: 0 0 10px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .att-sum-label { flex: none; min-width: 58px; padding: 2px 7px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 750; text-align: center; }
+    .att-sum-text { flex: 1 1 auto; font-size: calc(13px * var(--font-scale, 1)); font-weight: 650; color: var(--text); line-height: 1.5; overflow-wrap: anywhere; }
+    .att-share-desc { margin: 0 0 10px; font-size: calc(12.5px * var(--font-scale, 1)); color: var(--muted); line-height: 1.5; }
+    .att-entry-date { margin: 0 0 10px; font-size: calc(15px * var(--font-scale, 1)); font-weight: 800; letter-spacing: -0.01em; }
     .att-type-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .att-type-chip {
       display: inline-flex;
@@ -2148,7 +2162,7 @@
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       font-weight: 700;
       cursor: pointer;
     }
@@ -2168,18 +2182,18 @@
     #attEntryModal .modal-head { flex: 0 0 auto; }
     #attEntryModal .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     #attEntryModal .modal-foot { flex: 0 0 auto; }
-    .att-share-line { margin: 4px 0; font-size: 13.5px; font-weight: 700; }
-    .att-msg { margin: 6px 0; font-size: 12.5px; font-weight: 650; color: var(--muted); }
+    .att-share-line { margin: 4px 0; font-size: calc(13.5px * var(--font-scale, 1)); font-weight: 700; }
+    .att-msg { margin: 6px 0; font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 650; color: var(--muted); }
     .att-msg.is-error { color: var(--danger-text); }
     .att-lock-card { text-align: center; }
-    .att-lock-card p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
-    .att-basis-note { margin: 4px 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+    .att-lock-card p { margin: 0 0 10px; font-size: calc(13.5px * var(--font-scale, 1)); color: var(--muted); }
+    .att-basis-note { margin: 4px 0 8px; font-size: calc(11.5px * var(--font-scale, 1)); color: var(--muted); line-height: 1.55; }
     .att-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-    .att-export-hint { margin: 2px 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+    .att-export-hint { margin: 2px 0 8px; font-size: calc(11.5px * var(--font-scale, 1)); color: var(--muted); line-height: 1.5; }
     .att-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 6px 0 4px; }
     .att-stat { padding: 8px 6px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); text-align: center; }
-    .att-stat-num { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
-    .att-stat-label { display: block; margin-top: 1px; font-size: 10.5px; color: var(--muted); font-weight: 650; }
+    .att-stat-num { display: block; font-size: calc(15px * var(--font-scale, 1)); font-weight: 800; letter-spacing: -0.02em; }
+    .att-stat-label { display: block; margin-top: 1px; font-size: calc(10.5px * var(--font-scale, 1)); color: var(--muted); font-weight: 650; }
     .att-admin-scroll {
       overflow: auto;
       max-height: 70vh;
@@ -2188,7 +2202,7 @@
       background: var(--surface);
       -webkit-overflow-scrolling: touch;
     }
-    table.att-grid { border-collapse: separate; border-spacing: 0; font-size: 10.5px; min-width: max-content; }
+    table.att-grid { border-collapse: separate; border-spacing: 0; font-size: calc(10.5px * var(--font-scale, 1)); min-width: max-content; }
     table.att-grid th,
     table.att-grid td {
       border-right: 1px solid var(--border);
@@ -2200,13 +2214,13 @@
       white-space: nowrap;
     }
     table.att-grid thead th { background: var(--surface-2); font-weight: 750; color: var(--muted); position: sticky; top: 0; z-index: 2; }
-    table.att-grid thead tr:nth-child(2) th { top: 26px; font-size: 9.5px; color: var(--faint); }
+    table.att-grid thead tr:nth-child(2) th { top: 26px; font-size: calc(9.5px * var(--font-scale, 1)); color: var(--faint); }
     table.att-grid .att-sticky { position: sticky; z-index: 3; background: var(--surface); }
     table.att-grid thead .att-sticky { z-index: 5; background: var(--surface-2); }
     table.att-grid .att-sticky-1 { left: 0; min-width: 30px; width: 30px; }
     table.att-grid .att-sticky-2 { left: 30px; min-width: 68px; width: 68px; }
     table.att-grid .att-sticky-3 { left: 98px; min-width: 58px; width: 58px; text-align: left; padding-left: 5px; font-weight: 750; }
-    table.att-grid td.att-cell { font-size: 9.5px; font-weight: 750; padding: 2px 0; }
+    table.att-grid td.att-cell { font-size: calc(9.5px * var(--font-scale, 1)); font-weight: 750; padding: 2px 0; }
     table.att-grid td.att-cell.has { color: #FFFFFF; }
     table.att-grid tfoot td, table.att-grid tfoot th { background: var(--surface-2); font-weight: 750; }
     table.att-grid tfoot .att-sticky { background: var(--surface-2); text-align: left; padding-left: 5px; color: var(--muted); }
@@ -2215,10 +2229,10 @@
     .att-rate-low { color: #B42318; }
     .att-rate-mid { color: #8A4B08; }
     .att-rate-full { color: #067647; }
-    .att-day-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .att-day-table { width: 100%; border-collapse: collapse; font-size: calc(12px * var(--font-scale, 1)); }
     .att-day-table th, .att-day-table td { padding: 6px 5px; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
-    .att-day-table th { background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 750; }
-    .att-day-table td.att-day-names { text-align: left; white-space: normal; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .att-day-table th { background: var(--surface-2); color: var(--muted); font-size: calc(11px * var(--font-scale, 1)); font-weight: 750; }
+    .att-day-table td.att-day-names { text-align: left; white-space: normal; color: var(--muted); font-size: calc(11px * var(--font-scale, 1)); line-height: 1.4; }
     .att-day-table tr.is-weekend td { background: var(--field-bg); }
     .att-day-table tr.is-today td { background: var(--accent-soft); }
     .att-day-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-top: 4px; }
@@ -2230,11 +2244,11 @@
 
     /* 출근기록부 입력 팝업 — 메뉴 방식 + 직접입력 */
     .att-type-block { margin-bottom: 10px; }
-    .att-type-block-label { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: -0.01em; }
+    .att-type-block-label { margin: 0 0 6px; font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 800; color: var(--muted); letter-spacing: -0.01em; }
     .att-type-groups { display: flex; flex-direction: column; gap: 8px; }
     .att-type-group { padding: 8px 9px 9px; border: 1px solid var(--border); border-radius: 12px; background: var(--field-bg); }
-    .att-type-group-label { margin: 0 0 5px; font-size: 11px; font-weight: 750; color: var(--faint); }
-    .att-type-chip { min-height: 34px; padding: 0 10px; font-size: 12.5px; }
+    .att-type-group-label { margin: 0 0 5px; font-size: calc(11px * var(--font-scale, 1)); font-weight: 750; color: var(--faint); }
+    .att-type-chip { min-height: 34px; padding: 0 10px; font-size: calc(12.5px * var(--font-scale, 1)); }
     .att-type-chip.is-special { border-color: var(--danger-border); }
     .att-type-chip.att-type-direct { border-style: dashed; border-color: var(--accent); color: var(--accent); }
     .att-type-chip.att-type-direct.active { background: var(--accent); color: var(--accent-fg); border-style: solid; }
@@ -2244,22 +2258,22 @@
     #attEntryModal { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
     #attEntryModal .modal.att-modal { border-radius: 18px; }
     #attEntryModal .modal-head { padding: 9px 12px 6px 14px; }
-    #attEntryModal .modal-head .icon-btn { width: 32px; height: 32px; font-size: 13px; }
-    #attEntryModal .modal-title { font-size: 16px; }
+    #attEntryModal .modal-head .icon-btn { width: 32px; height: 32px; font-size: calc(13px * var(--font-scale, 1)); }
+    #attEntryModal .modal-title { font-size: calc(16px * var(--font-scale, 1)); }
     #attEntryModal .modal-body { padding: 2px 12px 8px; }
     #attEntryModal .att-entry-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 0 0 5px; }
-    #attEntryModal .att-entry-head .att-entry-date { margin: 0; flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.3; }
-    #attEntryModal .att-multi-toggle { flex: none; display: inline-flex; align-items: center; gap: 3px; min-height: 26px; padding: 2px 8px; border-radius: 999px; border: 1.3px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; line-height: 1.15; }
+    #attEntryModal .att-entry-head .att-entry-date { margin: 0; flex: 1 1 auto; min-width: 0; font-size: calc(13px * var(--font-scale, 1)); line-height: 1.3; }
+    #attEntryModal .att-multi-toggle { flex: none; display: inline-flex; align-items: center; gap: 3px; min-height: 26px; padding: 2px 8px; border-radius: 999px; border: 1.3px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: calc(11px * var(--font-scale, 1)); font-weight: 800; cursor: pointer; white-space: nowrap; line-height: 1.15; }
     #attEntryModal .att-multi-toggle.active { background: var(--accent); color: var(--accent-fg); }
     .att-mini-cal { margin: 2px 0 6px; padding: 6px 7px 5px; border: 1px solid var(--border); border-radius: 12px; background: var(--field-bg); }
     .att-mini-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
-    .att-mini-title { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
-    .att-mini-nav { width: 28px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; padding: 0; }
-    .att-mini-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-bottom: 2px; text-align: center; font-size: 9.5px; font-weight: 750; color: var(--faint); }
+    .att-mini-title { font-size: calc(12px * var(--font-scale, 1)); font-weight: 800; letter-spacing: -0.01em; }
+    .att-mini-nav { width: 28px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: calc(15px * var(--font-scale, 1)); font-weight: 800; line-height: 1; cursor: pointer; padding: 0; }
+    .att-mini-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-bottom: 2px; text-align: center; font-size: calc(9.5px * var(--font-scale, 1)); font-weight: 750; color: var(--faint); }
     .att-mini-weekdays .sun { color: #D92D20; }
     .att-mini-weekdays .sat { color: #2457D6; }
     .att-mini-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
-    .att-mini-cell { height: 27px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 9px; border: 1.2px solid transparent; background: transparent; color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .att-mini-cell { height: 27px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 9px; border: 1.2px solid transparent; background: transparent; color: var(--text); font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 700; cursor: pointer; }
     .att-mini-cell.is-sun { color: #D92D20; }
     .att-mini-cell.is-sat { color: #2457D6; }
     .att-mini-cell.is-today { border-color: var(--accent); }
@@ -2267,28 +2281,28 @@
     .att-mini-cell.is-selected.is-sun, .att-mini-cell.is-selected.is-sat { color: var(--accent-fg); }
     .att-mini-cell:active { transform: scale(0.94); }
     .att-mini-cell.att-mini-empty { pointer-events: none; }
-    .att-mini-summary { display: flex; align-items: center; gap: 5px; margin-top: 5px; padding-top: 4px; border-top: 1px dashed var(--border); font-size: 10.5px; }
+    .att-mini-summary { display: flex; align-items: center; gap: 5px; margin-top: 5px; padding-top: 4px; border-top: 1px dashed var(--border); font-size: calc(10.5px * var(--font-scale, 1)); }
     .att-mini-count { flex: none; padding: 2px 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 800; white-space: nowrap; }
     .att-mini-dates { flex: 1 1 auto; min-width: 0; color: var(--muted); font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
-    .att-mini-clear { flex: none; border: 0; background: transparent; color: #B42318; font-size: 10.5px; font-weight: 800; text-decoration: underline; cursor: pointer; padding: 2px 3px; }
+    .att-mini-clear { flex: none; border: 0; background: transparent; color: #B42318; font-size: calc(10.5px * var(--font-scale, 1)); font-weight: 800; text-decoration: underline; cursor: pointer; padding: 2px 3px; }
     #attEntryModal .att-type-block { margin-bottom: 5px; }
-    #attEntryModal .att-type-block-label { margin: 0 0 3px; font-size: 10.5px; }
+    #attEntryModal .att-type-block-label { margin: 0 0 3px; font-size: calc(10.5px * var(--font-scale, 1)); }
     #attEntryModal .att-type-chips { gap: 4px; margin-bottom: 0; }
     #attEntryModal .att-type-groups { gap: 4px; }
     #attEntryModal .att-type-group { padding: 4px 6px 5px; border-radius: 10px; }
-    #attEntryModal .att-type-group-label { margin: 0 0 3px; font-size: 10px; line-height: 1.2; }
-    #attEntryModal .att-type-chip { min-height: 27px; padding: 2px 8px; gap: 4px; font-size: 11.5px; border-width: 1.2px; line-height: 1.15; }
+    #attEntryModal .att-type-group-label { margin: 0 0 3px; font-size: calc(10px * var(--font-scale, 1)); line-height: 1.2; }
+    #attEntryModal .att-type-chip { min-height: 27px; padding: 2px 8px; gap: 4px; font-size: calc(11.5px * var(--font-scale, 1)); border-width: 1.2px; line-height: 1.15; }
     #attEntryModal .att-type-chip .att-type-dot { width: 7px; height: 7px; }
     #attEntryModal .field { margin-bottom: 6px; }
-    #attEntryModal .field-label { margin: 0 0 3px 2px; font-size: 11.5px; }
-    #attEntryModal .field-input { min-height: 34px; padding: 6px 10px; font-size: 14px; border-radius: 10px; }
-    #attEntryModal .field-input::placeholder { font-size: 12.5px; }
+    #attEntryModal .field-label { margin: 0 0 3px 2px; font-size: calc(11.5px * var(--font-scale, 1)); }
+    #attEntryModal .field-input { min-height: 34px; padding: 6px 10px; font-size: calc(14px * var(--font-scale, 1)); border-radius: 10px; }
+    #attEntryModal .field-input::placeholder { font-size: calc(12.5px * var(--font-scale, 1)); }
     #attEntryModal #attCustomWrap { margin-bottom: 6px; }
     #attEntryModal .modal-foot { padding: 7px 12px calc(8px + env(safe-area-inset-bottom)); gap: 6px; }
-    #attEntryModal .modal-foot .btn { min-height: 38px; font-size: 14px; border-radius: 11px; }
+    #attEntryModal .modal-foot .btn { min-height: 38px; font-size: calc(14px * var(--font-scale, 1)); border-radius: 11px; }
 
     /* 관리자 — 현장 양식 미리보기(항목별 날짜표) */
-    table.att-form-grid { border-collapse: separate; border-spacing: 0; font-size: 10px; min-width: max-content; }
+    table.att-form-grid { border-collapse: separate; border-spacing: 0; font-size: calc(10px * var(--font-scale, 1)); min-width: max-content; }
     table.att-form-grid th,
     table.att-form-grid td {
       border-right: 1px solid var(--border);
@@ -2300,33 +2314,33 @@
       white-space: nowrap;
     }
     table.att-form-grid thead th { background: var(--surface-2); color: var(--muted); font-weight: 750; position: sticky; top: 0; z-index: 2; }
-    table.att-form-grid thead tr:nth-child(2) th { top: 22px; font-size: 9.5px; color: var(--faint); }
-    table.att-form-grid .att-fg-a { position: sticky; left: 0; z-index: 3; min-width: 46px; width: 46px; max-width: 46px; background: var(--surface); font-weight: 750; white-space: normal; font-size: 9.5px; line-height: 1.25; }
-    table.att-form-grid .att-fg-b { position: sticky; left: 46px; z-index: 3; min-width: 54px; width: 54px; max-width: 54px; background: var(--surface); font-weight: 750; white-space: normal; font-size: 10px; line-height: 1.25; }
+    table.att-form-grid thead tr:nth-child(2) th { top: 22px; font-size: calc(9.5px * var(--font-scale, 1)); color: var(--faint); }
+    table.att-form-grid .att-fg-a { position: sticky; left: 0; z-index: 3; min-width: 46px; width: 46px; max-width: 46px; background: var(--surface); font-weight: 750; white-space: normal; font-size: calc(9.5px * var(--font-scale, 1)); line-height: 1.25; }
+    table.att-form-grid .att-fg-b { position: sticky; left: 46px; z-index: 3; min-width: 54px; width: 54px; max-width: 54px; background: var(--surface); font-weight: 750; white-space: normal; font-size: calc(10px * var(--font-scale, 1)); line-height: 1.25; }
     table.att-form-grid thead .att-fg-a, table.att-form-grid thead .att-fg-b { z-index: 5; background: var(--surface-2); }
     table.att-form-grid tfoot .att-fg-foot-label { position: sticky; left: 0; z-index: 4; min-width: 100px; text-align: left; padding-left: 6px; background: var(--surface-2); color: var(--muted); }
-    table.att-form-grid .att-fg-memo { min-width: 84px; max-width: 110px; white-space: normal; text-align: left; padding: 2px 4px; font-size: 9.5px; color: var(--muted); background: var(--surface); }
+    table.att-form-grid .att-fg-memo { min-width: 84px; max-width: 110px; white-space: normal; text-align: left; padding: 2px 4px; font-size: calc(9.5px * var(--font-scale, 1)); color: var(--muted); background: var(--surface); }
     table.att-form-grid thead .att-fg-memo { background: var(--surface-2); }
     table.att-form-grid .att-fg-cat { background: var(--surface-2); color: var(--text); }
     table.att-form-grid .att-fg-item { color: var(--text); }
     table.att-form-grid td.is-weekend, table.att-form-grid th.is-weekend { background: var(--field-bg); }
-    table.att-form-grid tbody td { font-size: 10px; }
+    table.att-form-grid tbody td { font-size: calc(10px * var(--font-scale, 1)); }
     table.att-form-grid tbody td:not(.att-fg-a):not(.att-fg-b):not(.att-fg-memo) { color: var(--text); font-weight: 600; }
     table.att-form-grid tr.is-special td.att-fg-item { color: #B42318; }
     table.att-form-grid tfoot td { background: var(--surface-2); font-weight: 750; }
     table.att-form-grid tfoot td.att-fg-count { font-weight: 800; }
-    table.att-form-grid .att-fg-empty { padding: 18px 10px; color: var(--muted); font-size: 12px; }
+    table.att-form-grid .att-fg-empty { padding: 18px 10px; color: var(--muted); font-size: calc(12px * var(--font-scale, 1)); }
 
     /* 관리자 — 개인별 월간 현황 */
-    .att-member-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .att-member-table { width: 100%; border-collapse: collapse; font-size: calc(11.5px * var(--font-scale, 1)); }
     .att-member-table th, .att-member-table td { padding: 5px 4px; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
-    .att-member-table th { background: var(--surface-2); color: var(--muted); font-size: 10.5px; font-weight: 750; position: sticky; top: 0; }
+    .att-member-table th { background: var(--surface-2); color: var(--muted); font-size: calc(10.5px * var(--font-scale, 1)); font-weight: 750; position: sticky; top: 0; }
     .att-member-table .att-mem-name { font-weight: 750; text-align: left; padding-left: 5px; }
     .att-member-table .att-mem-has { font-weight: 800; color: var(--accent); }
     .att-member-table .att-mem-zero { color: var(--faint); }
     .att-member-table .att-mem-total { font-weight: 800; background: var(--accent-soft); }
     .att-member-table .att-mem-ot { font-weight: 800; color: #B42318; }
-    .att-member-table td.att-day-names { text-align: left; white-space: normal; color: var(--muted); font-size: 10.5px; min-width: 80px; }
+    .att-member-table td.att-day-names { text-align: left; white-space: normal; color: var(--muted); font-size: calc(10.5px * var(--font-scale, 1)); min-width: 80px; }
     /* ============================================================
        🪪 출근판 (디지털 출근 명찰판 · GPS 출근 체크 · 근태운영자/관리자 도구)
        ============================================================ */
@@ -2342,10 +2356,10 @@
       box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
     }
     .board-date-row { display: flex; align-items: center; gap: 8px; }
-    .board-date-row .icon-btn { width: 40px; height: 40px; font-size: 15px; border-radius: 12px; padding: 0; flex: none; }
+    .board-date-row .icon-btn { width: 40px; height: 40px; font-size: calc(15px * var(--font-scale, 1)); border-radius: 12px; padding: 0; flex: none; }
     .board-date-wrap { flex: 1 1 auto; text-align: center; min-width: 0; }
-    .board-date-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-    .board-date-sub { margin: 2px 0 0; font-size: 11.5px; color: var(--faint); font-weight: 650; }
+    .board-date-title { margin: 0; font-size: calc(18px * var(--font-scale, 1)); font-weight: 800; letter-spacing: -0.02em; }
+    .board-date-sub { margin: 2px 0 0; font-size: calc(11.5px * var(--font-scale, 1)); color: var(--faint); font-weight: 650; }
     .board-shift-row { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
     .board-shift-badge {
       display: inline-flex;
@@ -2358,17 +2372,17 @@
       background: #FEF3C7;
       color: #92400E;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--font-scale, 1));
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
     }
     .board-shift-badge.is-swing { border-color: #60A5FA; background: #DBEAFE; color: #1E3A8A; }
-    .board-shift-mode { display: inline-block; padding: 2px 7px; border-radius: 7px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 750; }
+    .board-shift-mode { display: inline-block; padding: 2px 7px; border-radius: 7px; background: var(--surface-2); color: var(--muted); font-size: calc(11px * var(--font-scale, 1)); font-weight: 750; }
     .board-shift-hint { margin: 6px 0 0; text-align: center; }
     .board-summary { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; justify-content: center; }
-    .board-sum { display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 10px; font-size: 12px; font-weight: 750; border: 1px solid var(--border); background: var(--field-bg); color: var(--text); }
-    .board-sum b { font-size: 13.5px; font-weight: 850; }
+    .board-sum { display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 10px; font-size: calc(12px * var(--font-scale, 1)); font-weight: 750; border: 1px solid var(--border); background: var(--field-bg); color: var(--text); }
+    .board-sum b { font-size: calc(13.5px * var(--font-scale, 1)); font-weight: 850; }
     .board-sum-present { background: var(--bd-present); border-color: var(--bd-present); color: var(--bd-present-fg); }
     .board-sum-absent { background: var(--bd-absent); border-color: var(--bd-absent-border); color: var(--bd-absent-fg); }
     .board-sum-none { background: var(--bd-unchecked); border-color: var(--bd-unchecked); color: var(--bd-unchecked-fg); }
@@ -2387,7 +2401,7 @@
       background: var(--field-bg);
     }
     .board-absent-strip[hidden] { display: none; }
-    .board-absent-strip-label { flex: none; font-size: 11.5px; font-weight: 850; color: var(--muted); letter-spacing: -0.01em; }
+    .board-absent-strip-label { flex: none; font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 850; color: var(--muted); letter-spacing: -0.01em; }
     .board-absent-pill {
       display: inline-flex;
       align-items: center;
@@ -2397,30 +2411,30 @@
       background: var(--bd-absent);
       color: var(--bd-absent-fg);
       border: 1px solid var(--bd-absent-border);
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       font-weight: 800;
       line-height: 1.35;
       white-space: nowrap;
     }
     .board-absent-pill b { font-weight: 900; }
-    .board-absent-empty { font-size: 11.5px; font-weight: 700; color: var(--faint); }
+    .board-absent-empty { font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 700; color: var(--faint); }
 
-    .board-check-btn { min-height: 54px; font-size: 16px; font-weight: 800; border-radius: 14px; }
-    .board-check-status { margin: 8px 0 0; font-size: 13.5px; font-weight: 750; color: var(--text); line-height: 1.45; }
+    .board-check-btn { min-height: 54px; font-size: calc(16px * var(--font-scale, 1)); font-weight: 800; border-radius: 14px; }
+    .board-check-status { margin: 8px 0 0; font-size: calc(13.5px * var(--font-scale, 1)); font-weight: 750; color: var(--text); line-height: 1.45; }
     .board-check-status:empty { display: none; }
-    .board-check-msg { margin: 6px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+    .board-check-msg { margin: 6px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
     .board-check-msg.is-error { background: var(--danger-soft); color: var(--danger-text); }
 
-    .board-lock-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 9px 11px; border: 1px dashed var(--border-strong); border-radius: 12px; background: var(--field-bg); font-size: 12.5px; font-weight: 650; color: var(--muted); }
+    .board-lock-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 9px 11px; border: 1px dashed var(--border-strong); border-radius: 12px; background: var(--field-bg); font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 650; color: var(--muted); }
     .board-admin-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .board-admin-role { display: inline-block; padding: 3px 8px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 800; }
+    .board-admin-role { display: inline-block; padding: 3px 8px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 800; }
     .board-admin-role.is-clickable { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 2px; }
-    .board-admin-bar .btn { min-height: 36px; border-radius: 10px; font-size: 12.5px; }
+    .board-admin-bar .btn { min-height: 36px; border-radius: 10px; font-size: calc(12.5px * var(--font-scale, 1)); }
     .board-admin-msg { margin: 0; }
     .board-geo-panel { display: flex; flex-direction: column; gap: 8px; }
     .board-geo-panel .att-sec-title { margin: 0; }
-    .board-admin-only-tag { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 6px; background: var(--warn-soft); color: var(--warn-text); font-size: 10.5px; font-weight: 750; vertical-align: middle; }
-    .board-geo-now { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .board-admin-only-tag { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 6px; background: var(--warn-soft); color: var(--warn-text); font-size: calc(10.5px * var(--font-scale, 1)); font-weight: 750; vertical-align: middle; }
+    .board-geo-now { margin: 0; font-size: calc(12.5px * var(--font-scale, 1)); color: var(--muted); }
     .board-geo-now strong { color: var(--text); font-weight: 800; }
     .board-geo-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .board-geo-row .field-label { width: 100%; margin: 0; }
@@ -2428,11 +2442,11 @@
     .board-radius-input { flex: 1 1 90px; min-width: 0; width: 90px; }
 
     .board-board-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .board-board-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
-    .board-board-sub { font-size: 11px; color: var(--faint); font-weight: 600; }
-    .board-roster-info { margin: 5px 0 0; font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.45; }
+    .board-board-title { margin: 0; font-size: calc(15px * var(--font-scale, 1)); font-weight: 800; letter-spacing: -0.01em; }
+    .board-board-sub { font-size: calc(11px * var(--font-scale, 1)); color: var(--faint); font-weight: 600; }
+    .board-roster-info { margin: 5px 0 0; font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 700; color: var(--muted); line-height: 1.45; }
     .board-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 8px 0 10px; }
-    .board-legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 750; color: var(--muted); }
+    .board-legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 750; color: var(--muted); }
     .board-legend-dot { width: 13px; height: 16px; border-radius: 3px; flex: none; border: 1px solid #CBD5E1; }
     .board-legend-dot.l-present { background: linear-gradient(180deg, var(--bd-present) 0 26%, #FFFFFF 26% 100%); border: 2px solid var(--bd-present); }
     .board-legend-dot.l-off { background: linear-gradient(135deg, var(--bd-off) 0 52%, #FFFFFF 52% 100%); border-color: var(--bd-off); }
@@ -2533,7 +2547,7 @@
       position: absolute;
       top: 23.5%;
       left: 8.5%;
-      font-size: 5px;
+      font-size: calc(5px * var(--font-scale, 1));
       font-size: 5.2cqw;
       line-height: 1;
       letter-spacing: -0.03em;
@@ -2568,7 +2582,7 @@
     }
     .board-tile-name {
       display: block;
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       font-size: 14.2cqw;
       font-weight: 850;
       letter-spacing: -0.03em;
@@ -2587,7 +2601,7 @@
       border-radius: 4px;
       background: #FF6B1A;
       color: #FFFFFF;
-      font-size: 8px;
+      font-size: calc(8px * var(--font-scale, 1));
       font-size: 8.8cqw;
       font-weight: 850;
       line-height: 1.3;
@@ -2641,9 +2655,9 @@
       gap: 1.5px;
       padding: 0 7% 5%;
     }
-    .board-tile-offword { display: block; font-size: 17px; font-size: 18.5cqw; font-weight: 900; letter-spacing: 0.02em; line-height: 1.05; color: #111317; margin-bottom: 1px; }
-    .board-tile.state-off .board-tile-name { font-size: 12px; font-size: 13.5cqw; color: #111317; }
-    .board-tile.state-off .board-tile-sub { color: #6B7280; font-size: 7.5px; font-size: 7.8cqw; }
+    .board-tile-offword { display: block; font-size: calc(17px * var(--font-scale, 1)); font-size: 18.5cqw; font-weight: 900; letter-spacing: 0.02em; line-height: 1.05; color: #111317; margin-bottom: 1px; }
+    .board-tile.state-off .board-tile-name { font-size: calc(12px * var(--font-scale, 1)); font-size: 13.5cqw; color: #111317; }
+    .board-tile.state-off .board-tile-sub { color: #6B7280; font-size: calc(7.5px * var(--font-scale, 1)); font-size: 7.8cqw; }
 
     /* 부재 — 노란 딱지 + 아래 이름 */
     /* 노란 딱지가 카드를 덮으므로 사원증 기본 로고·문구·대각선은 숨긴다 (로고 겹침 방지) */
@@ -2706,7 +2720,7 @@
       width: 2.55em;
       max-width: 100%;
       text-align: center;
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale, 1));
       font-size: 16.5cqw;
       font-weight: 900;
       line-height: 1.15;
@@ -2714,7 +2728,7 @@
       color: var(--bd-absent-fg);
       word-break: break-all;
     }
-    .board-tile-reason.is-long { font-size: 11.5px; font-size: 12.6cqw; width: 3.3em; line-height: 1.2; }
+    .board-tile-reason.is-long { font-size: calc(11.5px * var(--font-scale, 1)); font-size: 12.6cqw; width: 3.3em; line-height: 1.2; }
     .badge-absent-bottom {
       position: absolute;
       left: 0;
@@ -2726,7 +2740,7 @@
       align-items: flex-end;
       padding: 0 7% 5%;
     }
-    .board-tile.state-absent .board-tile-name { font-size: 12px; font-size: 13.4cqw; }
+    .board-tile.state-absent .board-tile-name { font-size: calc(12px * var(--font-scale, 1)); font-size: 13.4cqw; }
     .board-tile.state-absent .badge-me { top: 4%; right: 4%; }
 
     /* 미출근 — 차가운 슬레이트 회색 카드 + 빨간 점선 테두리 + '미출근' 빨간 배지 (초록 카드와 확실히 구분) */
@@ -2773,7 +2787,7 @@
       border-radius: 4px;
       background: rgba(51, 65, 85, 0.88);
       color: #F8FAFC;
-      font-size: 7.2px;
+      font-size: calc(7.2px * var(--font-scale, 1));
       font-size: 7.8cqw;
       font-weight: 800;
       line-height: 1.45;
@@ -2794,7 +2808,7 @@
     .badge-frame-a, .badge-frame-b {
       display: block;
       padding: 2px 4px;
-      font-size: 9px;
+      font-size: calc(9px * var(--font-scale, 1));
       font-size: 10.2cqw;
       font-weight: 850;
       letter-spacing: -0.03em;
@@ -2806,8 +2820,8 @@
     .badge-frame-b { border-left: 1.5px solid #16181C; }
     .board-tile.is-placeholder .badge-body { padding-left: 5%; padding-right: 5%; }
     .board-tile.is-placeholder .badge-frame-a,
-    .board-tile.is-placeholder .badge-frame-b { padding: 1.5px 2px; font-size: 8px; font-size: 8.6cqw; letter-spacing: -0.05em; }
-    .badge-frame-note { display: block; margin-top: 2px; font-size: 7px; font-size: 7.6cqw; font-weight: 750; color: #475569; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .board-tile.is-placeholder .badge-frame-b { padding: 1.5px 2px; font-size: calc(8px * var(--font-scale, 1)); font-size: 8.6cqw; letter-spacing: -0.05em; }
+    .badge-frame-note { display: block; margin-top: 2px; font-size: calc(7px * var(--font-scale, 1)); font-size: 7.6cqw; font-weight: 750; color: #475569; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* 명단 외 추가 확인 필요 (서열표에 없는 정회원) */
     .board-extra {
@@ -2818,9 +2832,9 @@
       border: 1.5px solid #475569;
     }
     .board-extra-head { margin-bottom: 10px; }
-    .board-extra-title { margin: 0; font-size: 13px; font-weight: 800; color: #F8FAFC; letter-spacing: -0.01em; }
+    .board-extra-title { margin: 0; font-size: calc(13px * var(--font-scale, 1)); font-weight: 800; color: #F8FAFC; letter-spacing: -0.01em; }
     .board-extra-count { font-weight: 700; color: #CBD5E1; }
-    .board-extra-head .field-hint { margin: 3px 0 0; color: #CBD5E1; font-size: 11px; }
+    .board-extra-head .field-hint { margin: 3px 0 0; color: #CBD5E1; font-size: calc(11px * var(--font-scale, 1)); }
 
     .board-edit-guide {
       margin: 2px 0 10px;
@@ -2828,13 +2842,13 @@
       border-radius: 10px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 750;
       line-height: 1.45;
     }
     .board-edit-guide b { font-weight: 850; }
     .board-pick-section { margin-top: 10px; }
-    .board-pick-group-title { margin: 0 0 6px; font-size: 12px; font-weight: 850; color: var(--muted); letter-spacing: -0.01em; }
+    .board-pick-group-title { margin: 0 0 6px; font-size: calc(12px * var(--font-scale, 1)); font-weight: 850; color: var(--muted); letter-spacing: -0.01em; }
     .board-pick-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
     .board-pick-grid.board-pick-absent { grid-template-columns: 1fr 1fr; gap: 6px; }
     .board-pick-row {
@@ -2849,14 +2863,14 @@
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--font-scale, 1));
       font-weight: 750;
       cursor: pointer;
       text-align: left;
       transition: background 0.1s ease, border-color 0.1s ease, transform 0.08s ease;
       -webkit-tap-highlight-color: transparent;
     }
-    .board-pick-base .board-pick-row { min-height: 48px; font-size: 14.5px; font-weight: 800; }
+    .board-pick-base .board-pick-row { min-height: 48px; font-size: calc(14.5px * var(--font-scale, 1)); font-weight: 800; }
     .board-pick-row:active { transform: scale(0.98); }
     .board-pick-label { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .board-pick-check {
@@ -2869,7 +2883,7 @@
       border-radius: 50%;
       border: 1.5px dashed var(--border-strong);
       color: transparent;
-      font-size: 16px;
+      font-size: calc(16px * var(--font-scale, 1));
       font-weight: 900;
       line-height: 1;
       background: transparent;
@@ -2883,8 +2897,8 @@
     .board-pick-row.is-checked[data-kind="none"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
     .board-pick-row.is-checked[data-kind="none"] .board-pick-check { border-color: var(--accent); background: var(--accent); color: #FFFFFF; }
     .board-custom-wrap { margin-top: 8px; }
-    .board-custom-wrap .field-input { width: 100%; min-height: 48px; font-size: 15px; font-weight: 750; }
-    .board-edit-modal .modal-foot .board-edit-save { flex: 2 1 0; min-height: 50px; font-size: 15.5px; font-weight: 850; border-radius: 13px; }
+    .board-custom-wrap .field-input { width: 100%; min-height: 48px; font-size: calc(15px * var(--font-scale, 1)); font-weight: 750; }
+    .board-edit-modal .modal-foot .board-edit-save { flex: 2 1 0; min-height: 50px; font-size: calc(15.5px * var(--font-scale, 1)); font-weight: 850; border-radius: 13px; }
     .board-edit-modal .modal-foot #boardEditCancel { flex: 1 1 0; }
     .board-edit-modal .field-hint { margin: 8px 0 0; }
     @media (max-width: 350px) {
@@ -2893,7 +2907,7 @@
 
     .admin-tag.role-operator { background: #FEF3C7; color: #92400E; }
     .admin-sec-counts { display: flex; align-items: baseline; gap: 8px; }
-    .admin-member-actions .admin-role-select { min-height: 30px; width: 102px; padding: 0 4px; font-size: 11.5px; border-radius: 8px; }
+    .admin-member-actions .admin-role-select { min-height: 30px; width: 102px; padding: 0 4px; font-size: calc(11.5px * var(--font-scale, 1)); border-radius: 8px; }
 
     /* ---------- 👥 인원현황판 버튼 (정회원 전용 · 출근판 맨 위) ---------- */
     .board-roster-btn {
@@ -2911,7 +2925,7 @@
       background: var(--accent);
       color: var(--accent-fg);
       font-family: inherit;
-      font-size: 15.5px;
+      font-size: calc(15.5px * var(--font-scale, 1));
       font-weight: 850;
       letter-spacing: -0.01em;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
@@ -2930,11 +2944,11 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 850;
       line-height: 1.35;
     }
-    .roster-date-line { margin: 8px 0 2px; font-size: 16px; font-weight: 850; color: var(--text); line-height: 1.35; }
+    .roster-date-line { margin: 8px 0 2px; font-size: calc(16px * var(--font-scale, 1)); font-weight: 850; color: var(--text); line-height: 1.35; }
     .roster-day-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0; }
     .roster-day-tab {
       min-height: 46px;
@@ -2944,7 +2958,7 @@
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--font-scale, 1));
       font-weight: 800;
       cursor: pointer;
     }
@@ -2964,8 +2978,8 @@
       color: var(--text);
       text-align: center;
     }
-    .roster-stat .rs-num { display: block; font-size: 20px; font-weight: 900; line-height: 1.1; }
-    .roster-stat .rs-lbl { display: block; font-size: 10.5px; font-weight: 800; line-height: 1.2; opacity: 0.92; word-break: keep-all; }
+    .roster-stat .rs-num { display: block; font-size: calc(20px * var(--font-scale, 1)); font-weight: 900; line-height: 1.1; }
+    .roster-stat .rs-lbl { display: block; font-size: calc(10.5px * var(--font-scale, 1)); font-weight: 800; line-height: 1.2; opacity: 0.92; word-break: keep-all; }
     .roster-stat.rs-present { background: var(--bd-present); border-color: var(--bd-present); color: var(--bd-present-fg); }
     .roster-stat.rs-absent { background: var(--bd-absent); border-color: var(--bd-absent-border); color: var(--bd-absent-fg); }
     .roster-stat.rs-none { background: var(--bd-unchecked); border-color: var(--bd-unchecked); color: var(--bd-unchecked-fg); }
@@ -2977,16 +2991,16 @@
       border: 1.5px dashed var(--accent);
       background: var(--accent-soft);
     }
-    .roster-plan-title { margin: 0 0 2px; font-size: 12px; font-weight: 850; color: var(--accent); }
-    .roster-plan-text { margin: 0; font-size: 13px; font-weight: 750; color: var(--text); line-height: 1.45; }
-    .roster-sec-title { margin: 14px 0 6px; font-size: 13px; font-weight: 850; color: var(--text); }
+    .roster-plan-title { margin: 0 0 2px; font-size: calc(12px * var(--font-scale, 1)); font-weight: 850; color: var(--accent); }
+    .roster-plan-text { margin: 0; font-size: calc(13px * var(--font-scale, 1)); font-weight: 750; color: var(--text); line-height: 1.45; }
+    .roster-sec-title { margin: 14px 0 6px; font-size: calc(13px * var(--font-scale, 1)); font-weight: 850; color: var(--text); }
     .roster-absent-list { display: flex; flex-direction: column; gap: 8px; }
     .roster-absent-group { border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 10px; background: var(--field-bg); }
     .roster-absent-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .roster-absent-reason { font-size: 14px; font-weight: 850; color: var(--text); }
-    .roster-absent-count { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--bd-absent); color: var(--bd-absent-fg); border: 1px solid var(--bd-absent-border); font-size: 12px; font-weight: 850; }
-    .roster-absent-names { margin: 4px 0 0; font-size: 13px; font-weight: 650; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
-    .roster-empty { margin: 0; padding: 14px 10px; text-align: center; border-radius: 12px; background: var(--field-bg); color: var(--muted); font-size: 13px; font-weight: 700; }
+    .roster-absent-reason { font-size: calc(14px * var(--font-scale, 1)); font-weight: 850; color: var(--text); }
+    .roster-absent-count { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--bd-absent); color: var(--bd-absent-fg); border: 1px solid var(--bd-absent-border); font-size: calc(12px * var(--font-scale, 1)); font-weight: 850; }
+    .roster-absent-names { margin: 4px 0 0; font-size: calc(13px * var(--font-scale, 1)); font-weight: 650; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+    .roster-empty { margin: 0; padding: 14px 10px; text-align: center; border-radius: 12px; background: var(--field-bg); color: var(--muted); font-size: calc(13px * var(--font-scale, 1)); font-weight: 700; }
 
     /* ---------- 🎨 카드 색상 설정 모달 ---------- */
     .board-color-modal { max-width: 460px; }
@@ -3000,7 +3014,7 @@
       border-radius: 12px;
       background: var(--field-bg);
     }
-    .board-color-row label { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .board-color-row label { flex: 1 1 auto; min-width: 0; font-size: calc(13.5px * var(--font-scale, 1)); font-weight: 800; color: var(--text); }
     .board-color-row input[type="color"] {
       flex: none;
       width: 52px;
@@ -3016,7 +3030,7 @@
       min-width: 64px;
       text-align: right;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 800;
       color: var(--muted);
     }
@@ -3029,7 +3043,7 @@
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 800;
       cursor: pointer;
     }
@@ -3044,12 +3058,12 @@
       min-height: 62px;
       padding: 6px 3px;
       border-radius: 9px;
-      font-size: 11px;
+      font-size: calc(11px * var(--font-scale, 1));
       font-weight: 800;
       text-align: center;
       line-height: 1.2;
     }
-    .bd-prev-card b { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 900; }
+    .bd-prev-card b { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: calc(10.5px * var(--font-scale, 1)); font-weight: 900; }
     .bd-prev-present { background-color: #FFFFFF; background-image: linear-gradient(180deg, rgba(255,255,255,0) 0%, var(--bd-present-wash) 58%, var(--bd-present-wash2) 100%); border: 2px solid var(--bd-present); color: #111317; }
     .bd-prev-present b { background: var(--bd-present); color: var(--bd-present-fg); }
     .bd-prev-none { background: linear-gradient(180deg, #F1F5F9 0%, #E2E8F0 100%); border: 2px dashed var(--bd-unchecked); color: #334155; }
@@ -3068,7 +3082,7 @@
       border-radius: 12px;
       background: var(--field-bg);
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 750;
       line-height: 1.45;
       overflow-wrap: anywhere;
@@ -3091,18 +3105,18 @@
       border-radius: 8px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       font-weight: 850;
       text-align: center;
       white-space: nowrap;
     }
     .board-order-main { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-    .board-order-name { font-size: 13.5px; font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
+    .board-order-name { font-size: calc(13.5px * var(--font-scale, 1)); font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
     .board-order-chip {
       display: inline-block;
       padding: 1px 6px;
       border-radius: 6px;
-      font-size: 10.5px;
+      font-size: calc(10.5px * var(--font-scale, 1));
       font-weight: 800;
       background: var(--surface-2);
       color: var(--muted);
@@ -3121,7 +3135,7 @@
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale, 1));
       font-weight: 900;
       line-height: 1;
       cursor: pointer;
@@ -3137,7 +3151,7 @@
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       font-weight: 700;
     }
     .board-order-foot { flex-wrap: wrap; }
@@ -3179,7 +3193,7 @@
 
     /* ---------- 출근 체크 카드: 내 사진 · 인사 팝업 다시 켜기 ---------- */
     .board-check-tools { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
-    .board-check-tools .btn { min-height: 36px; border-radius: 10px; font-size: 12.5px; }
+    .board-check-tools .btn { min-height: 36px; border-radius: 10px; font-size: calc(12.5px * var(--font-scale, 1)); }
     .board-my-photo-btn { color: var(--text); }
     .board-my-photo-btn:disabled { opacity: 0.55; cursor: default; }
     .board-greeting-reset { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 800; }
@@ -3207,15 +3221,15 @@
       border-radius: 6px;
       background: var(--surface-2);
       color: var(--muted);
-      font-size: 25px;
+      font-size: calc(25px * var(--font-scale, 1));
       line-height: 1;
     }
     .board-edit-photo-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .board-edit-photo-info { flex: 1 1 auto; min-width: 0; }
     .board-edit-photo-info .board-pick-group-title { margin: 0 0 2px; }
-    .board-edit-photo-note { margin: 0 0 6px; font-size: 11.5px; font-weight: 650; color: var(--muted); line-height: 1.35; }
+    .board-edit-photo-note { margin: 0 0 6px; font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 650; color: var(--muted); line-height: 1.35; }
     .board-edit-photo-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .board-edit-photo-actions .btn { min-height: 34px; border-radius: 9px; font-size: 12px; }
+    .board-edit-photo-actions .btn { min-height: 34px; border-radius: 9px; font-size: calc(12px * var(--font-scale, 1)); }
     .board-edit-photo-actions .btn:disabled { opacity: 0.45; cursor: default; }
 
     /* ---------- 카드 뒤집기 (출근 체크 성공) ---------- */
@@ -3250,15 +3264,15 @@
       border: 2px solid var(--accent);
       border-radius: 12px;
       background: var(--accent-soft);
-      font-size: 40px;
+      font-size: calc(40px * var(--font-scale, 1));
       line-height: 1;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     }
     .board-greeting-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .board-greeting-head { flex: 1 1 auto; min-width: 0; }
-    .board-greeting-kicker { margin: 0 0 4px; font-size: 12px; font-weight: 850; color: var(--accent); }
-    .board-greeting-title { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); line-height: 1.3; overflow-wrap: anywhere; }
-    .board-greeting-meta { margin: 5px 0 0; font-size: 12.5px; font-weight: 750; color: var(--muted); }
+    .board-greeting-kicker { margin: 0 0 4px; font-size: calc(12px * var(--font-scale, 1)); font-weight: 850; color: var(--accent); }
+    .board-greeting-title { margin: 0; font-size: calc(19px * var(--font-scale, 1)); font-weight: 900; letter-spacing: -0.02em; color: var(--text); line-height: 1.3; overflow-wrap: anywhere; }
+    .board-greeting-meta { margin: 5px 0 0; font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 750; color: var(--muted); }
     .board-greeting-message-wrap {
       display: flex;
       align-items: center;
@@ -3268,11 +3282,11 @@
       border: 1.5px dashed var(--accent);
       background: linear-gradient(135deg, var(--accent-soft) 0%, var(--field-bg) 100%);
     }
-    .board-greeting-emoji { flex: none; font-size: 28px; line-height: 1; }
-    .board-greeting-message { margin: 0; font-size: 16.5px; font-weight: 850; line-height: 1.45; color: var(--text); letter-spacing: -0.015em; overflow-wrap: anywhere; }
+    .board-greeting-emoji { flex: none; font-size: calc(28px * var(--font-scale, 1)); line-height: 1; }
+    .board-greeting-message { margin: 0; font-size: calc(16.5px * var(--font-scale, 1)); font-weight: 850; line-height: 1.45; color: var(--text); letter-spacing: -0.015em; overflow-wrap: anywhere; }
     .board-greeting-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
-    .board-greeting-ok { min-height: 50px; font-size: 16px; font-weight: 850; border-radius: 13px; }
-    .board-greeting-never { color: var(--muted); border: 0; background: transparent; min-height: 34px; font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .board-greeting-ok { min-height: 50px; font-size: calc(16px * var(--font-scale, 1)); font-weight: 850; border-radius: 13px; }
+    .board-greeting-never { color: var(--muted); border: 0; background: transparent; min-height: 34px; font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     .board-greeting-x { position: absolute; top: 10px; right: 10px; }
 
     /* ---------- ⏰ 자동 출근 체크 안내 팝업 (근무 시작 후 2시간 안 · 아직 미출근이면) ---------- */
@@ -3286,14 +3300,14 @@
       text-align: center;
       padding: 2px 18px 14px;
     }
-    .board-auto-who { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); line-height: 1.35; overflow-wrap: anywhere; }
-    .board-auto-window { margin: 0; font-size: 12.5px; font-weight: 750; color: var(--muted); line-height: 1.4; }
+    .board-auto-who { margin: 0; font-size: calc(17px * var(--font-scale, 1)); font-weight: 900; letter-spacing: -0.02em; color: var(--text); line-height: 1.35; overflow-wrap: anywhere; }
+    .board-auto-window { margin: 0; font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 750; color: var(--muted); line-height: 1.4; }
     .board-auto-card-wrap { display: flex; justify-content: center; margin: 4px 0 2px; }
     .board-auto-card-slot { width: 168px; max-width: 60vw; }
     .board-auto-card-slot .board-tile { width: 100%; cursor: pointer; }
     .board-auto-card-slot .board-tile:active { transform: scale(0.96); }
     .board-auto-card-slot .board-tile:disabled { cursor: default; opacity: 0.85; }
-    .board-auto-go { width: 100%; min-height: 50px; font-size: 15.5px; font-weight: 850; border-radius: 13px; }
+    .board-auto-go { width: 100%; min-height: 50px; font-size: calc(15.5px * var(--font-scale, 1)); font-weight: 850; border-radius: 13px; }
     .board-auto-go:disabled { opacity: 0.6; cursor: default; }
     .board-auto-msg { width: 100%; margin: 0; text-align: left; }
     .board-auto-foot { padding-top: 10px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
@@ -3306,7 +3320,7 @@
     /* ---------- 💬 출근 인사 문구 설정 ---------- */
     .overlay-greetings { z-index: 68; }
     .board-greetings-modal { max-width: 520px; }
-    .board-greetings-note { margin: 0 0 8px; font-size: 12.5px; font-weight: 650; color: var(--muted); line-height: 1.45; }
+    .board-greetings-note { margin: 0 0 8px; font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 650; color: var(--muted); line-height: 1.45; }
     .board-greetings-preview-wrap {
       margin: 8px 0 6px;
       padding: 10px;
@@ -3326,11 +3340,11 @@
       color: var(--text);
       overflow-wrap: anywhere;
     }
-    .board-greetings-preview .bgr-emoji { flex: none; font-size: 21px; line-height: 1; }
+    .board-greetings-preview .bgr-emoji { flex: none; font-size: calc(21px * var(--font-scale, 1)); line-height: 1; }
     .bgr-text-wrap { flex: 1 1 auto; min-width: 0; }
-    .bgr-who { margin: 0 0 2px; font-size: 10.5px; font-weight: 800; color: var(--accent); }
-    .bgr-text { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.4; }
-    .board-greetings-count { font-weight: 700; color: var(--muted); font-size: 11.5px; }
+    .bgr-who { margin: 0 0 2px; font-size: calc(10.5px * var(--font-scale, 1)); font-weight: 800; color: var(--accent); }
+    .bgr-text { margin: 0; font-size: calc(14px * var(--font-scale, 1)); font-weight: 800; line-height: 1.4; }
+    .board-greetings-count { font-weight: 700; color: var(--muted); font-size: calc(11.5px * var(--font-scale, 1)); }
     .board-greetings-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
     .board-greeting-row {
       display: flex;
@@ -3351,32 +3365,32 @@
       border-radius: 8px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       font-weight: 850;
     }
-    textarea.board-greeting-input { flex: 1 1 auto; width: auto; min-width: 0; min-height: 44px; height: auto; padding: 8px 10px; font-size: 13.5px; font-weight: 700; line-height: 1.35; resize: none; overflow: hidden; white-space: pre-wrap; }
+    textarea.board-greeting-input { flex: 1 1 auto; width: auto; min-width: 0; min-height: 44px; height: auto; padding: 8px 10px; font-size: calc(13.5px * var(--font-scale, 1)); font-weight: 700; line-height: 1.35; resize: none; overflow: hidden; white-space: pre-wrap; }
     .board-greeting-del {
       flex: none;
       min-height: 34px;
       padding: 0 8px;
       border-radius: 8px;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       font-weight: 800;
       color: var(--danger-text);
       border-color: var(--border);
       background: var(--surface);
     }
-    .board-greetings-add { width: 100%; margin-top: 8px; min-height: 42px; border-radius: 11px; font-size: 13.5px; font-weight: 800; border-style: dashed; }
+    .board-greetings-add { width: 100%; margin-top: 8px; min-height: 42px; border-radius: 11px; font-size: calc(13.5px * var(--font-scale, 1)); font-weight: 800; border-style: dashed; }
     .board-greetings-foot { flex-wrap: wrap; }
     .board-greetings-foot #boardGreetingsReset { flex: 1 1 100%; order: 3; color: var(--muted); }
-    .board-greeting-empty { margin: 0; padding: 10px; text-align: center; border-radius: 10px; background: var(--field-bg); color: var(--muted); font-size: 12.5px; font-weight: 700; }
+    .board-greeting-empty { margin: 0; padding: 10px; text-align: center; border-radius: 10px; background: var(--field-bg); color: var(--muted); font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 700; }
 
     /* ---------- 관리자 > 회원 관리: 출근판 위치 배지 · 순서 설정 바로가기 ---------- */
     .admin-tag.board-pos { background: #DBEAFE; color: #1E3A8A; }
     .admin-tag.board-pos.is-none { background: var(--surface-2); color: var(--muted); }
     .admin-order-shortcut { display: flex; justify-content: flex-end; margin-top: 8px; }
-    .admin-order-shortcut .btn { min-height: 34px; border-radius: 9px; font-size: 12px; }
-    .admin-add-form .admin-add-label { margin: 4px 0 -5px 2px; font-size: 12px; }
+    .admin-order-shortcut .btn { min-height: 34px; border-radius: 9px; font-size: calc(12px * var(--font-scale, 1)); }
+    .admin-add-form .admin-add-label { margin: 4px 0 -5px 2px; font-size: calc(12px * var(--font-scale, 1)); }
     .admin-add-form .admin-add-pos-hint { margin: -2px 2px 2px; }
 
     /* 명찰판 보기 전환 — #boardView.board-cols-7(기본, 한눈에) / #boardView.board-cols-3(크게) */
@@ -3397,7 +3411,7 @@
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       font-weight: 800;
       line-height: 1;
       white-space: nowrap;
@@ -3425,21 +3439,21 @@
       #boardView.board-cols-7 .badge-pin::after { width: 6px; height: 6px; left: -2px; }
     }
     @media (max-width: 480px) {
-      .main-tab { font-size: 12.5px; padding: 0 4px; }
+      .main-tab { font-size: calc(12.5px * var(--font-scale, 1)); padding: 0 4px; }
     }
     /* 출근기록부 저장 후 카렌더 안내 팝업 */
-    .att-save-prompt-lead { margin: 0 0 8px; font-size: 14.5px; font-weight: 750; line-height: 1.45; }
+    .att-save-prompt-lead { margin: 0 0 8px; font-size: calc(14.5px * var(--font-scale, 1)); font-weight: 750; line-height: 1.45; }
     .att-prompt-foot { flex-wrap: wrap; }
     .att-prompt-foot .btn.primary { flex: 1 1 100%; order: -1; }
     .att-prompt-never { color: var(--muted); margin-right: auto; }
     /* ⏰ 퇴근 1시간 전 — 내일 인원현황판 미리 보기 안내 팝업 */
     .overlay-roster-preleave { z-index: 75; }
     .roster-preleave-modal { max-width: 400px; border-radius: 22px; }
-    .roster-preleave-lead { margin: 4px 0 8px; font-size: 15.5px; font-weight: 800; line-height: 1.45; color: var(--text); letter-spacing: -0.01em; overflow-wrap: anywhere; }
-    .roster-preleave-window { display: inline-block; margin: 0 0 8px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 800; }
-    .roster-preleave-date { margin: 0; font-size: 12.5px; font-weight: 650; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+    .roster-preleave-lead { margin: 4px 0 8px; font-size: calc(15.5px * var(--font-scale, 1)); font-weight: 800; line-height: 1.45; color: var(--text); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+    .roster-preleave-window { display: inline-block; margin: 0 0 8px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: calc(12px * var(--font-scale, 1)); font-weight: 800; }
+    .roster-preleave-date { margin: 0; font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 650; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
     .roster-preleave-foot { flex-wrap: wrap; }
-    .roster-preleave-foot .btn { min-height: 46px; font-size: 14px; }
+    .roster-preleave-foot .btn { min-height: 46px; font-size: calc(14px * var(--font-scale, 1)); }
     .roster-preleave-foot .btn.primary { flex: 1 1 100%; order: -1; }
     .att-share-reset-row { margin-top: 8px; display: flex; justify-content: center; }
     /* ============================================================
@@ -3468,7 +3482,7 @@
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -3492,7 +3506,7 @@
       border: 1px solid var(--border);
       color: var(--muted);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale, 1));
       font-weight: 750;
       white-space: nowrap;
     }
@@ -3509,7 +3523,7 @@
       border: 1px dashed var(--border-strong);
       background: var(--surface);
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 700;
       line-height: 1.45;
       overflow-wrap: anywhere;
@@ -3527,10 +3541,10 @@
       color: var(--warn-text);
       box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
     }
-    .board-banner-icon { flex: none; font-size: 20px; line-height: 1; }
+    .board-banner-icon { flex: none; font-size: calc(20px * var(--font-scale, 1)); line-height: 1; }
     .board-banner-text {
       margin: 0;
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--font-scale, 1));
       font-weight: 850;
       line-height: 1.42;
       letter-spacing: -0.01em;
@@ -3548,7 +3562,7 @@
       background: var(--cat-family-bg);
       box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
     }
-    .board-birthday-title { margin: 0; font-size: 13.5px; font-weight: 850; color: var(--cat-family-fg); letter-spacing: -0.01em; }
+    .board-birthday-title { margin: 0; font-size: calc(13.5px * var(--font-scale, 1)); font-weight: 850; color: var(--cat-family-fg); letter-spacing: -0.01em; }
     .board-birthday-items { display: flex; flex-wrap: wrap; gap: 6px; }
     .bday-chip {
       display: inline-flex;
@@ -3559,7 +3573,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       font-weight: 750;
       line-height: 1.35;
     }
@@ -3574,7 +3588,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       font-family: inherit;
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       font-weight: 750;
       line-height: 1.35;
       cursor: pointer;
@@ -3592,7 +3606,7 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       font-weight: 850;
       line-height: 1.35;
     }
@@ -3606,7 +3620,7 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale, 1));
       font-weight: 850;
       line-height: 1.35;
       text-align: center;
@@ -3616,16 +3630,16 @@
     .overlay-ack { z-index: 62; }
     .overlay-banner { z-index: 66; }
     .ack-modal { max-width: 520px; }
-    .ack-subtitle { margin: 0 0 10px; font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.4; overflow-wrap: anywhere; }
+    .ack-subtitle { margin: 0 0 10px; font-size: calc(13.5px * var(--font-scale, 1)); font-weight: 800; color: var(--text); line-height: 1.4; overflow-wrap: anywhere; }
     .ack-summary { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
-    .ack-sum { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; border: 1px solid var(--border); }
-    .ack-sum b { font-size: 14px; font-weight: 900; }
+    .ack-sum { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 800; border: 1px solid var(--border); }
+    .ack-sum b { font-size: calc(14px * var(--font-scale, 1)); font-weight: 900; }
     .ack-sum-done { background: rgba(22, 163, 74, 0.13); border-color: rgba(22, 163, 74, 0.35); color: #15803D; }
     :root[data-theme="dark"] .ack-sum-done { color: #6EE7A8; }
     .ack-sum-todo { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn-text); }
-    .ack-guide { margin: 0 0 12px; font-size: 12px; font-weight: 650; color: var(--muted); line-height: 1.45; }
+    .ack-guide { margin: 0 0 12px; font-size: calc(12px * var(--font-scale, 1)); font-weight: 650; color: var(--muted); line-height: 1.45; }
     .ack-section { margin-top: 10px; }
-    .ack-h { margin: 0 0 6px; font-size: 13px; font-weight: 850; }
+    .ack-h { margin: 0 0 6px; font-size: calc(13px * var(--font-scale, 1)); font-weight: 850; }
     .ack-h-done { color: #15803D; }
     :root[data-theme="dark"] .ack-h-done { color: #6EE7A8; }
     .ack-h-todo { color: var(--warn-text); }
@@ -3639,17 +3653,95 @@
       background: var(--field-bg);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale, 1));
       font-weight: 700;
       line-height: 1.35;
     }
     .ack-chip.is-done { background: rgba(22, 163, 74, 0.09); border-color: rgba(22, 163, 74, 0.3); }
-    .ack-empty { margin: 0; font-size: 12px; font-weight: 650; color: var(--faint); }
+    .ack-empty { margin: 0; font-size: calc(12px * var(--font-scale, 1)); font-weight: 650; color: var(--faint); }
 
     .admin-member-bday { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
-    .admin-bday-emoji { font-size: 12px; }
-    .admin-bday-input { width: 132px; max-width: 100%; min-height: 32px; padding: 4px 8px; font-size: 11.5px; border-radius: 8px; }
+    .admin-bday-emoji { font-size: calc(12px * var(--font-scale, 1)); }
+    .admin-bday-input { width: 132px; max-width: 100%; min-height: 32px; padding: 4px 8px; font-size: calc(11.5px * var(--font-scale, 1)); border-radius: 8px; }
 
+    /* ============================================================
+       v14: 글자 크기 버튼 · 보존기간 · 일정 추가 버튼 · 좌우 스와이프
+       ============================================================ */
+    .font-scale-btn {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 36px;
+      padding: 0 9px;
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: calc(11.5px * var(--font-scale, 1));
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-scale-btn:hover { filter: brightness(0.98); }
+    .font-scale-btn:active { transform: scale(0.96); }
+    .font-scale-glyph { font-size: calc(14px * var(--font-scale, 1)); font-weight: 900; line-height: 1; }
+    .font-scale-btn[data-scale="md"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+    .font-scale-btn[data-scale="lg"] { background: #EA580C; border-color: #EA580C; color: #FFFFFF; }
+    @media (max-width: 520px) {
+      .topbar-inner { flex-wrap: wrap; row-gap: 6px; }
+      .top-actions { margin-left: auto; }
+      .font-scale-btn { height: 36px; padding: 0 7px; gap: 2px; }
+    }
+
+    .retention-seg .seg span { height: 36px; font-size: calc(12.5px * var(--font-scale, 1)); }
+
+    .admin-retention-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+    .admin-expired-list { margin: 6px 0 10px; display: flex; flex-direction: column; gap: 6px; }
+    .admin-expired-empty { margin: 2px; font-size: calc(12px * var(--font-scale, 1)); color: var(--faint); }
+    .admin-expired-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--warn-border); border-radius: 11px; background: var(--warn-soft); }
+    .admin-expired-info { flex: 1 1 150px; min-width: 0; }
+    .admin-expired-title { margin: 0; font-size: calc(13px * var(--font-scale, 1)); font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .admin-expired-meta { margin: 2px 0 0; font-size: calc(11px * var(--font-scale, 1)); color: var(--muted); line-height: 1.4; }
+    .admin-expired-actions { display: flex; gap: 5px; flex: none; }
+    .admin-retention-tag { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 6px; background: var(--surface-2); color: var(--muted); font-size: calc(10px * var(--font-scale, 1)); font-weight: 750; vertical-align: middle; }
+    .admin-retention-tag.is-expired { background: var(--danger-soft); color: var(--danger-text); }
+
+    #attEntryModal .modal-head { gap: 6px; }
+    #attEntryModal .att-add-another {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 32px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 999px;
+      background: #16A34A;
+      color: #FFFFFF;
+      font-size: calc(12px * var(--font-scale, 1));
+      font-weight: 850;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.35);
+      -webkit-tap-highlight-color: transparent;
+    }
+    #attEntryModal .att-add-another:active { transform: scale(0.96); }
+    #attEntryModal .att-add-hint { margin: 0 0 6px; padding: 6px 8px; border-radius: 9px; background: rgba(22, 163, 74, 0.10); color: #15803D; font-size: calc(11px * var(--font-scale, 1)); font-weight: 700; line-height: 1.35; }
+    :root[data-theme="dark"] #attEntryModal .att-add-hint { color: #86EFAC; background: rgba(22, 163, 74, 0.18); }
+
+    #attCalendar, #attMiniCal { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+    /* 글자 크게/중간에서도 달력 배지 이름이 잘리지 않게 두 줄로 접어 보여 준다 */
+    html.font-scale-md #attCalendar .att-chip,
+    html.font-scale-lg #attCalendar .att-chip { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.12; padding: 1px 2px; }
+    @keyframes attMonthIn { from { opacity: 0.35; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+    .att-month-swipe { animation: attMonthIn 0.22s ease-out; }
   </style>
 </head>
 <body>
@@ -3728,6 +3820,9 @@
           </button>
           <button id="urgentBtn" class="icon-btn urgent-btn" type="button" aria-label="긴급 공지 다시 보기" title="긴급 공지 다시 보기" hidden>
             <span aria-hidden="true">🚨</span><span id="urgentCount" class="dot-count">0</span>
+          </button>
+          <button id="fontScaleBtn" class="font-scale-btn" type="button" data-scale="normal" aria-label="글자 크기: 보통" title="글자 크기: 보통 · 누르면 바뀌어요">
+            <span class="font-scale-glyph" aria-hidden="true">가</span><span id="fontScaleLabel" class="font-scale-label">보통</span>
           </button>
           <button id="themeBtn" class="icon-btn" type="button" aria-label="다크 모드로 전환" title="다크 모드">🌙</button>
           <button id="refreshBtn" class="icon-btn" type="button" aria-label="새로고침" title="새로고침">
@@ -4195,6 +4290,15 @@
             </div>
             <p class="field-hint">전체 공개는 게스트(비회원)도 읽을 수 있어요. 정회원 전용은 정회원만 볼 수 있어요.</p>
           </div>
+          <div class="field">
+            <span class="field-label">보존 기간</span>
+            <div id="retentionSeg" class="segmented retention-seg" role="radiogroup" aria-label="보존 기간">
+              <label class="seg"><input type="radio" name="retention" value="permanent" checked /><span>♾️ 영구보존</span></label>
+              <label class="seg"><input type="radio" name="retention" value="yearly" /><span>📅 년간 (1년)</span></label>
+              <label class="seg"><input type="radio" name="retention" value="monthly" /><span>🗓️ 월간 (1개월)</span></label>
+            </div>
+            <p class="field-hint">기간이 지나면 목록에서 숨겨져요. 관리자 모드의 ‘📦 만료 공지 정리’에서 기간 연장·삭제할 수 있어요.</p>
+          </div>
           <label class="switch-row" for="inputUrgent">
             <input id="inputUrgent" class="switch-input" type="checkbox" />
             <span class="switch-ui" aria-hidden="true"></span>
@@ -4439,6 +4543,11 @@
             <span id="adminNoticeCount" class="admin-count"></span>
           </div>
           <p class="field-hint">작성자와 상관없이 모든 공지를 수정·삭제할 수 있어요.</p>
+          <div class="admin-retention-tools">
+            <button id="adminExpiredBtn" class="btn small" type="button" aria-expanded="false" aria-controls="adminExpiredList">📦 만료 공지 정리</button>
+            <span id="adminExpiredCount" class="admin-count"></span>
+          </div>
+          <div id="adminExpiredList" class="admin-expired-list" hidden></div>
           <div id="adminNoticeList" class="admin-notice-list"></div>
         </section>
 
@@ -4496,6 +4605,7 @@
     <div class="modal att-modal" role="dialog" aria-modal="true" aria-labelledby="attEntryTitle">
       <div class="modal-head">
         <h2 id="attEntryTitle" class="modal-title">📅 사전 년차 입력</h2>
+        <button id="attEntryAddAnother" class="att-add-another" type="button" hidden>＋ 일정 추가</button>
         <button id="attEntryClose" class="icon-btn" type="button" aria-label="닫기">✕</button>
       </div>
       <div class="modal-body">
@@ -4503,6 +4613,7 @@
           <p id="attEntryDateText" class="att-entry-date"></p>
           <button id="attCalToggle" class="att-multi-toggle" type="button" aria-expanded="false" aria-controls="attMiniCal">📅 여러 날짜 선택</button>
         </div>
+        <p id="attAddModeHint" class="att-add-hint" role="status" hidden></p>
         <div class="att-type-block">
           <p class="att-type-block-label">자주 쓰는 항목 · 메뉴에서 탭해서 선택</p>
           <div id="attTypeQuickChips" class="att-type-chips" role="group" aria-label="자주 쓰는 항목"></div>
@@ -4972,6 +5083,13 @@
       var BOARD_BANNER_SETTING_KEY = "board_banner";
       var BIRTHDAYS_SETTING_KEY = "member_birthdays";
       var URGENT_META_SETTING_KEY = "urgent_notice_meta"; /* { [noticeId]: "YYYY-MM-DD" } — 긴급 게시 마감일 */
+      var NOTICE_RETENTION_SETTING_KEY = "notice_retention"; /* { [noticeId]: { period: "permanent"|"yearly"|"monthly", created_at } } */
+      var FONT_SCALE_KEY = "kiamoon_font_scale";            /* "normal" | "md" | "lg" */
+      var FONT_SCALE_STEPS = [
+        { key: "normal", label: "보통", cls: "" },
+        { key: "md", label: "중간", cls: "font-scale-md" },
+        { key: "lg", label: "크게", cls: "font-scale-lg" }
+      ];
       var BOARD_BANNER_DEFAULT = "오늘도 안전 제일! 보호구 착용하고 즐거운 하루 보내세요 💪";
       var BOARD_BANNER_MAX_LEN = 120;
       var FAMILY_NOTICE_RECENT_DAYS = 7;
@@ -5040,6 +5158,7 @@
         boardBanner: BOARD_BANNER_DEFAULT,
         birthdays: {},
         urgentMeta: {},
+        noticeRetention: {},
         urgentPopupId: "",
         ackNoticeId: "",
         ackBusy: {}
@@ -5060,6 +5179,8 @@
         calOpen: false,          /* 입력 팝업 안 미니 달력 펼침 여부 */
         calYear: 0, calMonth: 0, /* 미니 달력에 보이는 달 */
         modalType: "",
+        addMode: false,          /* 수정 중 ‘＋ 일정 추가’ → 같은 날짜 새 일정 입력 모드 */
+        swipeAt: 0,              /* 마지막 좌우 스와이프 시각 (스와이프 직후 날짜 클릭 무시용) */
         saving: false,
         deleteArmed: false,
         adminYear: 0, adminMonth: 0,
@@ -5105,6 +5226,32 @@
           color: ATT_TYPE_OVERRIDE_COLOR[ATT_SPECIAL_TYPE], absence: false, special: true
         });
       })();
+
+      /* 대한민국 공휴일 (2026~2027) — 힐링휴가 ‘평일 연속 5일’ 계산에서 주말과 함께 제외한다 */
+      var KR_PUBLIC_HOLIDAYS = {
+        "2026-01-01": "신정",
+        "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴",
+        "2026-03-02": "삼일절 대체공휴일",
+        "2026-05-05": "어린이날",
+        "2026-05-25": "부처님오신날 대체공휴일",
+        "2026-06-03": "지방선거일",
+        "2026-08-17": "광복절 대체공휴일",
+        "2026-09-24": "추석 연휴", "2026-09-25": "추석", "2026-09-26": "추석 연휴",
+        "2026-10-05": "개천절 대체공휴일",
+        "2026-10-09": "한글날",
+        "2026-12-25": "성탄절",
+        "2027-01-01": "신정",
+        "2027-02-05": "설날 연휴", "2027-02-06": "설날", "2027-02-07": "설날 연휴", "2027-02-08": "설날 대체공휴일",
+        "2027-03-01": "삼일절",
+        "2027-05-05": "어린이날",
+        "2027-05-13": "부처님오신날",
+        "2027-06-06": "현충일",
+        "2027-08-16": "광복절 대체공휴일",
+        "2027-09-14": "추석 연휴", "2027-09-15": "추석", "2027-09-16": "추석 연휴",
+        "2027-10-04": "개천절 대체공휴일",
+        "2027-10-11": "한글날 대체공휴일",
+        "2027-12-27": "성탄절 대체공휴일"
+      };
 
       var el = {};
       var toastTimer = null;
@@ -5533,6 +5680,7 @@
         try { applyBoardBannerFromSettings(map); } catch (eBanner) { /* 무시 */ }
         try { applyBirthdaysFromSettings(map); } catch (eBdays) { /* 무시 */ }
         try { applyUrgentMetaFromSettings(map); } catch (eUrg) { /* 무시 */ }
+        try { applyNoticeRetentionFromSettings(map); } catch (eRet) { /* 무시 */ }
         return map;
       }
 
@@ -5722,6 +5870,154 @@
         return c;
       }
 
+      /* ---------- 📦 공지 보존 기간 (notice_retention · app_settings JSON) ---------- */
+      function sanitizeNoticeRetention(raw) {
+        var src = raw;
+        if (typeof src === "string") {
+          var t = src.trim();
+          if (!t) return {};
+          try { src = JSON.parse(t); } catch (e) { return {}; }
+        }
+        if (!src || typeof src !== "object" || Array.isArray(src)) return {};
+        var out = {};
+        for (var k in src) {
+          if (!hasOwnProp(src, k)) continue;
+          var id = cleanText(k, 80);
+          if (!id || !src[k] || typeof src[k] !== "object" || Array.isArray(src[k])) continue;
+          var period = String(src[k].period || "permanent");
+          if (period !== "yearly" && period !== "monthly") period = "permanent";
+          var created = (typeof src[k].created_at === "string") ? src[k].created_at.trim() : "";
+          out[id] = { period: period, created_at: created };
+        }
+        return out;
+      }
+      function applyNoticeRetentionFromSettings(settings) {
+        var s = settings || state.settings || {};
+        if (hasOwnProp(s, NOTICE_RETENTION_SETTING_KEY)) {
+          state.noticeRetention = sanitizeNoticeRetention(String(s[NOTICE_RETENTION_SETTING_KEY] || ""));
+        }
+      }
+      function noticeRetentionEntry(notice) {
+        var id = (notice && notice.id) ? String(notice.id) : "";
+        var map = state.noticeRetention || {};
+        if (id && hasOwnProp(map, id) && map[id]) return map[id];
+        return { period: "permanent", created_at: (notice && notice.created_at) ? String(notice.created_at) : "" };
+      }
+      function noticeRetentionPeriod(notice) {
+        var entry = noticeRetentionEntry(notice);
+        return (entry.period === "yearly" || entry.period === "monthly") ? entry.period : "permanent";
+      }
+      function noticeRetentionLabel(period) {
+        if (period === "yearly") return "📅 년간";
+        if (period === "monthly") return "🗓️ 월간";
+        return "♾️ 영구보존";
+      }
+      function addMonthsClamped(date, months) {
+        var d = new Date(date.getTime());
+        var day = d.getDate();
+        var probe = new Date(d.getFullYear(), d.getMonth() + months, 1, d.getHours(), d.getMinutes(), d.getSeconds(), d.getMilliseconds());
+        var last = new Date(probe.getFullYear(), probe.getMonth() + 1, 0).getDate();
+        probe.setDate(Math.min(day, last));
+        return probe;
+      }
+      function addYearsClamped(date, years) { return addMonthsClamped(date, years * 12); }
+      function isRetentionExpired(period, createdAt, nowDate) {
+        if (period !== "monthly" && period !== "yearly") return false;
+        var c = parseDate(createdAt);
+        if (!c) return false;
+        var exp = period === "monthly" ? addMonthsClamped(c, 1) : addYearsClamped(c, 1);
+        var now = (nowDate instanceof Date) ? nowDate : new Date(nowDate);
+        if (isNaN(now.getTime())) return false;
+        return now.getTime() >= exp.getTime();
+      }
+      function noticeRetentionExpiryMs(notice) {
+        var entry = noticeRetentionEntry(notice);
+        if (entry.period !== "monthly" && entry.period !== "yearly") return null;
+        var c = parseDate(entry.created_at || (notice && notice.created_at));
+        if (!c) return null;
+        var exp = entry.period === "monthly" ? addMonthsClamped(c, 1) : addYearsClamped(c, 1);
+        return exp.getTime();
+      }
+      function isNoticeExpired(notice, nowMs) {
+        var exp = noticeRetentionExpiryMs(notice);
+        if (exp === null) return false;
+        var now = (typeof nowMs === "number") ? nowMs : Date.now();
+        return now >= exp;
+      }
+      async function saveNoticeRetentionForNotice(noticeId, period, createdAt) {
+        var id = cleanText(noticeId, 80);
+        if (!id) return;
+        var p = (period === "yearly" || period === "monthly") ? period : "permanent";
+        var cur = state.noticeRetention || {};
+        var prev = hasOwnProp(cur, id) ? cur[id] : null;
+        var created = (typeof createdAt === "string" && createdAt) ? createdAt : (prev && prev.created_at ? prev.created_at : new Date().toISOString());
+        var next = {};
+        for (var k in cur) { if (hasOwnProp(cur, k)) next[k] = cur[k]; }
+        next[id] = { period: p, created_at: created };
+        state.noticeRetention = next;
+        try {
+          await saveSetting(NOTICE_RETENTION_SETTING_KEY, JSON.stringify(sanitizeNoticeRetention(next)));
+        } catch (e) { /* 보존기간 저장 실패는 공지 등록을 막지 않음 */ }
+      }
+      function expiredNoticeList(nowMs) {
+        var out = [];
+        for (var i = 0; i < state.notices.length; i++) {
+          if (isNoticeExpired(state.notices[i], nowMs)) out.push(state.notices[i]);
+        }
+        return out;
+      }
+      function renderAdminExpiredList() {
+        var expired = expiredNoticeList();
+        if (el.adminExpiredCount) el.adminExpiredCount.textContent = expired.length ? ("만료 " + expired.length + "건") : "만료 공지 없음";
+        if (!el.adminExpiredList) return;
+        clear(el.adminExpiredList);
+        if (!expired.length) {
+          el.adminExpiredList.appendChild(make("p", "admin-expired-empty", "보존 기간이 지난 공지가 없어요."));
+          return;
+        }
+        for (var i = 0; i < expired.length; i++) {
+          (function (n) {
+            var entry = noticeRetentionEntry(n);
+            var expMs = noticeRetentionExpiryMs(n);
+            var row = make("div", "admin-expired-row");
+            row.setAttribute("data-id", n.id);
+            var info = make("div", "admin-expired-info");
+            info.appendChild(make("p", "admin-expired-title", n.title));
+            var expTxt = expMs ? formatFullDate(new Date(expMs).toISOString()) : "";
+            info.appendChild(make("p", "admin-expired-meta", noticeRetentionLabel(entry.period) + " · 만든 날 " + formatFullDate(entry.created_at || n.created_at) + (expTxt ? " · 만료 " + expTxt : "")));
+            row.appendChild(info);
+            var actions = make("div", "admin-expired-actions");
+            var extBtn = make("button", "btn small admin-expired-extend", "기간 연장");
+            extBtn.type = "button";
+            extBtn.addEventListener("click", function () { extendNoticeRetention(n.id); });
+            var delBtn = make("button", "btn small danger-ghost admin-expired-del", "삭제");
+            delBtn.type = "button";
+            delBtn.addEventListener("click", function () { openDeleteModal(n.id); });
+            actions.appendChild(extBtn);
+            actions.appendChild(delBtn);
+            row.appendChild(actions);
+            el.adminExpiredList.appendChild(row);
+          })(expired[i]);
+        }
+      }
+      async function extendNoticeRetention(id) {
+        var n = findNotice(id);
+        if (!n) return;
+        var entry = noticeRetentionEntry(n);
+        var period = (entry.period === "monthly" || entry.period === "yearly") ? entry.period : "permanent";
+        if (period === "permanent") { toast("이미 영구보존 공지예요."); return; }
+        await saveNoticeRetentionForNotice(id, period, new Date().toISOString());
+        render();
+        toast("공지 보존 기간을 연장했어요. (" + (period === "monthly" ? "다시 1개월" : "다시 1년") + ")");
+      }
+      function toggleAdminExpiredList() {
+        if (!el.adminExpiredList) return;
+        var show = el.adminExpiredList.hidden;
+        el.adminExpiredList.hidden = !show;
+        if (el.adminExpiredBtn) el.adminExpiredBtn.setAttribute("aria-expanded", String(show));
+        if (show) renderAdminExpiredList();
+      }
+
       function readDismissed() {
         var raw = storeGet(LS.dismissed);
         if (!raw) return {};
@@ -5761,6 +6057,58 @@
           el.themeBtn.setAttribute("aria-label", label);
           el.themeBtn.setAttribute("title", theme === "dark" ? "라이트 모드" : "다크 모드");
         }
+      }
+
+      /* ============================================================
+         🔠 글자 크기 3단계 (보통 / 중간 / 크게) — localStorage 에 기억
+         ============================================================ */
+      function normalizeFontScale(value) {
+        var v = String(value == null ? "" : value).trim();
+        if (v === "md" || v === "중간") return "md";
+        if (v === "lg" || v === "크게") return "lg";
+        return "normal";
+      }
+      function fontScaleMeta(key) {
+        var k = normalizeFontScale(key);
+        for (var i = 0; i < FONT_SCALE_STEPS.length; i++) {
+          if (FONT_SCALE_STEPS[i].key === k) return FONT_SCALE_STEPS[i];
+        }
+        return FONT_SCALE_STEPS[0];
+      }
+      function readFontScale() {
+        try { return normalizeFontScale(localStorage.getItem(FONT_SCALE_KEY)); } catch (e) { return "normal"; }
+      }
+      function applyFontScale(key) {
+        var k = normalizeFontScale(key);
+        var meta = fontScaleMeta(k);
+        var root = document.documentElement;
+        if (root) {
+          if (root.classList) {
+            root.classList.remove("font-scale-md", "font-scale-lg");
+            if (meta.cls) root.classList.add(meta.cls);
+          }
+          if (typeof root.setAttribute === "function") root.setAttribute("data-font-scale", k);
+        }
+        if (el.fontScaleBtn) {
+          el.fontScaleBtn.setAttribute("data-scale", k);
+          el.fontScaleBtn.setAttribute("aria-label", "글자 크기: " + meta.label);
+          el.fontScaleBtn.setAttribute("title", "글자 크기: " + meta.label + " · 누르면 바뀌어요");
+        }
+        if (el.fontScaleLabel) el.fontScaleLabel.textContent = meta.label;
+        return k;
+      }
+      function setFontScale(key, opts) {
+        var k = normalizeFontScale(key);
+        try { localStorage.setItem(FONT_SCALE_KEY, k); } catch (e) { /* ignore */ }
+        applyFontScale(k);
+        if (!opts || opts.toast !== false) toast("글자 크기: " + fontScaleMeta(k).label);
+        return k;
+      }
+      function cycleFontScale() {
+        var order = ["normal", "md", "lg"];
+        var cur = readFontScale();
+        var idx = order.indexOf(cur);
+        return setFontScale(order[(idx + 1) % order.length]);
       }
 
       /* ============================================================
@@ -6246,6 +6594,8 @@
         syncAdminMemberFilter();
         try { await fetchSettings(); } catch (e) { /* use cached settings */ }
         renderAdminSettings();
+        if (el.adminExpiredList) el.adminExpiredList.hidden = true;
+        if (el.adminExpiredBtn) el.adminExpiredBtn.setAttribute("aria-expanded", "false");
         renderAdminNotices();
         showOverlay(el.adminModal);
         await loadAdminMembers();
@@ -6571,8 +6921,10 @@
             row.setAttribute("data-id", n.id);
             var info = make("div", "admin-notice-info");
             info.appendChild(make("p", "admin-notice-title", n.title));
+            var retPeriod = noticeRetentionPeriod(n);
+            var retTag = noticeRetentionLabel(retPeriod) + (isNoticeExpired(n) ? " ⏳ 만료" : "");
             var meta = catLabel(noticeDisplayCategory(n)) + " · " + n.author +
-              (n.visibility === "member" ? " · 🔒 회원전용" : "") + (isNoticeUrgentActive(n) ? " · 🚨 긴급" : "");
+              (n.visibility === "member" ? " · 🔒 회원전용" : "") + (isNoticeUrgentActive(n) ? " · 🚨 긴급" : "") + " · " + retTag;
             info.appendChild(make("p", "admin-notice-meta", meta));
             row.appendChild(info);
             var actions = make("div", "admin-notice-actions");
@@ -6588,6 +6940,7 @@
             el.adminNoticeList.appendChild(row);
           })(state.notices[i]);
         }
+        renderAdminExpiredList();
       }
 
       /* ============================================================
@@ -6711,6 +7064,12 @@
           }, "삭제하지 못했습니다.");
           state.notices = state.notices.filter(function (n) { return n.id !== id; });
           clearAlarmFor(id);
+          if (state.noticeRetention && hasOwnProp(state.noticeRetention, id)) {
+            var rnext = {};
+            for (var rk in state.noticeRetention) { if (hasOwnProp(state.noticeRetention, rk) && rk !== id) rnext[rk] = state.noticeRetention[rk]; }
+            state.noticeRetention = rnext;
+            try { await saveSetting(NOTICE_RETENTION_SETTING_KEY, JSON.stringify(sanitizeNoticeRetention(rnext))); } catch (eRetDel) { /* 무시 */ }
+          }
           saveCache(state.notices);
           state.deleteBusy = false;
           state.pendingDeleteId = null;
@@ -6743,6 +7102,7 @@
         var out = [];
         for (var i = 0; i < state.notices.length; i++) {
           var n = state.notices[i];
+          if (isNoticeExpired(n)) continue;
           if (isGuest() && n.visibility === "member") continue;
           if (state.filter === "urgent") {
             if (!isNoticeUrgentActive(n)) continue;
@@ -6796,6 +7156,7 @@
         syncUserUI();
         var urgentCount = 0;
         for (var i = 0; i < state.notices.length; i++) {
+          if (isNoticeExpired(state.notices[i])) continue;
           if (isNoticeUrgentActive(state.notices[i])) urgentCount++;
         }
         if (urgentCount > 0) {
@@ -6938,17 +7299,21 @@
       function renderList() {
         clear(el.list);
         var visible = getVisibleNotices();
+        var activeTotal = 0;
+        for (var at = 0; at < state.notices.length; at++) {
+          if (!isNoticeExpired(state.notices[at])) activeTotal++;
+        }
         var hasFilter = state.filter !== "all" || normalizeQuery(state.query) !== "";
 
         var countText = "";
         if (state.loading && !state.loadedOnce) {
           countText = "공지 불러오는 중…";
-        } else if (!state.notices.length) {
+        } else if (!activeTotal) {
           countText = state.error ? "" : "공지 0건";
         } else {
           countText = (hasFilter ? "조건에 맞는 공지 " : "공지 ") + visible.length + "건";
-          if (hasFilter && state.notices.length !== visible.length) {
-            countText += " · 전체 " + state.notices.length + "건";
+          if (hasFilter && activeTotal !== visible.length) {
+            countText += " · 전체 " + activeTotal + "건";
           }
         }
         el.resultCount.textContent = countText;
@@ -6959,7 +7324,7 @@
         }
 
         if (!visible.length) {
-          if (!state.notices.length) {
+          if (!activeTotal) {
             if (!state.error) {
               if (canWrite()) {
                 el.list.appendChild(buildEmpty(
@@ -7000,6 +7365,7 @@
         var urgent = [];
         for (var i = 0; i < state.notices.length; i++) {
           var un = state.notices[i];
+          if (isNoticeExpired(un)) continue;
           if (isGuest() && un.visibility === "member") continue;
           if (isNoticeUrgentActive(un)) urgent.push(un);
         }
@@ -7124,7 +7490,7 @@
       function findUrgentNoticeForPopup() {
         for (var i = 0; i < state.notices.length; i++) {
           var n = state.notices[i];
-          if (!n || !isNoticeUrgentActive(n)) continue;
+          if (!n || isNoticeExpired(n) || !isNoticeUrgentActive(n)) continue;
           if (isGuest() && n.visibility === "member") continue;
           if (urgentPopupDismissedToday(n.id)) continue;
           return n;
@@ -8622,6 +8988,18 @@
         for (var i = 0; i < radios.length; i++) radios[i].checked = (radios[i].value === val);
       }
 
+      function getSelectedRetention() {
+        var checked = el.composeForm.querySelector('input[name="retention"]:checked');
+        var v = checked ? checked.value : "permanent";
+        return (v === "yearly" || v === "monthly") ? v : "permanent";
+      }
+
+      function setSelectedRetention(v) {
+        var val = (v === "yearly" || v === "monthly") ? v : "permanent";
+        var radios = el.composeForm.querySelectorAll('input[name="retention"]');
+        for (var i = 0; i < radios.length; i++) radios[i].checked = (radios[i].value === val);
+      }
+
       function syncUrgentUntilField() {
         if (!el.urgentUntilField) return;
         var on = !!(el.inputUrgent && el.inputUrgent.checked);
@@ -8643,6 +9021,7 @@
         if (el.composeTitle) el.composeTitle.textContent = "새 공지 올리기";
         if (el.composeSubmit) el.composeSubmit.textContent = "공지 등록";
         if (el.editPhotoNote) el.editPhotoNote.hidden = true;
+        setSelectedRetention("permanent");
         setPhotoBusy(false);
         syncUserUI();
         syncQuickTitleChips();
@@ -8677,6 +9056,7 @@
           if (el.inputUrgentUntil) el.inputUrgentUntil.value = (state.urgentMeta && state.urgentMeta[n.id]) ? state.urgentMeta[n.id] : "";
           syncUrgentUntilField();
           setSelectedVisibility(n.visibility);
+          setSelectedRetention(noticeRetentionPeriod(n));
           var d = parseNoticeDate(n);
           if (d) {
             el.inputDate.value = d.ymd;
@@ -8720,6 +9100,7 @@
         var urgent = !!el.inputUrgent.checked;
         var urgentUntil = urgent ? String(el.inputUrgentUntil ? el.inputUrgentUntil.value : "").trim() : "";
         var visibility = getSelectedVisibility();
+        var retention = getSelectedRetention();
         var summary = buildSummary();
         var body = el.inputBody.value.trim().slice(0, 5000);
 
@@ -8782,6 +9163,7 @@
               if (newUrls.length) { editing.image_url = serializeImageUrls(allUrls); editing.image_urls = allUrls; }
             }
             await saveUrgentMetaForNotice(editing.id, urgent ? urgentUntil : "");
+            await saveNoticeRetentionForNotice(editing.id, retention, (state.noticeRetention && hasOwnProp(state.noticeRetention, editing.id) && state.noticeRetention[editing.id].created_at) || editing.created_at);
             sortNotices(state.notices);
             state.error = null;
             state.fromCache = false;
@@ -8828,6 +9210,7 @@
               state.fromCache = false;
               saveCache(state.notices);
               await saveUrgentMetaForNotice(created.id, urgent ? urgentUntil : "");
+              await saveNoticeRetentionForNotice(created.id, retention, created.created_at);
             }
 
             hideOverlay(el.composeModal);
@@ -8920,6 +9303,63 @@
         for (var d = 1; d <= days; d++) if (!attIsWeekend(y, m, d)) n += 1;
         return n;
       }
+      /* ---------- 힐링휴가: 주말·공휴일 제외 평일 연속 5일 이상 ---------- */
+      function attYmdDate(ymd) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ""));
+        if (!m) return null;
+        var y = parseInt(m[1], 10), mo = parseInt(m[2], 10) - 1, d = parseInt(m[3], 10);
+        var dt = new Date(y, mo, d);
+        if (dt.getFullYear() !== y || dt.getMonth() !== mo || dt.getDate() !== d) return null;
+        return dt;
+      }
+      function attIsPublicHoliday(ymd) {
+        return hasOwnProp(KR_PUBLIC_HOLIDAYS, String(ymd || ""));
+      }
+      function attIsHealingWeekday(ymd) {
+        var dt = attYmdDate(ymd);
+        if (!dt) return false;
+        var dow = dt.getDay();
+        if (dow === 0 || dow === 6) return false;
+        return !attIsPublicHoliday(ymd);
+      }
+      function attAddDaysYmd(ymd, delta) {
+        var dt = attYmdDate(ymd);
+        if (!dt) return "";
+        dt.setDate(dt.getDate() + delta);
+        return dt.getFullYear() + "-" + pad2(dt.getMonth() + 1) + "-" + pad2(dt.getDate());
+      }
+      function attNextHealingWeekday(ymd) {
+        var cur = String(ymd || "");
+        for (var i = 0; i < 40; i++) {
+          cur = attAddDaysYmd(cur, 1);
+          if (!cur) return "";
+          if (attIsHealingWeekday(cur)) return cur;
+        }
+        return "";
+      }
+      function attHealingLeaveCheck(dates) {
+        var list = Array.isArray(dates) ? dates : [];
+        var seen = {}, wds = [];
+        for (var i = 0; i < list.length; i++) {
+          var s = String(list[i] || "").trim();
+          if (!attIsHealingWeekday(s) || seen[s]) continue;
+          seen[s] = true;
+          wds.push(s);
+        }
+        wds.sort();
+        var maxRun = 0, run = 0;
+        for (var j = 0; j < wds.length; j++) {
+          if (j === 0 || attNextHealingWeekday(wds[j - 1]) !== wds[j]) run = 1;
+          else run += 1;
+          if (run > maxRun) maxRun = run;
+        }
+        return { ok: maxRun >= 5, count: wds.length, total: list.length, maxRun: maxRun, weekdays: wds };
+      }
+      function attHealingLeaveError(dates) {
+        var r = attHealingLeaveCheck(dates);
+        if (r.ok) return "";
+        return "힐링휴가는 주말·공휴일을 제외한 평일 연속 5일 이상 선택해 주세요. (현재 " + r.count + "일)";
+      }
       function attYmd(y, m, d) { return y + "-" + pad2(m + 1) + "-" + pad2(d); }
       function attDefaultYearMonth() {
         var now = new Date();
@@ -9005,12 +9445,64 @@
         try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
       }
 
-      function attMonthShift(delta) {
+      function attPulseMonthTitle(node) {
+        if (!node || !node.classList) return;
+        node.classList.remove("att-month-swipe");
+        void node.offsetWidth;
+        node.classList.add("att-month-swipe");
+      }
+      /* 좌우 스와이프 (|dx| >= 50 이고 |dx| > |dy| * 1.5 일 때만) — 세로 스크롤은 절대 가로채지 않는다 */
+      function attSwipeJudge(dx, dy) {
+        return Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.5;
+      }
+      function attAttachSwipe(node, onLeft, onRight) {
+        if (!node) return;
+        var sx = 0, sy = 0, tracking = false, pid = null;
+        function fire(dx, dy, ev) {
+          if (!attSwipeJudge(dx, dy)) return false;
+          att.swipeAt = Date.now();
+          if (dx < 0) onLeft(); else onRight();
+          if (ev && typeof ev.preventDefault === "function") {
+            try { ev.preventDefault(); } catch (ePrev) { /* ignore */ }
+          }
+          return true;
+        }
+        node.addEventListener("touchstart", function (e) {
+          if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
+          var t = e.touches[0];
+          sx = t.clientX; sy = t.clientY; tracking = true;
+        }, { passive: true });
+        node.addEventListener("touchend", function (e) {
+          if (!tracking) return;
+          tracking = false;
+          var t = (e.changedTouches && e.changedTouches[0]) || null;
+          if (!t) return;
+          fire(t.clientX - sx, t.clientY - sy, e);
+        }, { passive: false });
+        node.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
+        node.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "touch") return;
+          if (typeof e.button === "number" && e.button !== 0) return;
+          sx = e.clientX; sy = e.clientY; pid = e.pointerId; tracking = true;
+        });
+        node.addEventListener("pointerup", function (e) {
+          if (e.pointerType === "touch" || !tracking) return;
+          if (pid !== null && e.pointerId !== pid) return;
+          tracking = false; pid = null;
+          fire(e.clientX - sx, e.clientY - sy, e);
+        });
+        node.addEventListener("pointercancel", function () { tracking = false; pid = null; });
+      }
+      function attMonthShift(delta, fromSwipe) {
         var m = att.month + delta, y = att.year;
         while (m < 0) { m += 12; y -= 1; }
         while (m > 11) { m -= 12; y += 1; }
         att.year = y; att.month = m;
         renderAttendance();
+        if (fromSwipe) {
+          attPulseMonthTitle(el.attCalTitle);
+          toast("📅 " + y + "년 " + (m + 1) + "월");
+        }
       }
       function attAdminShift(delta) {
         var m = att.adminMonth + delta, y = att.adminYear;
@@ -9247,7 +9739,10 @@
             } else {
               btn.appendChild(make("span", "att-day-add", "＋"));
             }
-            btn.addEventListener("click", function () { openAttEntryModal(ymd); });
+            btn.addEventListener("click", function () {
+              if (Date.now() - (att.swipeAt || 0) < 350) return;
+              openAttEntryModal(ymd);
+            });
             el.attCalendar.appendChild(btn);
           })(day);
         }
@@ -9344,12 +9839,16 @@
         if (p.length !== 3) return String(ymd || "");
         return parseInt(p[1], 10) + "/" + parseInt(p[2], 10);
       }
-      function attMiniShift(delta) {
+      function attMiniShift(delta, fromSwipe) {
         var m = (att.calMonth || 0) + delta, y = att.calYear || new Date().getFullYear();
         while (m < 0) { m += 12; y -= 1; }
         while (m > 11) { m -= 12; y += 1; }
         att.calYear = y; att.calMonth = m;
         renderAttMiniCal();
+        if (fromSwipe) {
+          attPulseMonthTitle(el.attMiniTitle);
+          toast("📅 " + y + "년 " + (m + 1) + "월");
+        }
       }
       function renderAttMiniCal() {
         if (!el.attMiniCal) return;
@@ -9380,7 +9879,10 @@
                 btn.setAttribute("aria-selected", String(selected));
                 btn.setAttribute("aria-label", (m + 1) + "월 " + d + "일" + (selected ? " · 선택됨" : ""));
                 btn.textContent = String(d);
-                btn.addEventListener("click", function () { attModalDateToggle(ymd); });
+                btn.addEventListener("click", function () {
+                  if (Date.now() - (att.swipeAt || 0) < 350) return;
+                  attModalDateToggle(ymd);
+                });
                 el.attMiniGrid.appendChild(btn);
               })(d);
             }
@@ -9403,12 +9905,12 @@
           el.attEntryDateText.textContent = attDateLong(att.modalDate) + " · 날짜를 눌러 선택";
         } else if (dates.length === 1) {
           var ex = attFindEntry(dates[0]);
-          el.attEntryDateText.textContent = attDateLong(dates[0]) + (ex ? " · 입력됨" : " · 새 일정");
+          el.attEntryDateText.textContent = attDateLong(dates[0]) + (att.addMode ? " · 새 일정 추가" : (ex ? " · 입력됨" : " · 새 일정"));
         } else {
           el.attEntryDateText.textContent = attDateLong(dates[0]) + " ~ " + attDateLong(dates[dates.length - 1]) + " · " + dates.length + "일 선택";
         }
         if (el.attEntryDelete) {
-          var single = dates.length === 1 ? attFindEntry(dates[0]) : null;
+          var single = (dates.length === 1 && !att.addMode) ? attFindEntry(dates[0]) : null;
           el.attEntryDelete.hidden = !single;
           if (!single) att.deleteArmed = false;
         }
@@ -9452,6 +9954,7 @@
         if (dm) { att.calYear = parseInt(dm[1], 10); att.calMonth = parseInt(dm[2], 10) - 1; }
         att.calOpen = false;
         att.deleteArmed = false;
+        att.addMode = false;
         var existing = attFindEntry(ymd);
         var known = existing ? attTypeMeta(existing.status_type) : null;
         if (existing && known) { att.modalType = existing.status_type; att.customMode = false; }
@@ -9462,11 +9965,38 @@
         if (el.attCustomInput) el.attCustomInput.value = (existing && !known) ? existing.status_type : "";
         if (el.attEntryDelete) { el.attEntryDelete.hidden = !existing; el.attEntryDelete.textContent = "삭제"; el.attEntryDelete.disabled = false; }
         if (el.attEntrySave) { el.attEntrySave.disabled = false; el.attEntrySave.textContent = "저장"; }
+        if (el.attEntryTitle) el.attEntryTitle.textContent = existing ? "📅 사전 년차 수정" : "📅 사전 년차 입력";
+        if (el.attEntryAddAnother) el.attEntryAddAnother.hidden = !existing;
+        if (el.attAddModeHint) { el.attAddModeHint.hidden = true; el.attAddModeHint.textContent = ""; }
         showAttEntryError("");
         renderAttTypeChips();
         renderAttMiniCal();
         renderAttEntryDateLine();
         showOverlay(el.attEntryModal);
+      }
+      /* 수정 팝업에서 ‘＋ 일정 추가’ — 같은 날짜에 새 일정 입력 (저장하면 기존 일정은 새 일정으로 바뀜) */
+      function attStartAddAnother() {
+        if (!el.attEntryModal || el.attEntryModal.hidden) return;
+        var existing = attFindEntry(att.modalDate);
+        att.addMode = true;
+        att.modalDates = /^\d{4}-\d{2}-\d{2}$/.test(String(att.modalDate || "")) ? [att.modalDate] : [];
+        att.modalType = "";
+        att.customMode = false;
+        att.deleteArmed = false;
+        if (el.attMemoInput) el.attMemoInput.value = "";
+        if (el.attCustomWrap) el.attCustomWrap.hidden = true;
+        if (el.attCustomInput) el.attCustomInput.value = "";
+        if (el.attEntryDelete) { el.attEntryDelete.hidden = true; el.attEntryDelete.textContent = "삭제"; }
+        if (el.attEntryAddAnother) el.attEntryAddAnother.hidden = true;
+        if (el.attEntryTitle) el.attEntryTitle.textContent = "📅 일정 추가";
+        if (el.attAddModeHint) {
+          el.attAddModeHint.hidden = false;
+          el.attAddModeHint.textContent = existing ? ("같은 날짜에 새 일정을 추가해요. 저장하면 기존 ‘" + existing.status_type + "’ 일정은 새 일정으로 바뀌어요.") : "날짜를 골라 새 일정을 추가해요.";
+        }
+        showAttEntryError("");
+        renderAttTypeChips();
+        renderAttMiniCal();
+        renderAttEntryDateLine();
       }
       function closeAttEntryModal() {
         if (!el.attEntryModal) return;
@@ -9476,6 +10006,7 @@
         att.calOpen = false;
         att.modalType = "";
         att.customMode = false;
+        att.addMode = false;
         att.deleteArmed = false;
       }
       async function onAttEntrySave() {
@@ -9494,6 +10025,14 @@
         }
         var dates = attModalDateList();
         if (!dates.length) { showAttEntryError("날짜를 한 개 이상 선택해 주세요. (미니 달력에서 날짜를 눌러 고르세요)"); return; }
+        if (type === "힐링휴가") {
+          var healErr = attHealingLeaveError(dates);
+          if (healErr) {
+            showAttEntryError(healErr);
+            try { el.attEntryError.scrollIntoView({ block: "nearest" }); } catch (eHeal) { /* ignore */ }
+            return;
+          }
+        }
         var memo = cleanText(el.attMemoInput ? el.attMemoInput.value : "", 100);
         att.saving = true;
         if (el.attEntrySave) { el.attEntrySave.disabled = true; el.attEntrySave.textContent = "저장 중…"; }
@@ -9531,7 +10070,7 @@
             renderAttendance();
             invalidateAttendanceAdminCache();
             hideOverlay(el.attEntryModal);
-            att.modalDate = ""; att.modalDates = []; att.calOpen = false; att.modalType = ""; att.customMode = false;
+            att.modalDate = ""; att.modalDates = []; att.calOpen = false; att.modalType = ""; att.customMode = false; att.addMode = false;
             toast(type + " 일정을 저장했어요.");
             maybeOpenAttSavePrompt(saved);
           } else {
@@ -9578,7 +10117,7 @@
             renderAttendance();
             invalidateAttendanceAdminCache();
             hideOverlay(el.attEntryModal);
-            att.modalDate = ""; att.modalDates = []; att.calOpen = false; att.modalType = ""; att.customMode = false;
+            att.modalDate = ""; att.modalDates = []; att.calOpen = false; att.modalType = ""; att.customMode = false; att.addMode = false;
             toast(type + " " + dates.length + "일 저장 완료!");
             maybeOpenAttSavePrompt(savedList[0], "· " + attDateLong(dates[0]) + " ~ " + attDateLong(dates[dates.length - 1]) + " · " + type + " " + dates.length + "일");
           }
@@ -9611,7 +10150,7 @@
           renderAttendance();
           invalidateAttendanceAdminCache();
           hideOverlay(el.attEntryModal);
-          att.modalDate = ""; att.modalDates = []; att.calOpen = false; att.modalType = ""; att.customMode = false; att.deleteArmed = false;
+          att.modalDate = ""; att.modalDates = []; att.calOpen = false; att.modalType = ""; att.customMode = false; att.addMode = false; att.deleteArmed = false;
           toast("출근 일정을 삭제했어요.");
         } catch (err) {
           showAttEntryError(attErrorText(err, "삭제하지 못했습니다."));
@@ -13784,6 +14323,7 @@
         var setting = (state.settings && state.settings.today_shift) || "";
         var ymd = todayStr();
         var overrideMin = (typeof roster.preLeaveNowMinutes === "number" && isFinite(roster.preLeaveNowMinutes)) ? roster.preLeaveNowMinutes : null;
+        if (overrideMin === null && typeof window !== "undefined" && window.__KIAMOON_TEST__ && typeof window.__KIAMOON_TEST__.rosterPreLeaveMinutes === "number") overrideMin = window.__KIAMOON_TEST__.rosterPreLeaveMinutes;
         var p = boardKstParts(new Date().toISOString());
         var minutes = overrideMin !== null ? overrideMin : (p ? p.minutes : NaN);
         if (!isFinite(minutes)) return null;
@@ -13873,7 +14413,12 @@
         var today = todayStr();
         var shiftVal = (state.settings && state.settings.today_shift) || "";
         var sh = boardShiftForDate(today, shiftVal);
-        return getRosterTargetDate(new Date(), sh);
+        var nowDate = new Date();
+        if (typeof window !== "undefined" && window.__KIAMOON_TEST__ && window.__KIAMOON_TEST__.rosterNowOverride) {
+          var ov = new Date(window.__KIAMOON_TEST__.rosterNowOverride);
+          if (!isNaN(ov.getTime())) nowDate = ov;
+        }
+        return getRosterTargetDate(nowDate, sh);
       }
       function openRosterBoard(preferMode, preferYmd) {
         if (!isMember()) { toast("정회원만 인원현황판을 볼 수 있어요."); return; }
@@ -14118,6 +14663,7 @@
           applyTheme(next);
           storeSet(LS.theme, next);
         });
+        if (el.fontScaleBtn) el.fontScaleBtn.addEventListener("click", cycleFontScale);
         el.refreshBtn.addEventListener("click", async function () {
           var stillIn = await revalidateCurrentUser();
           if (stillIn) loadNotices({ toast: true });
@@ -14307,6 +14853,7 @@
           })(adminFilterRadios[af]);
         }
         el.adminAddForm.addEventListener("submit", onAdminAddSubmit);
+        if (el.adminExpiredBtn) el.adminExpiredBtn.addEventListener("click", toggleAdminExpiredList);
         el.adminGuestEnabled.addEventListener("change", onAdminGuestToggle);
         el.adminGuestCodeSave.addEventListener("click", onAdminGuestCodeSave);
         el.adminPinSave.addEventListener("click", onAdminPinSave);
@@ -14350,9 +14897,12 @@
         if (el.attEntryCancel) el.attEntryCancel.addEventListener("click", closeAttEntryModal);
         if (el.attEntrySave) el.attEntrySave.addEventListener("click", onAttEntrySave);
         if (el.attEntryDelete) el.attEntryDelete.addEventListener("click", onAttEntryDelete);
+        if (el.attEntryAddAnother) el.attEntryAddAnother.addEventListener("click", attStartAddAnother);
         if (el.attCalToggle) el.attCalToggle.addEventListener("click", function () { setAttCalOpen(!att.calOpen); });
         if (el.attMiniPrev) el.attMiniPrev.addEventListener("click", function () { attMiniShift(-1); });
         if (el.attMiniNext) el.attMiniNext.addEventListener("click", function () { attMiniShift(1); });
+        attAttachSwipe(el.attCalendar, function () { attMonthShift(1, true); }, function () { attMonthShift(-1, true); });
+        attAttachSwipe(el.attMiniCal, function () { attMiniShift(1, true); }, function () { attMiniShift(-1, true); });
         if (el.attMiniClear) el.attMiniClear.addEventListener("click", function () {
           att.modalDates = [];
           att.deleteArmed = false;
@@ -14563,7 +15113,7 @@
           "gateTabMember", "gateTabGuest", "gateEmpId", "gateName", "gateSubmit", "gateIcon",
           "guestForm", "guestCodeInput", "guestEye", "guestError", "guestSubmit",
           "app", "userBtn", "userPillIcon", "userPillName", "rolePill", "adminBtn",
-          "urgentBtn", "urgentCount", "themeBtn", "refreshBtn", "fabNew", "brandIcon",
+          "urgentBtn", "urgentCount", "fontScaleBtn", "fontScaleLabel", "themeBtn", "refreshBtn", "fabNew", "brandIcon",
           "searchInput", "searchClear", "connBanner", "resultCount", "list",
           "urgentModal", "urgentPager", "urgentPrev", "urgentNext", "urgentIdxText",
           "urgentX", "urgentTitle", "urgentMeta", "urgentSummary",
@@ -14593,7 +15143,7 @@
           "adminAddRole", "adminAddPosition", "adminAddTag", "adminAddError", "adminAddSubmit", "adminOrderBtn",
           "adminGuestEnabled", "adminGuestCode", "adminGuestCodeSave",
           "adminPinInput", "adminPinSave", "adminSettingsMsg",
-          "adminNoticeCount", "adminNoticeList",
+          "adminNoticeCount", "adminNoticeList", "adminExpiredBtn", "adminExpiredCount", "adminExpiredList",
           "profileModal", "profileClose", "profileCloseBtn", "profileNameText", "profileEmpText",
           "profileDesc", "profileAdminBtn", "profileLogoutBtn",
           "lightbox", "lightboxImg", "lightboxError", "lightboxCaption", "lightboxClose",
@@ -14607,7 +15157,7 @@
           "attAdminTitle", "attAdminSub", "attAdminThisMonth", "attAdminNextMonth",
           "attExcelBtn", "attExcelShareBtn", "attExportHint", "attAdminMsg", "attConnBannerAdmin", "attAdminStats",
           "attAdminGridWrap", "attAdminMemberWrap", "attAdminDayTableWrap",
-          "attEntryModal", "attEntryTitle", "attEntryClose", "attEntryDateText",
+          "attEntryModal", "attEntryTitle", "attEntryAddAnother", "attAddModeHint", "attEntryClose", "attEntryDateText",
           "attCalToggle", "attMiniCal", "attMiniTitle", "attMiniPrev", "attMiniNext", "attMiniGrid",
           "attMiniCount", "attMiniDates", "attMiniClear",
           "attTypeQuickChips", "attTypeGroupChips", "attCustomWrap", "attCustomInput",
@@ -14656,6 +15206,7 @@
       function init() {
         cacheEls();
         applyTheme(currentTheme());
+        try { applyFontScale(readFontScale()); } catch (eFont) { /* ignore */ }
         try { boardApplyCols(); } catch (eCols) { /* ignore */ }
         try { boardApplyStoredColors(); } catch (e) { /* ignore */ }
         try { boardApplyStoredOrder(); } catch (eOrder) { /* ignore */ }
@@ -15202,7 +15753,11 @@
         if (!items) return;
         var today = todayStr();
         var bdays = getUpcomingBirthdays(state.birthdays || {}, activeMemberList(), today, BIRTHDAY_WINDOW_DAYS);
-        var fams = getRecentFamilyNotices(state.notices || [], today, FAMILY_NOTICE_RECENT_DAYS);
+        var liveNotices = [];
+        for (var ln = 0; ln < state.notices.length; ln++) {
+          if (!isNoticeExpired(state.notices[ln])) liveNotices.push(state.notices[ln]);
+        }
+        var fams = getRecentFamilyNotices(liveNotices, today, FAMILY_NOTICE_RECENT_DAYS);
         clear(items);
         if (!bdays.length && !fams.length) {
           wrap.hidden = true;
@@ -15350,6 +15905,39 @@
             isUrgentActive: isUrgentActive,
             isNoticeUrgentActive: isNoticeUrgentActive,
             noticeDisplayCategory: noticeDisplayCategory,
+            noticeRetentionSettingKey: NOTICE_RETENTION_SETTING_KEY,
+            sanitizeNoticeRetention: sanitizeNoticeRetention,
+            applyNoticeRetentionFromSettings: applyNoticeRetentionFromSettings,
+            noticeRetentionEntry: noticeRetentionEntry,
+            noticeRetentionPeriod: noticeRetentionPeriod,
+            noticeRetentionLabel: noticeRetentionLabel,
+            addMonthsClamped: addMonthsClamped,
+            addYearsClamped: addYearsClamped,
+            isRetentionExpired: isRetentionExpired,
+            noticeRetentionExpiryMs: noticeRetentionExpiryMs,
+            isNoticeExpired: isNoticeExpired,
+            saveNoticeRetentionForNotice: saveNoticeRetentionForNotice,
+            expiredNoticeList: expiredNoticeList,
+            renderAdminExpiredList: renderAdminExpiredList,
+            extendNoticeRetention: extendNoticeRetention,
+            toggleAdminExpiredList: toggleAdminExpiredList,
+            getSelectedRetention: getSelectedRetention,
+            setSelectedRetention: setSelectedRetention,
+            fontScaleKey: FONT_SCALE_KEY,
+            normalizeFontScale: normalizeFontScale,
+            fontScaleMeta: fontScaleMeta,
+            readFontScale: readFontScale,
+            applyFontScale: applyFontScale,
+            setFontScale: setFontScale,
+            cycleFontScale: cycleFontScale,
+            KR_PUBLIC_HOLIDAYS: KR_PUBLIC_HOLIDAYS,
+            attIsPublicHoliday: attIsPublicHoliday,
+            attIsHealingWeekday: attIsHealingWeekday,
+            attNextHealingWeekday: attNextHealingWeekday,
+            attHealingLeaveCheck: attHealingLeaveCheck,
+            attHealingLeaveError: attHealingLeaveError,
+            attSwipeJudge: attSwipeJudge,
+            attStartAddAnother: attStartAddAnother,
             maybeShowUrgentNoticePopup: maybeShowUrgentNoticePopup,
             dismissUrgentNoticePopup: dismissUrgentNoticePopup,
             urgentPopupDismissedToday: urgentPopupDismissedToday,
