@@ -151,7 +151,7 @@
     }
 
     /* 🔠 글자 크기 3단계 (보통/중간/크게) — --font-scale 로 모든 글자 크기를 함께 키운다 */
-    :root { --font-scale: 1; }
+    :root { --font-scale: 1; --topbar-h: 53px; }
     html.font-scale-md { --font-scale: 1.12; }
     html.font-scale-lg { --font-scale: 1.25; }
 
@@ -2010,9 +2010,15 @@
       border-radius: 14px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      /* v15: 출근판을 내려 보는 동안에도 메뉴(공지·사전 년차·출근판)가 위에 붙어 있게 */
+      position: sticky;
+      top: var(--topbar-h, 53px);
+      z-index: 16;
+      box-shadow: 0 4px 10px -6px rgba(16, 24, 40, 0.28);
     }
     .main-tab {
-      flex: 1 1 0;
+      flex: 1 1 auto;
+      min-width: 0;
       min-height: 40px;
       padding: 0 10px;
       border: 0;
@@ -2030,6 +2036,20 @@
       color: var(--text);
       box-shadow: 0 1px 3px rgba(16, 24, 40, 0.12);
     }
+    /* v15: 📅 카렌더 바로가기 (새 창으로 열기 · 메뉴 맨 오른쪽에 항상 보임) */
+    a.main-tab-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      white-space: nowrap;
+    }
+    a.main-tab-link:hover { filter: brightness(0.97); }
+    a.main-tab-link:active { transform: scale(0.97); }
     .att-view { display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px; }
     .att-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px; }
     .att-tab {
@@ -2345,6 +2365,34 @@
        🪪 출근판 (디지털 출근 명찰판 · GPS 출근 체크 · 근태운영자/관리자 도구)
        ============================================================ */
     .board-view { display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px; }
+    /* v15: 스크롤로 이동할 때 위에 붙은 상단바·메뉴 탭에 가리지 않게 여백 확보 */
+    .board-top,
+    .board-card {
+      scroll-margin-top: calc(var(--topbar-h, 53px) + 62px);
+    }
+    /* v15: 현황판에서 일반 게시판(공지 목록)으로 한 번에 가는 메뉴 버튼 */
+    .board-notices-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 46px;
+      margin: 8px 0 2px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--accent);
+      border-radius: 13px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-family: inherit;
+      font-size: calc(14.5px * var(--font-scale, 1));
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(20, 50, 130, 0.22);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .board-notices-btn:active { transform: scale(0.98); }
     .board-top,
     .board-card,
     .board-check-card,
@@ -3309,6 +3357,10 @@
     .board-auto-card-slot .board-tile:disabled { cursor: default; opacity: 0.85; }
     .board-auto-go { width: 100%; min-height: 50px; font-size: calc(15.5px * var(--font-scale, 1)); font-weight: 850; border-radius: 13px; }
     .board-auto-go:disabled { opacity: 0.6; cursor: default; }
+    /* v15: 수기 출근 체크 버튼 (GPS 확인 후 기록) */
+    .board-auto-manual { width: 100%; min-height: 44px; font-size: calc(14px * var(--font-scale, 1)); font-weight: 800; border-radius: 12px; }
+    .board-auto-manual:disabled { opacity: 0.6; cursor: default; }
+    .board-auto-manual-hint { margin: -2px 0 0; font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 700; color: var(--muted); line-height: 1.4; }
     .board-auto-msg { width: 100%; margin: 0; text-align: left; }
     .board-auto-foot { padding-top: 10px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
     .board-auto-foot .btn { min-height: 44px; }
@@ -3439,7 +3491,9 @@
       #boardView.board-cols-7 .badge-pin::after { width: 6px; height: 6px; left: -2px; }
     }
     @media (max-width: 480px) {
-      .main-tab { font-size: calc(12.5px * var(--font-scale, 1)); padding: 0 4px; }
+      .main-tabs { gap: 4px; }
+      .main-tab { font-size: calc(12px * var(--font-scale, 1)); padding: 0 3px; }
+      a.main-tab-link { padding: 0 7px; }
     }
     /* 출근기록부 저장 후 카렌더 안내 팝업 */
     .att-save-prompt-lead { margin: 0 0 8px; font-size: calc(14.5px * var(--font-scale, 1)); font-weight: 750; line-height: 1.45; }
@@ -3711,7 +3765,32 @@
     .admin-retention-tag { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 6px; background: var(--surface-2); color: var(--muted); font-size: calc(10px * var(--font-scale, 1)); font-weight: 750; vertical-align: middle; }
     .admin-retention-tag.is-expired { background: var(--danger-soft); color: var(--danger-text); }
 
-    #attEntryModal .modal-head { gap: 6px; }
+    #attEntryModal .modal-head { gap: 6px; flex-wrap: wrap; row-gap: 6px; }
+    #attEntryModal .modal-title { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #attEntryModal #attEntryClose { margin-left: auto; }
+    /* v15: 일정 삭제 버튼을 머리(상단)로 올림 — 스크롤 없이 바로 누름 */
+    #attEntryModal .att-head-delete {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 32px;
+      padding: 0 11px;
+      border: 1px solid var(--danger-border);
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale, 1));
+      font-weight: 850;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #attEntryModal .att-head-delete:active { transform: scale(0.96); }
+    #attEntryModal .att-head-delete:disabled { opacity: 0.6; cursor: default; }
     #attEntryModal .att-add-another {
       flex: none;
       display: inline-flex;
@@ -3733,6 +3812,12 @@
       -webkit-tap-highlight-color: transparent;
     }
     #attEntryModal .att-add-another:active { transform: scale(0.96); }
+    @media (max-width: 480px) {
+      /* v15: 390px 화면에서 사전 년차 팝업 머리(제목 + 삭제 + ＋ 일정 추가 + ✕)가 한 줄에 들어오게 */
+      #attEntryModal .modal-head { gap: 4px; padding-left: 12px; padding-right: 10px; }
+      #attEntryModal .modal-title { font-size: calc(15.5px * var(--font-scale, 1)); }
+      #attEntryModal .att-add-another, #attEntryModal .att-head-delete { padding: 0 8px; font-size: calc(11.5px * var(--font-scale, 1)); }
+    }
     #attEntryModal .att-add-hint { margin: 0 0 6px; padding: 6px 8px; border-radius: 9px; background: rgba(22, 163, 74, 0.10); color: #15803D; font-size: calc(11px * var(--font-scale, 1)); font-weight: 700; line-height: 1.35; }
     :root[data-theme="dark"] #attEntryModal .att-add-hint { color: #86EFAC; background: rgba(22, 163, 74, 0.18); }
 
@@ -3837,6 +3922,7 @@
         <button id="tabNotices" class="main-tab active" type="button" role="tab" aria-selected="true">📢 공지</button>
         <button id="tabAttendance" class="main-tab" type="button" role="tab" aria-selected="false">📅 사전 년차</button>
         <button id="tabBoard" class="main-tab" type="button" role="tab" aria-selected="false">🪪 출근판</button>
+        <a id="calendarLink" class="main-tab main-tab-link" href="https://ds2owi-ossash.github.io/kia-2027-calendar/" target="_blank" rel="noopener noreferrer" title="KIA 2027 카렌더 열기" aria-label="KIA 2027 카렌더 새 창으로 열기">📅 카렌더</a>
       </div>
 
       <div id="noticeView">
@@ -4070,6 +4156,7 @@
               <button id="boardCols3Btn" class="board-cols-btn" type="button" data-board-cols="3" aria-pressed="false">3열 크게</button>
             </div>
           </div>
+          <button id="boardNoticesBtn" class="board-notices-btn" type="button" aria-label="일반 게시판(공지 목록) 보기">📢 일반 게시판 보기</button>
           <p id="boardRosterInfo" class="board-roster-info"></p>
           <div class="board-legend" aria-hidden="true">
             <span class="board-legend-item"><i class="board-legend-dot l-present"></i>출근 (초록 카드)</span>
@@ -4527,12 +4614,13 @@
             </div>
           </div>
           <div class="field">
-            <label class="field-label" for="adminPinInput">관리자 비밀번호 (숫자 4~8자리)</label>
+            <label class="field-label" for="adminPinInput">관리자 비밀번호 바꾸기 (숫자 4~8자리)</label>
             <div class="admin-inline">
-              <input id="adminPinInput" class="field-input" type="text" maxlength="8" inputmode="numeric"
-                     autocomplete="off" placeholder="예: 1234" />
+              <input id="adminPinInput" class="field-input" type="password" maxlength="8" inputmode="numeric"
+                     autocomplete="new-password" placeholder="새 비밀번호 (4~8자리)" aria-label="새 관리자 비밀번호" />
               <button id="adminPinSave" class="btn small" type="button">변경</button>
             </div>
+            <p class="field-hint">🔒 현재 비밀번호는 보이지 않아요. 바꿀 때만 새 비밀번호를 넣어 주세요.</p>
           </div>
           <p id="adminSettingsMsg" class="admin-msg" role="status" hidden></p>
         </section>
@@ -4605,6 +4693,7 @@
     <div class="modal att-modal" role="dialog" aria-modal="true" aria-labelledby="attEntryTitle">
       <div class="modal-head">
         <h2 id="attEntryTitle" class="modal-title">📅 사전 년차 입력</h2>
+        <button id="attEntryDelete" class="att-head-delete" type="button" hidden>삭제</button>
         <button id="attEntryAddAnother" class="att-add-another" type="button" hidden>＋ 일정 추가</button>
         <button id="attEntryClose" class="icon-btn" type="button" aria-label="닫기">✕</button>
       </div>
@@ -4651,7 +4740,6 @@
         <p id="attEntryError" class="form-error" role="alert" hidden></p>
       </div>
       <div class="modal-foot">
-        <button id="attEntryDelete" class="btn danger-ghost" type="button" hidden>삭제</button>
         <button id="attEntryCancel" class="btn" type="button">취소</button>
         <button id="attEntrySave" class="btn primary" type="button">저장</button>
       </div>
@@ -4867,6 +4955,8 @@
           <div id="boardAutoCheckinCard" class="board-auto-card-slot"></div>
         </div>
         <button id="boardAutoCheckinGo" class="btn primary block board-auto-go" type="button">📍 카드를 눌러 출근 체크하기</button>
+        <button id="boardAutoCheckinManual" class="btn block board-auto-manual" type="button" aria-label="수기 출근 체크 (회사 안 GPS 확인 후 기록)">✋ 수기 출근 체크</button>
+        <p class="board-auto-manual-hint">📍 회사 안(반경 500m)에서 GPS가 확인될 때만 출근 체크돼요.</p>
         <p id="boardAutoCheckinMsg" class="board-check-msg board-auto-msg" role="alert" hidden></p>
       </div>
       <div class="modal-foot board-auto-foot">
@@ -5103,7 +5193,7 @@
       var CATEGORIES = ["일반", "회의록", "일정표", "경조사"];
       var CATEGORY_ICON = { "회의록": "📋", "일정표": "📅", "경조사": "💐", "일반": "📢" };
 
-      var SETUP_SQL = "-- 기아공지(Kiamoon) 회원·게스트·관리자 설정\n-- Supabase > SQL Editor 에 붙여넣고 한 번만 실행하세요.\n-- 1) 공지 공개범위 컬럼 (all = 전체 공개, member = 정회원 전용)\nalter table public.notices add column if not exists visibility text not null default 'all';\n\n-- 2) 회원 명단\ncreate table if not exists public.members (\n  emp_no text primary key,\n  name text not null,\n  dept text default '조립2부도어B그룹',\n  schedule text default '',\n  round text default '',\n  role text not null default 'member',\n  active boolean not null default true,\n  created_at timestamptz not null default now()\n);\n\n-- 3) 앱 설정 (게스트 입장 여부·입장 코드·관리자 PIN)\ncreate table if not exists public.app_settings (\n  key text primary key,\n  value text not null,\n  updated_at timestamptz not null default now()\n);\ninsert into public.app_settings (key, value) values\n  ('guest_enabled', 'true'),\n  ('guest_code', 'kia2027'),\n  ('admin_pin', '1234')\non conflict (key) do nothing;\n\n-- 4) 접근 권한 (notices와 같은 공개키 방식 · RLS 끄고 anon 허용)\nalter table public.notices disable row level security;\nalter table public.members disable row level security;\nalter table public.app_settings disable row level security;\ngrant usage on schema public to anon, authenticated;\ngrant all on table public.notices, public.members, public.app_settings to anon, authenticated;\n\n-- 5) 회원 52명 (조립2부도어B그룹, 2449384 안승호 = 관리자)\ninsert into public.members (emp_no, name, dept, schedule, round, role) values\n('2514242','박주양','조립2부도어B그룹','5.29~30','15차','member'),('2424816','최낙중','조립2부도어B그룹','9.2~3','38차','member'),('2532322','정세헌','조립2부도어B그룹','9.4~5','39차','member'),('2740575','최정훈','조립2부도어B그룹','8.19~20','34차','member'),\n('2781513','박근우','조립2부도어B그룹','7.22~23','29차','member'),('2787853','송현길','조립2부도어B그룹','6.12~13','18차','member'),('2794259','김종희','조립2부도어B그룹','4.15~16','3차','member'),('2793954','윤상희','조립2부도어B그룹','7.24~25','30차','member'),\n('2794556','홍준식','조립2부도어B그룹','4.17~18','4차','member'),('2794586','윤득용','조립2부도어B그룹','4.29~30','7차','member'),('2794675','김성옥','조립2부도어B그룹','7.10~11','26차','member'),('2795142','최재훈','조립2부도어B그룹','8.19~20','34차','member'),\n('2795165','함정주','조립2부도어B그룹','6.10~11','17차','member'),('2798488','백혁기','조립2부도어B그룹','5.16~17','11차','member'),('2802744','신흥승','조립2부도어B그룹','6.24~25','21차','member'),('2805761','안준상','조립2부도어B그룹','7.10~11','26차','member'),\n('2807031','김대석','조립2부도어B그룹','5.16~17','11차','member'),('2808556','김원식','조립2부도어B그룹','4.29~30','7차','member'),('2812279','송태선','조립2부도어B그룹','5.2~3','8차','member'),('2813089','박상호','조립2부도어B그룹','6.26~27','22차','member'),\n('2815467','박승찬','조립2부도어B그룹','8.21~22','35차','member'),('2815794','권병훈','조립2부도어B그룹','8.21~22','35차','member'),('2816448','송인우','조립2부도어B그룹','10.28~29','49차','member'),('2817822','이동진','조립2부도어B그룹','5.29~30','15차','member'),\n('2817964','조남상','조립2부도어B그룹','4.17~18','4차','member'),('2818111','석영철','조립2부도어B그룹','10.16~17','47차','member'),('2818447','김광옥','조립2부도어B그룹','10.30~31','50차','member'),('2841713','이보정','조립2부도어B그룹','10.30~31','50차','member'),\n('2842948','김재만','조립2부도어B그룹','11.11~12','53차','member'),('2843013','이한근','조립2부도어B그룹','10.28~29','49차','member'),('2874977','박영주','조립2부도어B그룹','7.22~23','29차','member'),('2875526','박수영','조립2부도어B그룹','10.16~17','47차','member'),\n('2887074','이해선','조립2부도어B그룹','10.14~15','46차','member'),('2891719','최성국','조립2부도어B그룹','9.4~5','39차','member'),('2894186','이화영','조립2부도어B그룹','10.14~15','46차','member'),('2901854','김영내','조립2부도어B그룹','6.10~11','17차','member'),\n('2902084','김종섭','조립2부도어B그룹','9.2~3','38차','member'),('2902106','김진신','조립2부도어B그룹','11.11~12','53차','member'),('2902716','유완규','조립2부도어B그룹','7.22~23','29차','member'),('2906328','김광희','조립2부도어B그룹','7.8~9','25차','member'),\n('2906536','김영훈','조립2부도어B그룹','6.26~27','22차','member'),('2907287','안동영','조립2부도어B그룹','7.8~9','25차','member'),('2909902','이헌희','조립2부도어B그룹','5.27~28','14차','member'),('2909962','임옥순','조립2부도어B그룹','5.27~28','14차','member'),\n('2915499','이보연','조립2부도어B그룹','5.13~14','10차','member'),('2449384','안승호','조립2부도어B그룹','4.15~16','3차','admin'),('2720667','서재문','조립2부도어B그룹','5.2~3','8차','member'),('2874641','임경묵','조립2부도어B그룹','6.12~13','18차','member'),\n('2841512','김경석','조립2부도어B그룹','7.24.~25','30차','member'),('2940131','임소정','조립2부도어B그룹','5.13~14','10차','member'),('2936461','이동근','조립2부도어B그룹','6.24~25','21차','member'),('2949526','김승주','조립2부도어B그룹','10.30~31','50차','member')\non conflict (emp_no) do nothing;\n";
+      var SETUP_SQL = "-- 기아공지(Kiamoon) 회원·게스트·관리자 설정\n-- Supabase > SQL Editor 에 붙여넣고 한 번만 실행하세요.\n-- 1) 공지 공개범위 컬럼 (all = 전체 공개, member = 정회원 전용)\nalter table public.notices add column if not exists visibility text not null default 'all';\n\n-- 2) 회원 명단\ncreate table if not exists public.members (\n  emp_no text primary key,\n  name text not null,\n  dept text default '조립2부도어B그룹',\n  schedule text default '',\n  round text default '',\n  role text not null default 'member',\n  active boolean not null default true,\n  created_at timestamptz not null default now()\n);\n\n-- 3) 앱 설정 (게스트 입장 여부·입장 코드·관리자 PIN)\ncreate table if not exists public.app_settings (\n  key text primary key,\n  value text not null,\n  updated_at timestamptz not null default now()\n);\ninsert into public.app_settings (key, value) values\n  ('guest_enabled', 'true'),\n  ('guest_code', 'kia2027')\non conflict (key) do nothing;\n\n-- 관리자 비밀번호는 기본값을 적지 않습니다. 앱의 👑 관리자 패널에서 ‘관리자 비밀번호 바꾸기’로 정하세요.\n\n-- 4) 접근 권한 (notices와 같은 공개키 방식 · RLS 끄고 anon 허용)\nalter table public.notices disable row level security;\nalter table public.members disable row level security;\nalter table public.app_settings disable row level security;\ngrant usage on schema public to anon, authenticated;\ngrant all on table public.notices, public.members, public.app_settings to anon, authenticated;\n\n-- 5) 회원 52명 (조립2부도어B그룹, 2449384 안승호 = 관리자)\ninsert into public.members (emp_no, name, dept, schedule, round, role) values\n('2514242','박주양','조립2부도어B그룹','5.29~30','15차','member'),('2424816','최낙중','조립2부도어B그룹','9.2~3','38차','member'),('2532322','정세헌','조립2부도어B그룹','9.4~5','39차','member'),('2740575','최정훈','조립2부도어B그룹','8.19~20','34차','member'),\n('2781513','박근우','조립2부도어B그룹','7.22~23','29차','member'),('2787853','송현길','조립2부도어B그룹','6.12~13','18차','member'),('2794259','김종희','조립2부도어B그룹','4.15~16','3차','member'),('2793954','윤상희','조립2부도어B그룹','7.24~25','30차','member'),\n('2794556','홍준식','조립2부도어B그룹','4.17~18','4차','member'),('2794586','윤득용','조립2부도어B그룹','4.29~30','7차','member'),('2794675','김성옥','조립2부도어B그룹','7.10~11','26차','member'),('2795142','최재훈','조립2부도어B그룹','8.19~20','34차','member'),\n('2795165','함정주','조립2부도어B그룹','6.10~11','17차','member'),('2798488','백혁기','조립2부도어B그룹','5.16~17','11차','member'),('2802744','신흥승','조립2부도어B그룹','6.24~25','21차','member'),('2805761','안준상','조립2부도어B그룹','7.10~11','26차','member'),\n('2807031','김대석','조립2부도어B그룹','5.16~17','11차','member'),('2808556','김원식','조립2부도어B그룹','4.29~30','7차','member'),('2812279','송태선','조립2부도어B그룹','5.2~3','8차','member'),('2813089','박상호','조립2부도어B그룹','6.26~27','22차','member'),\n('2815467','박승찬','조립2부도어B그룹','8.21~22','35차','member'),('2815794','권병훈','조립2부도어B그룹','8.21~22','35차','member'),('2816448','송인우','조립2부도어B그룹','10.28~29','49차','member'),('2817822','이동진','조립2부도어B그룹','5.29~30','15차','member'),\n('2817964','조남상','조립2부도어B그룹','4.17~18','4차','member'),('2818111','석영철','조립2부도어B그룹','10.16~17','47차','member'),('2818447','김광옥','조립2부도어B그룹','10.30~31','50차','member'),('2841713','이보정','조립2부도어B그룹','10.30~31','50차','member'),\n('2842948','김재만','조립2부도어B그룹','11.11~12','53차','member'),('2843013','이한근','조립2부도어B그룹','10.28~29','49차','member'),('2874977','박영주','조립2부도어B그룹','7.22~23','29차','member'),('2875526','박수영','조립2부도어B그룹','10.16~17','47차','member'),\n('2887074','이해선','조립2부도어B그룹','10.14~15','46차','member'),('2891719','최성국','조립2부도어B그룹','9.4~5','39차','member'),('2894186','이화영','조립2부도어B그룹','10.14~15','46차','member'),('2901854','김영내','조립2부도어B그룹','6.10~11','17차','member'),\n('2902084','김종섭','조립2부도어B그룹','9.2~3','38차','member'),('2902106','김진신','조립2부도어B그룹','11.11~12','53차','member'),('2902716','유완규','조립2부도어B그룹','7.22~23','29차','member'),('2906328','김광희','조립2부도어B그룹','7.8~9','25차','member'),\n('2906536','김영훈','조립2부도어B그룹','6.26~27','22차','member'),('2907287','안동영','조립2부도어B그룹','7.8~9','25차','member'),('2909902','이헌희','조립2부도어B그룹','5.27~28','14차','member'),('2909962','임옥순','조립2부도어B그룹','5.27~28','14차','member'),\n('2915499','이보연','조립2부도어B그룹','5.13~14','10차','member'),('2449384','안승호','조립2부도어B그룹','4.15~16','3차','admin'),('2720667','서재문','조립2부도어B그룹','5.2~3','8차','member'),('2874641','임경묵','조립2부도어B그룹','6.12~13','18차','member'),\n('2841512','김경석','조립2부도어B그룹','7.24.~25','30차','member'),('2940131','임소정','조립2부도어B그룹','5.13~14','10차','member'),('2936461','이동근','조립2부도어B그룹','6.24~25','21차','member'),('2949526','김승주','조립2부도어B그룹','10.30~31','50차','member')\non conflict (emp_no) do nothing;\n";
 
       var ATT_SETUP_SQL = "-- 기아공지(Kiamoon) 출근기록부 · 🪪 출근판 설정\n-- Supabase > SQL Editor 에 붙여넣고 한 번만 실행하세요.\n-- 정회원 1년 예정 출근 스케줄 · 관리자/근태운영자 월별 출근율 · 엑셀(.xlsx) 출력 ·\n-- 디지털 출근 명찰판(🪪 출근판) · 개인 GPS 출근 체크에 사용합니다.\n\n-- 1) 출근 예정 스케줄 테이블 (회원 1명 · 하루 1건)\ncreate table if not exists public.attendance_schedules (\n  id uuid primary key default gen_random_uuid(),\n  emp_no text not null references public.members(emp_no) on delete cascade,\n  work_date date not null,\n  status_type text not null,\n  memo text not null default '',\n  updated_at timestamptz not null default now(),\n  unique (emp_no, work_date)\n);\n\n-- 2) 월별 조회용 인덱스\ncreate index if not exists attendance_schedules_work_date_idx\n  on public.attendance_schedules (work_date);\n\n-- 3) 접근 권한 (notices · members와 같은 공개키 방식 · RLS 끄고 anon 허용)\nalter table public.attendance_schedules disable row level security;\ngrant usage on schema public to anon, authenticated;\ngrant all on table public.attendance_schedules to anon, authenticated;\n\n-- 4) 디지털 출근 명찰판 · 개인 GPS 출근 체크 테이블 (회원 1명 · 하루 1건)\ncreate table if not exists public.daily_attendance (\n  id uuid primary key default gen_random_uuid(),\n  emp_no text not null references public.members(emp_no) on delete cascade,\n  work_date date not null,\n  shift_type text not null default 'day',   -- 'day' = 주간(06:50~15:30), 'swing' = 야간(15:30~00:10)\n  state text not null default 'present',    -- 'present' = 출근, 'absent' = 부재, 'off' = 퇴근\n  reason text not null default '',          -- 부재 사유(노란 딱지): 연차 · 출장 · 병가 · 부서회의 등\n  checked_at timestamptz,\n  lat double precision,\n  lng double precision,\n  distance_m integer,\n  updated_by text not null default '',\n  updated_at timestamptz not null default now(),\n  unique (emp_no, work_date)\n);\n\n-- 5) 출근판 날짜별 조회용 인덱스\ncreate index if not exists daily_attendance_work_date_idx\n  on public.daily_attendance (work_date);\n\n-- 6) 접근 권한 (daily_attendance도 공개키 방식 · RLS 끄고 anon 허용)\nalter table public.daily_attendance disable row level security;\ngrant usage on schema public to anon, authenticated;\ngrant all on table public.daily_attendance to anon, authenticated;\n\n-- 7) 출근판 기본 설정 (회사 기준 위치 좌표 · 허용 반경 · 근무조)\n--    · today_shift: 앱은 2026-12-21(월) 주간 기준 격주 자동 계산(짝수주 주간 / 홀수주 야간)을 기본으로 하고,\n--      관리자·근태운영자가 예외 전환하면 'YYYY-MM-DD:day' 또는 'YYYY-MM-DD:swing' 형식으로 저장합니다.\ninsert into public.app_settings (key, value) values\n  ('company_lat', '37.0334'),\n  ('company_lng', '126.7784'),\n  ('company_radius_m', '500'),\n  ('today_shift', 'day')\non conflict (key) do nothing;\n";
 
@@ -5161,7 +5251,8 @@
         noticeRetention: {},
         urgentPopupId: "",
         ackNoticeId: "",
-        ackBusy: {}
+        ackBusy: {},
+        bootNoticesLoaded: false  /* v15: 앱을 열었을 때 공지를 다 불러왔는지 */
       };
 
       /* 출근기록부 상태 (정회원 개인 · 관리자 월별 출근율) */
@@ -6300,13 +6391,19 @@
         syncUserUI();
         try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
         loadFeatureMeta();
+        try { boardBootPrepare(); } catch (eBootPrep) { /* ignore */ }
         try { boardAutoCheckinKickoff(); } catch (eAutoKick) { /* ignore */ }
         try { rosterPreLeaveKickoff(); } catch (eRosterKick) { /* ignore */ }
         loadNotices().then(function (ok) {
           checkDueAlarms();
+          state.bootNoticesLoaded = true;
+          try { boardBootContinueReopen(); } catch (eBootReopen) { /* ignore */ }
           if (ok || state.notices.length) {
             setTimeout(function () {
-              if (!anyOverlayOpen()) openUrgentModal(false);
+              if (anyOverlayOpen()) return;
+              /* v15: 출근 확인 → 긴급 공지 → 현황판 순서로 처리 중이면 옛 긴급 팝업은 띄우지 않는다 */
+              if (board.bootFlowActive) return;
+              openUrgentModal(false);
             }, 350);
           }
         });
@@ -6375,10 +6472,21 @@
         board.editReason = "";
         board.geoPanelOpen = false;
         board.geoMsg = "";
+        board.autoOpen = false;
+        board.autoShift = "";
+        board.autoShownKey = "";
+        board.autoBusy = false;
+        board.autoMsgError = false;
         board.flipEmp = "";
         board.flipAt = 0;
         if (board.flipTimer) { clearTimeout(board.flipTimer); board.flipTimer = null; }
         if (board.greetingTimer) { clearTimeout(board.greetingTimer); board.greetingTimer = null; }
+        if (board.urgentTimer) { clearTimeout(board.urgentTimer); board.urgentTimer = null; }
+        if (board.revealTimer) { clearTimeout(board.revealTimer); board.revealTimer = null; }
+        board.bootReopenDone = false;
+        board.bootReopenPending = false;
+        board.bootFlowActive = false;
+        state.bootNoticesLoaded = false;
         board.greetingOpen = false;
         board.photoBusyEmp = "";
         board.photoTargetEmp = "";
@@ -6854,7 +6962,8 @@
         var s = state.settings || DEFAULT_SETTINGS;
         if (el.adminGuestEnabled) el.adminGuestEnabled.checked = String(s.guest_enabled) === "true";
         if (el.adminGuestCode) el.adminGuestCode.value = String(s.guest_code == null ? "" : s.guest_code);
-        if (el.adminPinInput) el.adminPinInput.value = String(s.admin_pin == null ? "" : s.admin_pin);
+        /* 🔒 v15: 저장된 관리자 비밀번호는 화면에 보여 주지 않는다 (입력칸은 항상 비워 둠) */
+        if (el.adminPinInput) el.adminPinInput.value = "";
         adminSettingsMsg("", false);
       }
 
@@ -6898,6 +7007,7 @@
         el.adminPinSave.disabled = true;
         try {
           await saveSetting("admin_pin", pin);
+          if (el.adminPinInput) el.adminPinInput.value = "";   /* 바꾼 뒤에도 입력칸을 비워 비밀번호를 남기지 않음 */
           adminSettingsMsg("관리자 비밀번호를 바꿨어요.", false);
           toast("관리자 비밀번호를 바꿨어요.");
         } catch (err) {
@@ -7486,6 +7596,8 @@
         storeSet(LS.urgentPopupDismissed, JSON.stringify(next));
         if (el.urgentNoticePopup && !el.urgentNoticePopup.hidden) hideOverlay(el.urgentNoticePopup);
         state.urgentPopupId = "";
+        /* v15: 긴급 공지를 확인(닫기)하면 이어서 출근 현황판을 보여 준다 */
+        try { if (isMember()) boardAfterCheckinReveal(); } catch (eRev) { /* ignore */ }
       }
       function findUrgentNoticeForPopup() {
         for (var i = 0; i < state.notices.length; i++) {
@@ -11670,7 +11782,11 @@
         autoMsg: "",
         autoMsgError: false,
         autoNowMinutes: null,  /* 테스트용 시각(분) 덮어쓰기 · 평소 null = 실제 KST 시각 */
-        revealTimer: null      /* 출근 체크 뒤 명찰판으로 넘어가는 예약 타이머 */
+        revealTimer: null,     /* 출근 체크 뒤 명찰판으로 넘어가는 예약 타이머 */
+        urgentTimer: null,     /* v15: 체크 완료 뒤 긴급 공지를 띄우는 예약 타이머 */
+        bootReopenDone: false, /* v15: 앱 열었을 때 ‘이미 출근 → 긴급 공지 → 현황판’ 순서를 이미 처리했는지 */
+        bootReopenPending: false, /* v15: 공지를 불러오는 중이라 현황판 순서를 기다리는 중 */
+        bootFlowActive: false  /* v15: 앱 열었을 때 순서(출근 확인→긴급 공지→현황판) 처리 중 */
       };
 
       /* ---------- 명찰판 보기 방식: 7열 한눈에(기본) / 3열 크게 ---------- */
@@ -11708,8 +11824,11 @@
         return c;
       }
 
-      /* ---------- ⏰ 자동 출근 체크 안내 (근무 시작 후 2시간 안에 아직 체크 전이면) ---------- */
+      /* ---------- ⏰ 자동 출근 체크 안내 (근무조마다 여는 시각이 달라요) ----------
+         v15: 주간은 05:00부터 15:30까지 · 야간은 14:00부터 다음 날 00:10까지
+              (공식 근무 시간 표시는 주간 06:50~15:30 · 야간 15:30~00:10 그대로) */
       var BOARD_AUTO_CHECKIN_MINUTES = 120;
+      var BOARD_AUTO_CHECKIN_OPEN = { day: 300, swing: 840 };   /* 팝업이 열리는 시각(분): 주간 05:00 = 300 · 야간 14:00 = 840 */
       function boardAutoCheckinShiftKey(shift) {
         var t = String(shift === undefined || shift === null ? "" : shift).toLowerCase();
         if (t === "day") return "day";
@@ -11725,8 +11844,22 @@
         var sh = boardAutoCheckinShiftKey(shift);
         if (!sh) return null;
         var start = BOARD_SHIFT_START[sh];
-        var end = start + BOARD_AUTO_CHECKIN_MINUTES;
-        return { shift: sh, start: start, end: end, startText: boardMinutesText(start), endText: boardMinutesText(end) };
+        var end = BOARD_SHIFT_END[sh];
+        var open = BOARD_AUTO_CHECKIN_OPEN[sh];
+        return {
+          shift: sh, start: start, end: end, startText: boardMinutesText(start), endText: boardMinutesText(end),
+          open: open, openText: boardMinutesText(open)
+        };
+      }
+      /* 지금 시각이 이 근무조의 자동 출근 확인 시간 안인지 (주간 05:00~15:30 · 야간 14:00~다음 날 00:10) */
+      function boardAutoCheckinInWindow(shift, nowMin) {
+        var sh = boardAutoCheckinShiftKey(shift);
+        if (!sh) return false;
+        var m = (typeof nowMin === "number" && isFinite(nowMin)) ? nowMin : boardNowMinutes(nowMin);
+        if (!isFinite(m)) return false;
+        var open = BOARD_AUTO_CHECKIN_OPEN[sh];
+        if (sh === "day") return m >= open && m <= BOARD_SHIFT_END.day;
+        return m >= open || m <= BOARD_SHIFT_END.swing;
       }
       function boardNowMinutes(now) {
         if (typeof now === "number" && isFinite(now)) return now;
@@ -11743,7 +11876,8 @@
         }
         return NaN;
       }
-      /* 자동 출근 체크 팝업을 띄울지 판단하는 순수 함수 */
+      /* 자동 출근 체크 팝업을 띄울지 판단하는 순수 함수
+         v15: 주간은 05:00부터 · 야간은 14:00부터 — 아직 출근 체크 전이면 앱을 열었을 때 바로 띄운다 */
       function shouldShowAutoCheckinPrompt(opts) {
         opts = opts || {};
         var role = String(opts.role === undefined || opts.role === null ? "" : opts.role).toLowerCase();
@@ -11751,12 +11885,11 @@
         if (opts.dismissedToday) return false;
         var sh = boardAutoCheckinShiftKey(opts.shift);
         if (!sh) return false;
-        var start = BOARD_SHIFT_START[sh];
-        var end = start + BOARD_AUTO_CHECKIN_MINUTES;
         var nowMin = boardNowMinutes(opts.now);
-        if (!isFinite(nowMin) || nowMin < start || nowMin > end) return false;
+        if (!isFinite(nowMin)) return false;
+        if (!boardAutoCheckinInWindow(sh, nowMin)) return false;
         var st = String(opts.myState === undefined || opts.myState === null ? "" : opts.myState).toLowerCase();
-        if (st === "present" || st === "absent") return false;
+        if (st === "present" || st === "absent" || st === "off") return false;
         return true;
       }
       function boardAutoCheckinKey(ymd, shift, empNo) {
@@ -11815,8 +11948,12 @@
         var win = boardAutoCheckinWindow(board.autoShift) || boardAutoCheckinWindow(boardShiftState().shift) || boardAutoCheckinWindow("day");
         if (el.boardAutoCheckinWho) el.boardAutoCheckinWho.textContent = name + " 님, 아직 출근 체크 전이에요!";
         if (el.boardAutoCheckinWindow) {
-          el.boardAutoCheckinWindow.textContent = (win.shift === "day" ? "☀️ 주간" : "🌙 야간") +
-            " 출근 시간 " + win.startText + " ~ " + win.endText + " · 지금 출근 체크해 주세요";
+          /* v15: 주간 05:00부터 · 야간 14:00부터 (공식 근무 시간은 06:50~15:30 / 15:30~00:10 그대로) */
+          var nowMin = boardAutoCheckinNowMinutes();
+          var headText = (win.shift === "day" ? "☀️ 주간 " : "🌙 야간 ") + win.startText + "~" + win.endText;
+          var tailText = " · " + win.openText + "부터 출근 체크 가능";
+          if (isFinite(nowMin) && !boardAutoCheckinInWindow(win.shift, nowMin)) tailText = " · " + win.openText + "부터 출근 체크할 수 있어요";
+          el.boardAutoCheckinWindow.textContent = headText + tailText;
         }
         if (el.boardAutoCheckinCard) {
           clear(el.boardAutoCheckinCard);
@@ -11828,6 +11965,10 @@
         if (el.boardAutoCheckinGo) {
           el.boardAutoCheckinGo.disabled = !!board.autoBusy;
           el.boardAutoCheckinGo.textContent = board.autoBusy ? "📍 위치 확인 중…" : "📍 카드를 눌러 출근 체크하기";
+        }
+        if (el.boardAutoCheckinManual) {
+          el.boardAutoCheckinManual.disabled = !!board.autoBusy;
+          el.boardAutoCheckinManual.textContent = board.autoBusy ? "📍 위치 확인 중…" : "✋ 수기 출근 체크";
         }
         if (el.boardAutoCheckinMsg) {
           if (board.autoMsg) {
@@ -11878,16 +12019,67 @@
         var ymd = todayStr();
         if (board.date && board.date !== ymd) return;
         if (!board.date) board.date = ymd;
-        var run = function () { try { maybeShowBoardAutoCheckin(); } catch (e) { /* ignore */ } };
+        /* v15: 오늘 출근판을 불러온 뒤 ① 출근 확인 팝업(또는 이미 출근했으면 긴급 공지 → 현황판) */
+        var run = function () { try { boardBootAfterBoardLoad(); } catch (e) { /* ignore */ } };
         if (board.loadedKey === ymd && board.date === ymd && !board.loading) { run(); return; }
         if (board.date !== ymd) return;
         try { loadBoard(false).then(run, run); } catch (e2) { /* ignore */ }
+      }
+      /* ---------- v15: 앱을 열었을 때 순서 (① 출근 확인 → ② 긴급 공지 → ③ 현황판 → ④ 일반 게시판 메뉴) ---------- */
+      function boardAutoCheckinDisabled() {
+        return !!(typeof window !== "undefined" && window.__KIAMOON_TEST__ && window.__KIAMOON_TEST__.autoCheckinOff);
+      }
+      function boardHasUrgentNoticeNow() {
+        try { return !!findUrgentNoticeForPopup(); } catch (e) { return false; }
+      }
+      function boardBootPrepare() {
+        state.bootNoticesLoaded = false;
+        if (!isMember() || boardAutoCheckinDisabled()) { board.bootFlowActive = false; return; }
+        board.bootFlowActive = true;
+      }
+      /* 오늘 출근판을 다 불러온 뒤: ① 아직 출근 체크 전이면 출근 확인 팝업
+         ② 이미 출근(present)했으면 → (긴급 공지 있으면 확인 →) 현황판을 보여 준다 */
+      function boardBootAfterBoardLoad() {
+        if (!isMember() || boardAutoCheckinDisabled()) return;
+        var ctx = boardAutoCheckinContext();
+        if (!ctx.loaded) {
+          if (board.error) {
+            board.bootFlowActive = false;
+            if (state.bootNoticesLoaded && !anyOverlayOpen()) { try { openUrgentModal(false); } catch (eU0) { /* ignore */ } }
+          }
+          return;
+        }
+        if (maybeShowBoardAutoCheckin()) return;
+        if (board.autoOpen) return;   /* 이미 출근 확인 팝업이 떠 있음 → 순서를 계속 진행 */
+        if (ctx.myState === "present") {
+          if (board.bootReopenDone) return;
+          board.bootReopenDone = true;
+          board.bootReopenPending = true;
+          boardBootContinueReopen();
+          return;
+        }
+        /* 출근 확인 팝업도, 이미 출근한 경우도 아니면(부재·퇴근 완료·나중에 하기) 기존 긴급 공지 안내에 맡긴다 */
+        board.bootFlowActive = false;
+        if (!anyOverlayOpen() && state.bootNoticesLoaded) { try { openUrgentModal(false); } catch (eU1) { /* ignore */ } }
+      }
+      function boardBootContinueReopen() {
+        if (!isMember() || boardAutoCheckinDisabled()) return false;
+        if (!board.bootReopenPending) return false;
+        if (!state.bootNoticesLoaded) return false;
+        board.bootReopenPending = false;
+        try { boardAfterCheckinReveal(); } catch (eRev) { /* ignore */ }
+        return true;
+      }
+      function boardAutoCheckinManualDo() {
+        /* v15: 수기 출근 체크 버튼도 GPS 확인(회사 반경 안)을 거친 뒤에만 저장한다 */
+        if (!isMember() || board.gpsBusy || board.autoBusy) return;
+        boardAutoCheckinDo();
       }
       function boardAutoCheckinDo() {
         if (!isMember() || board.gpsBusy || board.autoBusy) return;
         if (board.date !== todayStr()) board.date = todayStr();
         if (typeof navigator === "undefined" || !navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== "function") {
-          board.autoMsg = "이 기기에서는 위치를 확인할 수 없어요.";
+          board.autoMsg = "📍 회사 안(반경 " + boardFormatNumber(boardCompany().radius) + "m)에서 GPS가 확인될 때만 출근 체크할 수 있어요. 이 기기에서는 위치를 확인할 수 없어요.";
           board.autoMsgError = true;
           renderBoardAutoCheckin();
           return;
@@ -11951,6 +12143,12 @@
       /* ---------- 출근카드를 뒤집은 뒤: 전체 명찰판 + 부재현황을 한눈에 보여 준다 ---------- */
       function boardAfterCheckinReveal() {
         if (!isMember()) return;
+        /* v15: 아직 확인하지 않은 긴급 공지가 있으면 현황판보다 먼저 긴급 공지부터 보여 준다 */
+        if (boardHasUrgentNoticeNow()) {
+          var urgentShown = false;
+          try { urgentShown = maybeShowUrgentNoticePopup(); } catch (eUp0) { urgentShown = false; }
+          if (urgentShown) return;
+        }
         if (att.view !== "board") {
           att.view = "board";
           if (!board.date) board.date = todayStr();
@@ -11960,13 +12158,16 @@
         /* 사용자가 직접 3열 크게를 고른 게 아니면 7열 한눈에로 보여 준다 */
         if (boardReadStoredCols() !== "3") { try { boardApplyCols("7"); } catch (eCol) { /* ignore */ } }
         try { renderBoard(); } catch (eRb) { /* ignore */ }
+        /* v15: 명찰판 머리(📢 일반 게시판 보기 버튼 포함)가 보이도록 카드 맨 위로 스크롤 */
         var frame = null;
-        try { frame = document.getElementById("boardFrame") || document.querySelector(".board-frame"); } catch (eF) { frame = null; }
+        try {
+          frame = (el.boardView && el.boardView.querySelector ? el.boardView.querySelector(".board-card") : null) ||
+            document.getElementById("boardFrame") || document.querySelector(".board-frame");
+        } catch (eF) { frame = null; }
         if (frame && typeof frame.scrollIntoView === "function") {
           try { frame.scrollIntoView({ behavior: "smooth", block: "start" }); }
           catch (eSc) { try { frame.scrollIntoView(); } catch (eSc2) { /* ignore */ } }
         }
-        try { maybeShowUrgentNoticePopup(); } catch (eUp) { /* ignore */ }
       }
       function scheduleBoardAfterCheckinReveal(delayMs) {
         if (board.revealTimer) { clearTimeout(board.revealTimer); board.revealTimer = null; }
@@ -12703,7 +12904,7 @@
           var distance = boardHaversine(coords.latitude, coords.longitude, geo.lat, geo.lng);
           if (distance > geo.radius) {
             board.gpsBusy = false;
-            boardSetCheckMsg("회사 범위(반경 " + boardFormatNumber(geo.radius) + "m) 밖입니다. 현재 거리 약 " + boardFormatNumber(distance) + "m예요. 회사 근처에서 다시 눌러 주세요.", true);
+            boardSetCheckMsg("📍 회사 안(반경 " + boardFormatNumber(geo.radius) + "m)에서 GPS가 확인될 때만 출근 체크할 수 있어요. 회사 범위(반경 " + boardFormatNumber(geo.radius) + "m) 밖입니다. 현재 거리 약 " + boardFormatNumber(distance) + "m예요. 회사 근처에서 다시 눌러 주세요.", true);
             return;
           }
           var nowIso = new Date().toISOString();
@@ -12741,25 +12942,38 @@
             } catch (eFlip) { /* ignore */ }
           }, 900);
           toast("🟢 출근 체크 완료 · " + (kp ? kp.hhmm : ""));
-          if (board.autoBusy || board.autoOpen) {
+          var wasAutoModal = !!(board.autoBusy || board.autoOpen);
+          if (wasAutoModal) {
             board.autoBusy = false;
             board.autoOpen = false;
             board.autoMsg = "";
             board.autoMsgError = false;
             if (el.boardAutoCheckinModal && !el.boardAutoCheckinModal.hidden) hideOverlay(el.boardAutoCheckinModal);
-            if (att.view !== "board") {
+          }
+          /* v15 순서: 체크 완료 → ② 긴급 공지(있으면 인사 팝업 대신 토스트) → ③ 현황판
+             긴급 공지가 있으면 현황판으로 먼저 넘어가지 않고 긴급 공지를 확인한 뒤에 보여 준다 */
+          if (boardHasUrgentNoticeNow()) {
+            boardGreetingToast({
+              emp_no: flipEmp,
+              name: state.user.name || "",
+              timeText: kp ? kp.hhmm : "",
+              distance_m: (savedRow && savedRow.distance_m !== null && savedRow.distance_m !== undefined && isFinite(savedRow.distance_m)) ? savedRow.distance_m : distance
+            });
+            scheduleBoardUrgentAfterCheckin(600);
+          } else {
+            if (wasAutoModal && att.view !== "board") {
               att.view = "board";
               if (!board.date) board.date = todayStr();
               syncMainView();
             }
+            scheduleBoardGreeting({
+              emp_no: flipEmp,
+              name: state.user.name || "",
+              timeText: kp ? kp.hhmm : "",
+              distance_m: (savedRow && savedRow.distance_m !== null && savedRow.distance_m !== undefined && isFinite(savedRow.distance_m)) ? savedRow.distance_m : distance
+            });
+            if (boardGreetingOptOut()) scheduleBoardAfterCheckinReveal(900);
           }
-          scheduleBoardGreeting({
-            emp_no: flipEmp,
-            name: state.user.name || "",
-            timeText: kp ? kp.hhmm : "",
-            distance_m: (savedRow && savedRow.distance_m !== null && savedRow.distance_m !== undefined && isFinite(savedRow.distance_m)) ? savedRow.distance_m : distance
-          });
-          if (boardGreetingOptOut()) scheduleBoardAfterCheckinReveal(900);
         } catch (err) {
           board.checkMsg = "출근 체크를 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요. " + attErrorText(err, "");
           board.checkMsgError = true;
@@ -12989,6 +13203,12 @@
       }
       function onBoardTileClick(empNo) {
         if (!isBoardManager()) {
+          /* v15: 아직 출근 전인 내 명찰을 누르면 GPS 출근 체크를 바로 할 수 있어요 (위치 확인은 똑같이 함) */
+          var myEmpNo = state.user && state.user.empId ? String(state.user.empId) : "";
+          if (isMember() && myEmpNo && String(empNo) === myEmpNo && board.date === todayStr()) {
+            var mySt = boardFindState(myEmpNo);
+            if (mySt && mySt.state === "none") { boardCheckIn(); return; }
+          }
           if (isAdminUser() && !state.adminUnlocked) toast("관리자 비밀번호를 확인하면 명찰을 바꿀 수 있어요.");
           else toast("관리자나 근태운영자만 명찰을 바꿀 수 있어요.");
           return;
@@ -13659,9 +13879,25 @@
         board.greetingTimer = setTimeout(function () {
           board.greetingTimer = null;
           if (boardGreetingOptOut()) return;
-          if (att.view !== "board") return;
+          /* v15: 앱을 열자마자 뜬 출근 확인 팝업에서 체크한 경우에도 인사 팝업이 뜨게 (att.view 제한 없음) */
           showBoardGreeting(info);
         }, 420);
+      }
+      /* v15: 긴급 공지가 있을 때는 인사 팝업 대신 짧은 인사 토스트만 띄우고 바로 긴급 공지로 넘어간다 */
+      function boardGreetingToast(info) {
+        var name = String((info && info.name) || (state.user && state.user.name) || "");
+        var list = getBoardGreetings();
+        var idx = board.greetingSeq || 0;
+        board.greetingSeq = idx + 1;
+        var msg = pickBoardGreeting(list, idx);
+        toast("🟢 " + name + " 님, 출근 완료! " + msg);
+      }
+      function scheduleBoardUrgentAfterCheckin(delayMs) {
+        if (board.urgentTimer) { clearTimeout(board.urgentTimer); board.urgentTimer = null; }
+        board.urgentTimer = setTimeout(function () {
+          board.urgentTimer = null;
+          try { boardAfterCheckinReveal(); } catch (eRev) { /* ignore */ }
+        }, typeof delayMs === "number" ? delayMs : 600);
       }
       function onBoardGreetingNever() {
         storeSet(LS.boardGreetingOff, "1");
@@ -14884,7 +15120,7 @@
         }
 
         /* 출근기록부 (정회원 전용 메뉴 · 입력 팝업 · 관리자 출근율·엑셀) */
-        if (el.tabNotices) el.tabNotices.addEventListener("click", function () { att.view = "notices"; syncMainView(); });
+        if (el.tabNotices) el.tabNotices.addEventListener("click", function () { att.view = "notices"; syncMainView(); try { window.scrollTo(0, 0); } catch (e) { /* ignore */ } });
         if (el.tabAttendance) el.tabAttendance.addEventListener("click", function () { enterAttendanceView(att.tab === "admin" && canSeeAttendanceReport() ? "admin" : "mine"); });
         if (el.attTabMine) el.attTabMine.addEventListener("click", function () { att.tab = "mine"; renderAttendanceAdminTabs(); renderAttendance(); loadAttendance(false); });
         if (el.attTabAdmin) el.attTabAdmin.addEventListener("click", function () { if (!canSeeAttendanceReport()) return; att.tab = "admin"; renderAttendanceAdminTabs(); });
@@ -14928,6 +15164,11 @@
 
         /* 🪪 출근판 */
         if (el.tabBoard) el.tabBoard.addEventListener("click", enterBoardView);
+        if (el.boardNoticesBtn) el.boardNoticesBtn.addEventListener("click", function () {
+          att.view = "notices";
+          syncMainView();
+          try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+        });
         if (el.boardPrevDate) el.boardPrevDate.addEventListener("click", function () { boardShiftDate(-1); });
         if (el.boardNextDate) el.boardNextDate.addEventListener("click", function () { boardShiftDate(1); });
         if (el.boardTodayBtn) el.boardTodayBtn.addEventListener("click", boardGoToday);
@@ -14995,6 +15236,7 @@
         if (el.boardAutoCheckinClose) el.boardAutoCheckinClose.addEventListener("click", boardAutoCheckinDismiss);
         if (el.boardAutoCheckinLater) el.boardAutoCheckinLater.addEventListener("click", boardAutoCheckinDismiss);
         if (el.boardAutoCheckinGo) el.boardAutoCheckinGo.addEventListener("click", boardAutoCheckinDo);
+        if (el.boardAutoCheckinManual) el.boardAutoCheckinManual.addEventListener("click", boardAutoCheckinManualDo);
         if (el.boardAutoCheckinModal) el.boardAutoCheckinModal.addEventListener("click", function (e) { if (e.target === el.boardAutoCheckinModal) boardAutoCheckinDismiss(); });
         if (el.boardGreetingSettingsBtn) el.boardGreetingSettingsBtn.addEventListener("click", openBoardGreetingsModal);
         if (el.boardGreetingsClose) el.boardGreetingsClose.addEventListener("click", closeBoardGreetingsModal);
@@ -15171,8 +15413,8 @@
           "boardAdminLockedNote", "boardAdminUnlockBtn", "boardAdminBar", "boardAdminRoleNote", "boardSeedBtn", "boardAllOffBtn", "boardGeoBtn", "boardAdminTip", "boardAdminMsg",
           "boardGeoPanel", "boardGeoNow", "boardGeoRadiusNow", "boardGeoGpsBtn", "boardRadiusSelect", "boardRadiusInput", "boardRadiusSave", "boardGeoMsg", "boardGeoClose",
           "boardAutoCheckinModal", "boardAutoCheckinTitle", "boardAutoCheckinClose", "boardAutoCheckinWho", "boardAutoCheckinWindow",
-          "boardAutoCheckinCard", "boardAutoCheckinGo", "boardAutoCheckinMsg", "boardAutoCheckinLater",
-          "boardAbsentStrip", "boardFrame",
+          "boardAutoCheckinCard", "boardAutoCheckinGo", "boardAutoCheckinManual", "boardAutoCheckinMsg", "boardAutoCheckinLater",
+          "boardAbsentStrip", "boardFrame", "boardNoticesBtn",
           "boardColsToggle", "boardCols7Btn", "boardCols3Btn",
           "boardRosterInfo", "boardGrid", "boardExtraWrap", "boardExtraGrid", "boardExtraCount", "boardEditModal", "boardEditTitle", "boardEditWho", "boardEditNow", "boardEditPresent", "boardEditOff", "boardEditNone",
           "boardEditBaseList", "boardCustomWrap", "boardReasonChips", "boardReasonInput", "boardEditError", "boardEditCancel", "boardEditSave", "boardEditClose",
@@ -15203,8 +15445,26 @@
         } catch (e) { /* ignore */ }
       }
 
+      /* v15: 위에 붙는 메뉴 탭(sticky)이 상단바에 가리지 않도록 상단바 높이를 CSS 변수로 반영 */
+      function syncTopbarHeightVar() {
+        try {
+          var tb = document.querySelector(".topbar");
+          if (!tb) return;
+          var h = tb.offsetHeight;
+          if (h > 0) document.documentElement.style.setProperty("--topbar-h", h + "px");
+        } catch (e) { /* ignore */ }
+      }
+
       function init() {
         cacheEls();
+        try {
+          syncTopbarHeightVar();
+          window.addEventListener("resize", syncTopbarHeightVar);
+          if (typeof ResizeObserver !== "undefined") {
+            var tbNode = document.querySelector(".topbar");
+            if (tbNode) new ResizeObserver(syncTopbarHeightVar).observe(tbNode);
+          }
+        } catch (eTopH) { /* ignore */ }
         applyTheme(currentTheme());
         try { applyFontScale(readFontScale()); } catch (eFont) { /* ignore */ }
         try { boardApplyCols(); } catch (eCols) { /* ignore */ }
@@ -15889,6 +16149,9 @@
             boardColsDefault: BOARD_COLS_DEFAULT,
             shouldShowAutoCheckinPrompt: shouldShowAutoCheckinPrompt,
             boardAutoCheckinWindow: boardAutoCheckinWindow,
+            boardAutoCheckinInWindow: boardAutoCheckinInWindow,
+            boardAutoCheckinOpenMinutes: BOARD_AUTO_CHECKIN_OPEN,
+            boardAutoCheckinManualDo: boardAutoCheckinManualDo,
             boardAutoCheckinShiftKey: boardAutoCheckinShiftKey,
             boardAutoCheckinKey: boardAutoCheckinKey,
             boardAutoCheckinDismissed: boardAutoCheckinDismissed,
@@ -15940,6 +16203,11 @@
             attStartAddAnother: attStartAddAnother,
             maybeShowUrgentNoticePopup: maybeShowUrgentNoticePopup,
             dismissUrgentNoticePopup: dismissUrgentNoticePopup,
+            findUrgentNoticeForPopup: findUrgentNoticeForPopup,
+            boardHasUrgentNoticeNow: boardHasUrgentNoticeNow,
+            boardBootAfterBoardLoad: boardBootAfterBoardLoad,
+            boardBootContinueReopen: boardBootContinueReopen,
+            boardAutoCheckinDisabled: boardAutoCheckinDisabled,
             urgentPopupDismissedToday: urgentPopupDismissedToday,
             urgentMetaSettingKey: URGENT_META_SETTING_KEY,
             boardColorDefaults: BOARD_COLOR_DEFAULTS,
