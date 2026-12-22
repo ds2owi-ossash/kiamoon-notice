@@ -788,8 +788,8 @@
     .modal {
       width: 100%;
       max-width: 440px;
-      max-height: calc(100dvh - 32px);
       max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
@@ -908,6 +908,16 @@
     }
     .urgent-row { display: flex; gap: 8px; }
     .urgent-row .btn { flex: 1; }
+    /* 출근카드를 뒤집은 뒤 보여 주는 긴급 공지 카드 (#urgentNoticePopup) */
+    .overlay-urgent-popup { z-index: 74; }
+    .urgent-popup-modal { max-width: 400px; border-radius: 22px; }
+    .urgent-popup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 14px 4px 18px; }
+    .urgent-popup-body { padding: 4px 18px 14px; }
+    .urgent-popup-title { margin: 4px 0 6px; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; overflow-wrap: anywhere; }
+    .urgent-popup-meta { margin: 0 0 8px; font-size: 12px; color: var(--faint); font-weight: 650; }
+    .urgent-popup-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap; }
+    .urgent-popup-foot .btn { min-height: 46px; }
+    .urgent-until-field[hidden] { display: none; }
 
     /* ---------- 자세히 보기 / 새 공지 시트 ---------- */
     .detail-modal { max-width: 620px; }
@@ -2146,6 +2156,18 @@
     .att-type-chip .att-type-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
     .att-type-chip.active .att-type-dot { background: rgba(255,255,255,0.85) !important; }
     .att-modal { max-width: 460px; }
+    /* 출근 일정 입력 팝업 — 모바일 주소창이 있어도 위아래가 잘리지 않도록 동적 뷰포트(dvh)에 맞춘다 */
+    #attEntryModal { padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); align-items: center; }
+    #attEntryModal .modal.att-modal {
+      max-height: calc(100vh - 24px);
+      max-height: calc(100dvh - 24px - env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #attEntryModal .modal-head { flex: 0 0 auto; }
+    #attEntryModal .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    #attEntryModal .modal-foot { flex: 0 0 auto; }
     .att-share-line { margin: 4px 0; font-size: 13.5px; font-weight: 700; }
     .att-msg { margin: 6px 0; font-size: 12.5px; font-weight: 650; color: var(--muted); }
     .att-msg.is-error { color: var(--danger-text); }
@@ -2216,6 +2238,30 @@
     .att-type-chip.att-type-direct { border-style: dashed; border-color: var(--accent); color: var(--accent); }
     .att-type-chip.att-type-direct.active { background: var(--accent); color: var(--accent-fg); border-style: solid; }
     #attCustomWrap { margin-bottom: 10px; }
+
+    /* 📅 사전 년차 입력 팝업 — 모바일 한 화면(390×780)에 다 들어오게 조밀하게 */
+    #attEntryModal { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+    #attEntryModal .modal.att-modal { border-radius: 18px; }
+    #attEntryModal .modal-head { padding: 9px 12px 6px 14px; }
+    #attEntryModal .modal-head .icon-btn { width: 32px; height: 32px; font-size: 13px; }
+    #attEntryModal .modal-title { font-size: 16px; }
+    #attEntryModal .modal-body { padding: 2px 12px 8px; }
+    #attEntryModal .att-entry-date { margin: 0 0 5px; font-size: 13px; }
+    #attEntryModal .att-type-block { margin-bottom: 5px; }
+    #attEntryModal .att-type-block-label { margin: 0 0 3px; font-size: 10.5px; }
+    #attEntryModal .att-type-chips { gap: 4px; margin-bottom: 0; }
+    #attEntryModal .att-type-groups { gap: 4px; }
+    #attEntryModal .att-type-group { padding: 4px 6px 5px; border-radius: 10px; }
+    #attEntryModal .att-type-group-label { margin: 0 0 3px; font-size: 10px; line-height: 1.2; }
+    #attEntryModal .att-type-chip { min-height: 27px; padding: 2px 8px; gap: 4px; font-size: 11.5px; border-width: 1.2px; line-height: 1.15; }
+    #attEntryModal .att-type-chip .att-type-dot { width: 7px; height: 7px; }
+    #attEntryModal .field { margin-bottom: 6px; }
+    #attEntryModal .field-label { margin: 0 0 3px 2px; font-size: 11.5px; }
+    #attEntryModal .field-input { min-height: 34px; padding: 6px 10px; font-size: 14px; border-radius: 10px; }
+    #attEntryModal .field-input::placeholder { font-size: 12.5px; }
+    #attEntryModal #attCustomWrap { margin-bottom: 6px; }
+    #attEntryModal .modal-foot { padding: 7px 12px calc(8px + env(safe-area-inset-bottom)); gap: 6px; }
+    #attEntryModal .modal-foot .btn { min-height: 38px; font-size: 14px; border-radius: 11px; }
 
     /* 관리자 — 현장 양식 미리보기(항목별 날짜표) */
     table.att-form-grid { border-collapse: separate; border-spacing: 0; font-size: 10px; min-width: max-content; }
@@ -2303,6 +2349,37 @@
     .board-sum-absent { background: var(--bd-absent); border-color: var(--bd-absent-border); color: var(--bd-absent-fg); }
     .board-sum-none { background: var(--bd-unchecked); border-color: var(--bd-unchecked); color: var(--bd-unchecked-fg); }
     .board-sum-off { background: var(--bd-off); border-color: var(--bd-off); color: var(--bd-off-fg); }
+    /* 한눈에 부재현황 띠 (출근/부재/미출근/퇴근 카운터 바로 아래) */
+    .board-absent-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--field-bg);
+    }
+    .board-absent-strip[hidden] { display: none; }
+    .board-absent-strip-label { flex: none; font-size: 11.5px; font-weight: 850; color: var(--muted); letter-spacing: -0.01em; }
+    .board-absent-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bd-absent);
+      color: var(--bd-absent-fg);
+      border: 1px solid var(--bd-absent-border);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .board-absent-pill b { font-weight: 900; }
+    .board-absent-empty { font-size: 11.5px; font-weight: 700; color: var(--faint); }
 
     .board-check-btn { min-height: 54px; font-size: 16px; font-weight: 800; border-radius: 14px; }
     .board-check-status { margin: 8px 0 0; font-size: 13.5px; font-weight: 750; color: var(--text); line-height: 1.45; }
@@ -2460,8 +2537,8 @@
       bottom: 0;
       display: flex;
       flex-direction: column;
-      gap: 1.5px;
-      padding: 0 7% 5%;
+      gap: 1.1cqw;
+      padding: 0 7% 4.2%;
       z-index: 3;
     }
     .board-tile-name {
@@ -2514,7 +2591,7 @@
     .badge-dot { width: 6.4cqw; height: 6.4cqw; border-radius: 50%; background: var(--bd-present-fg); flex: none; }
     .badge-state { font-size: 9.5cqw; font-weight: 900; color: var(--bd-present-fg); line-height: 1.1; flex: none; }
     .board-tile-time { font-size: 12.6cqw; font-weight: 900; letter-spacing: -0.03em; color: #111317; line-height: 1.1; margin-left: auto; }
-    .badge-sub { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; min-height: 9px; }
+    .badge-sub { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; min-height: 8.6cqw; }
     .board-tile-sub { font-size: 8.6cqw; font-weight: 800; color: #475569; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .board-late-tag { display: inline-block; padding: 0 3px; border-radius: 3px; background: #FDE68A; color: #92400E; font-size: 7.8cqw; font-weight: 900; line-height: 1.4; flex: none; }
 
@@ -3048,26 +3125,32 @@
     /* ---------- 📷 사원증 사진 (명찰 카드 안) ---------- */
     .badge-photo {
       position: absolute;
-      top: 26.5%;
-      right: 5%;
-      width: 34%;
+      top: 27.4%;
+      left: 50%;
+      width: 67%;
       height: auto;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 1 / 1;
+      transform: translateX(-50%);
       object-fit: cover;
       object-position: center;
       display: block;
-      border: 1.5px solid #111317;
-      border-radius: 3px;
+      border: 0;
+      border-radius: 5px;
       background: #E2E8F0;
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75), 0 2px 5px rgba(0, 0, 0, 0.35);
+      box-shadow: none;
       z-index: 5;
       pointer-events: none;
     }
     .board-tile.state-absent .badge-photo { display: none; }
+    /* 퇴근 카드: 아래 ‘퇴근·이름·수고하셨습니다’와 겹치지 않게 사진을 조금 줄여 가운데 위쪽에 둔다 */
     .board-tile.state-off .badge-photo {
-      border-color: #FFFFFF;
-      box-shadow: 0 0 0 1.5px #111317, 0 2px 5px rgba(0, 0, 0, 0.45);
+      top: 27.5%;
+      width: 54%;
+      border: 0;
+      box-shadow: none;
     }
+    /* 7열 한눈에(작은 카드)에서는 모서리만 살짝 둥글게 — 사진이 카드에 자연스럽게 녹아들도록 */
+    #boardView.board-cols-7 .badge-photo { border-radius: 4px; }
 
     /* ---------- 출근 체크 카드: 내 사진 · 인사 팝업 다시 켜기 ---------- */
     .board-check-tools { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
@@ -3167,6 +3250,34 @@
     .board-greeting-never { color: var(--muted); border: 0; background: transparent; min-height: 34px; font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     .board-greeting-x { position: absolute; top: 10px; right: 10px; }
 
+    /* ---------- ⏰ 자동 출근 체크 안내 팝업 (근무 시작 후 2시간 안 · 아직 미출근이면) ---------- */
+    .overlay-auto-checkin { z-index: 73; }
+    .board-auto-modal { max-width: 380px; border-radius: 22px; }
+    .board-auto-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      padding: 2px 18px 14px;
+    }
+    .board-auto-who { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); line-height: 1.35; overflow-wrap: anywhere; }
+    .board-auto-window { margin: 0; font-size: 12.5px; font-weight: 750; color: var(--muted); line-height: 1.4; }
+    .board-auto-card-wrap { display: flex; justify-content: center; margin: 4px 0 2px; }
+    .board-auto-card-slot { width: 168px; max-width: 60vw; }
+    .board-auto-card-slot .board-tile { width: 100%; cursor: pointer; }
+    .board-auto-card-slot .board-tile:active { transform: scale(0.96); }
+    .board-auto-card-slot .board-tile:disabled { cursor: default; opacity: 0.85; }
+    .board-auto-go { width: 100%; min-height: 50px; font-size: 15.5px; font-weight: 850; border-radius: 13px; }
+    .board-auto-go:disabled { opacity: 0.6; cursor: default; }
+    .board-auto-msg { width: 100%; margin: 0; text-align: left; }
+    .board-auto-foot { padding-top: 10px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    .board-auto-foot .btn { min-height: 44px; }
+    .board-auto-modal .modal-head { padding-bottom: 6px; }
+    @media (max-height: 600px) {
+      .board-auto-card-slot { width: 132px; }
+    }
+
     /* ---------- 💬 출근 인사 문구 설정 ---------- */
     .overlay-greetings { z-index: 68; }
     .board-greetings-modal { max-width: 520px; }
@@ -3243,18 +3354,50 @@
     .admin-add-form .admin-add-label { margin: 4px 0 -5px 2px; font-size: 12px; }
     .admin-add-form .admin-add-pos-hint { margin: -2px 2px 2px; }
 
-    @media (max-width: 720px) {
-      .board-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 8px; }
+    /* 명찰판 보기 전환 — #boardView.board-cols-7(기본, 한눈에) / #boardView.board-cols-3(크게) */
+    .board-cols-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
-    @media (max-width: 590px) {
-      .board-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px 8px; }
+    .board-cols-btn {
+      min-height: 32px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
-    @media (max-width: 470px) {
-      .board-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 7px; }
-      .board-frame { padding: 16px 8px 12px; }
+    .board-cols-btn:active { transform: scale(0.97); }
+    .board-cols-btn.is-active,
+    .board-cols-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-fg);
+      box-shadow: 0 1px 3px rgba(20, 50, 130, 0.28);
     }
-    @media (max-width: 330px) {
-      .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .board-board-head-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+    .board-board-head { align-items: center; }
+    #boardView.board-cols-3 .board-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 7px; }
+    @media (min-width: 768px) {
+      #boardView.board-cols-3 .board-grid { gap: 18px 12px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    }
+    @media (max-width: 767px) {
+      #boardView.board-cols-7 .board-frame { padding: 14px 6px 10px; }
+      #boardView.board-cols-7 .board-grid { gap: 12px 4px; }
+      #boardView.board-cols-7 .badge-pin { top: -7px; height: 14px; }
+      #boardView.board-cols-7 .badge-pin::before { width: 6px; height: 4px; left: -2px; top: -2px; }
+      #boardView.board-cols-7 .badge-pin::after { width: 6px; height: 6px; left: -2px; }
     }
     @media (max-width: 480px) {
       .main-tab { font-size: 12.5px; padding: 0 4px; }
@@ -3264,6 +3407,15 @@
     .att-prompt-foot { flex-wrap: wrap; }
     .att-prompt-foot .btn.primary { flex: 1 1 100%; order: -1; }
     .att-prompt-never { color: var(--muted); margin-right: auto; }
+    /* ⏰ 퇴근 1시간 전 — 내일 인원현황판 미리 보기 안내 팝업 */
+    .overlay-roster-preleave { z-index: 75; }
+    .roster-preleave-modal { max-width: 400px; border-radius: 22px; }
+    .roster-preleave-lead { margin: 4px 0 8px; font-size: 15.5px; font-weight: 800; line-height: 1.45; color: var(--text); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+    .roster-preleave-window { display: inline-block; margin: 0 0 8px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 800; }
+    .roster-preleave-date { margin: 0; font-size: 12.5px; font-weight: 650; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+    .roster-preleave-foot { flex-wrap: wrap; }
+    .roster-preleave-foot .btn { min-height: 46px; font-size: 14px; }
+    .roster-preleave-foot .btn.primary { flex: 1 1 100%; order: -1; }
     .att-share-reset-row { margin-top: 8px; display: flex; justify-content: center; }
     /* ============================================================
        ✨ 정착 기능 (1) 공지 확인했어요 · (2) 한줄 구호 · (3) 연속 출근 배지 · (4) 생일·경조사
@@ -3563,7 +3715,7 @@
     <main class="page">
       <div id="mainTabs" class="main-tabs" role="tablist" aria-label="메뉴" hidden>
         <button id="tabNotices" class="main-tab active" type="button" role="tab" aria-selected="true">📢 공지</button>
-        <button id="tabAttendance" class="main-tab" type="button" role="tab" aria-selected="false">📅 출근기록부</button>
+        <button id="tabAttendance" class="main-tab" type="button" role="tab" aria-selected="false">📅 사전 년차</button>
         <button id="tabBoard" class="main-tab" type="button" role="tab" aria-selected="false">🪪 출근판</button>
       </div>
 
@@ -3604,9 +3756,9 @@
       <!-- ============================================================
            출근기록부 (정회원 전용 · 게스트에게는 메뉴 자체가 숨겨짐)
            ============================================================ -->
-      <section id="attendanceView" class="att-view" aria-label="출근기록부" hidden>
-        <div class="att-tabs" role="tablist" aria-label="출근기록부 구분">
-          <button id="attTabMine" class="att-tab active" type="button" role="tab" aria-selected="true">📅 내 출근기록부</button>
+      <section id="attendanceView" class="att-view" aria-label="사전 년차" hidden>
+        <div class="att-tabs" role="tablist" aria-label="사전 년차 구분">
+          <button id="attTabMine" class="att-tab active" type="button" role="tab" aria-selected="true">📅 내 사전 년차</button>
           <button id="attTabAdmin" class="att-tab" type="button" role="tab" aria-selected="false" hidden>📊 전체 출근율 · 엑셀</button>
         </div>
 
@@ -3616,7 +3768,7 @@
             <div class="att-cal-head">
               <button id="attPrevMonth" class="icon-btn" type="button" aria-label="이전 달">‹</button>
               <div class="att-cal-title-wrap">
-                <h2 id="attCalTitle" class="att-cal-title">출근기록부</h2>
+                <h2 id="attCalTitle" class="att-cal-title">사전 년차</h2>
                 <p class="att-cal-sub">날짜를 누르면 연차·특근·검진 같은 일정을 넣을 수 있어요</p>
               </div>
               <button id="attNextMonth" class="icon-btn" type="button" aria-label="다음 달">›</button>
@@ -3696,7 +3848,7 @@
       <!-- ============================================================
            🪪 출근판 (디지털 출근 명찰판 · 정회원 전용 · 게스트에게는 메뉴 자체가 숨겨짐)
            ============================================================ -->
-      <section id="boardView" class="board-view" aria-label="출근판" hidden>
+      <section id="boardView" class="board-view board-cols-7" aria-label="출근판" hidden>
         <div id="boardBanner" class="board-banner" role="status" hidden>
           <span class="board-banner-icon" aria-hidden="true">📣</span>
           <p id="boardBannerText" class="board-banner-text"></p>
@@ -3715,7 +3867,7 @@
             <button id="boardNextDate" class="icon-btn" type="button" aria-label="다음 날짜">▶</button>
           </div>
           <div class="board-shift-row">
-            <button id="boardShiftBadge" class="board-shift-badge is-day" type="button" aria-label="근무조">☀️ 주간 (06:30~)</button>
+            <button id="boardShiftBadge" class="board-shift-badge is-day" type="button" aria-label="근무조">☀️ 주간 (06:50~15:30)</button>
             <span id="boardShiftMode" class="board-shift-mode">자동 계산</span>
             <button id="boardTodayBtn" class="att-mini-btn" type="button">오늘</button>
             <span id="boardLoadState" class="att-load-state" role="status"></span>
@@ -3728,6 +3880,7 @@
             <span class="board-sum board-sum-none">⚪ 미출근 <b id="boardCountNone">0</b></span>
             <span class="board-sum board-sum-off">🌙 퇴근 <b id="boardCountOff">0</b></span>
           </div>
+          <div id="boardAbsentStrip" class="board-absent-strip" role="status" aria-label="오늘 부재 현황"></div>
         </div>
 
         <div id="boardCheckCard" class="board-check-card">
@@ -3763,7 +3916,7 @@
 
         <div id="boardGeoPanel" class="board-geo-panel" hidden>
           <h3 class="att-sec-title">📍 회사 위치 / 반경 설정 <span class="board-admin-only-tag">관리자 전용</span></h3>
-          <p class="board-geo-now">현재 회사 위치 <strong id="boardGeoNow">37.03350, 126.77840</strong> · 허용 반경 <strong id="boardGeoRadiusNow">1,000m</strong></p>
+          <p class="board-geo-now">현재 회사 위치 <strong id="boardGeoNow">37.03340, 126.77840</strong> · 허용 반경 <strong id="boardGeoRadiusNow">500m</strong></p>
           <p class="field-hint">지금 서 있는 곳을 회사 위치로 저장해요. ‘허용 반경’은 회사 둘레 몇 미터 안에서 출근 체크를 받을지 정하는 칸이에요.</p>
           <button id="boardGeoGpsBtn" class="btn block" type="button">📍 지금 있는 곳을 회사 위치로 저장</button>
           <div class="board-geo-row">
@@ -3786,8 +3939,14 @@
 
         <div class="board-card">
           <div class="board-board-head">
-            <h3 class="board-board-title">🪪 출근 명찰판</h3>
-            <span class="board-board-sub">명찰 카드를 누르면 관리자·근태운영자가 상태를 바꿔요</span>
+            <div class="board-board-head-left">
+              <h3 class="board-board-title">🪪 출근 명찰판</h3>
+              <span class="board-board-sub">명찰 카드를 누르면 관리자·근태운영자가 상태를 바꿔요</span>
+            </div>
+            <div id="boardColsToggle" class="board-cols-toggle" role="group" aria-label="명찰판 보기 방식">
+              <button id="boardCols7Btn" class="board-cols-btn is-active" type="button" data-board-cols="7" aria-pressed="true">7열 한눈에</button>
+              <button id="boardCols3Btn" class="board-cols-btn" type="button" data-board-cols="3" aria-pressed="false">3열 크게</button>
+            </div>
           </div>
           <p id="boardRosterInfo" class="board-roster-info"></p>
           <div class="board-legend" aria-hidden="true">
@@ -3796,7 +3955,7 @@
             <span class="board-legend-item"><i class="board-legend-dot l-none"></i>미출근 (회색 카드·빨간 배지)</span>
             <span class="board-legend-item"><i class="board-legend-dot l-off"></i>퇴근 (검정 대각선)</span>
           </div>
-          <div class="board-frame">
+          <div id="boardFrame" class="board-frame">
             <div id="boardGrid" class="board-grid" role="list" aria-label="출근 명찰판"></div>
           </div>
           <div id="boardExtraWrap" class="board-extra" hidden>
@@ -3846,6 +4005,27 @@
           <button id="urgentTodayBtn" class="btn" type="button">오늘 그만 보기</button>
           <button id="urgentCloseBtn" class="btn" type="button">닫기</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       🚨 출근카드를 뒤집고 명찰판을 본 뒤 보여 주는 긴급 공지 카드
+       ============================================================ -->
+  <div id="urgentNoticePopup" class="overlay overlay-urgent-popup" hidden>
+    <div class="modal urgent-popup-modal" role="dialog" aria-modal="true" aria-labelledby="urgentPopupTitle">
+      <div class="urgent-popup-head">
+        <span class="badge badge-urgent">🚨 긴급 공지</span>
+        <button id="urgentPopupClose" class="icon-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body urgent-popup-body">
+        <h2 id="urgentPopupTitle" class="urgent-popup-title"></h2>
+        <p id="urgentPopupMeta" class="urgent-popup-meta"></p>
+        <p id="urgentPopupBody" class="urgent-popup-text"></p>
+      </div>
+      <div class="modal-foot urgent-popup-foot">
+        <button id="urgentPopupDismiss" class="btn" type="button">닫기</button>
+        <button id="urgentPopupAck" class="btn primary" type="button">✓ 확인했어요</button>
       </div>
     </div>
   </div>
@@ -3995,6 +4175,11 @@
               <small>앱을 열 때 팝업으로 먼저 보여줘요</small>
             </span>
           </label>
+          <div id="urgentUntilField" class="field urgent-until-field" hidden>
+            <label class="field-label" for="inputUrgentUntil">🚨 긴급 게시 마감일 <span class="field-opt">(선택)</span></label>
+            <input id="inputUrgentUntil" class="field-input" type="date" />
+            <p class="field-hint">마감일이 지나면 자동으로 일반 공지처럼 보여요. 비워 두면 계속 긴급으로 보여요.</p>
+          </div>
           <div class="field">
             <span class="field-label">요약 정보 <span class="field-opt">(선택)</span></span>
             <div class="summary-grid">
@@ -4283,7 +4468,7 @@
   <div id="attEntryModal" class="overlay" hidden>
     <div class="modal att-modal" role="dialog" aria-modal="true" aria-labelledby="attEntryTitle">
       <div class="modal-head">
-        <h2 id="attEntryTitle" class="modal-title">📅 출근 일정 입력</h2>
+        <h2 id="attEntryTitle" class="modal-title">📅 사전 년차 입력</h2>
         <button id="attEntryClose" class="icon-btn" type="button" aria-label="닫기">✕</button>
       </div>
       <div class="modal-body">
@@ -4510,6 +4695,30 @@
   </div>
 
   <!-- ============================================================
+       ⏰ 자동 출근 체크 안내 팝업 (근무 시작 후 2시간 안에 아직 출근 체크 전이면)
+       ============================================================ -->
+  <div id="boardAutoCheckinModal" class="overlay overlay-auto-checkin" hidden>
+    <div class="modal board-auto-modal" role="dialog" aria-modal="true" aria-labelledby="boardAutoCheckinTitle">
+      <div class="modal-head">
+        <h2 id="boardAutoCheckinTitle" class="modal-title">⏰ 출근 체크 시간이에요</h2>
+        <button id="boardAutoCheckinClose" class="icon-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body board-auto-body">
+        <p id="boardAutoCheckinWho" class="board-auto-who">아직 출근 체크 전이에요!</p>
+        <p id="boardAutoCheckinWindow" class="board-auto-window"></p>
+        <div class="board-auto-card-wrap">
+          <div id="boardAutoCheckinCard" class="board-auto-card-slot"></div>
+        </div>
+        <button id="boardAutoCheckinGo" class="btn primary block board-auto-go" type="button">📍 카드를 눌러 출근 체크하기</button>
+        <p id="boardAutoCheckinMsg" class="board-check-msg board-auto-msg" role="alert" hidden></p>
+      </div>
+      <div class="modal-foot board-auto-foot">
+        <button id="boardAutoCheckinLater" class="btn" type="button">나중에 하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
        💬 출근 인사 문구 설정 팝업 (관리자 · 근태운영자)
        ============================================================ -->
   <div id="boardGreetingsModal" class="overlay overlay-greetings" hidden>
@@ -4538,7 +4747,28 @@
   </div>
 
   <!-- ============================================================
-       👥 인원현황판 (정회원 전용 · 주간 15:00 / 오후 23:40 기준 자동 날짜)
+       ⏰ 퇴근 1시간 전 — 내일 인원현황판 미리 보기 안내 팝업
+       ============================================================ -->
+  <div id="rosterPreLeaveModal" class="overlay overlay-roster-preleave" hidden>
+    <div class="modal att-modal roster-preleave-modal" role="dialog" aria-modal="true" aria-labelledby="rosterPreLeaveTitle">
+      <div class="modal-head">
+        <h2 id="rosterPreLeaveTitle" class="modal-title">⏰ 곧 퇴근 시간이에요!</h2>
+        <button id="rosterPreLeaveClose" class="icon-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="rosterPreLeaveLead" class="roster-preleave-lead"></p>
+        <p id="rosterPreLeaveWindow" class="roster-preleave-window"></p>
+        <p id="rosterPreLeaveDate" class="roster-preleave-date"></p>
+      </div>
+      <div class="modal-foot roster-preleave-foot">
+        <button id="rosterPreLeaveToday" class="btn" type="button">오늘 그대로 보기</button>
+        <button id="rosterPreLeaveNext" class="btn primary" type="button">🗓️ 내일 인원현황판 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       👥 인원현황판 (정회원 전용 · 1직 주간 14:30 / 2직 야간 23:10 기준 자동 날짜 — 퇴근 1시간 전)
        ============================================================ -->
   <div id="rosterModal" class="overlay" hidden>
     <div class="modal att-modal roster-modal" role="dialog" aria-modal="true" aria-labelledby="rosterTitle">
@@ -4688,11 +4918,14 @@
         boardGreetingOff: "kiamoon_board_greeting_off_v1", /* "1" = 출근 인사 팝업 그만 보기 */
         noticeAcks: "kiamoon_notice_acks_v1", /* { [noticeId]: [emp_no...] } — 공지 확인했어요 */
         boardBanner: "kiamoon_board_banner_v1", /* 오늘의 한줄 구호 */
+        boardCols: "kiamoon_board_cols_v1", /* "7" = 7열 한눈에(기본) · "3" = 3열 크게 */
+        urgentPopupDismissed: "kiamoon_urgent_popup_dismissed_v1", /* { [noticeId]: "YYYY-MM-DD" } — 출근판 뒤 긴급 카드 오늘 닫음 */
         birthdays: "kiamoon_birthdays_v1" /* { [emp_no]: "MM-DD" } — 생일(선택) */
       };
       var NOTICE_ACKS_SETTING_KEY = "notice_acks";
       var BOARD_BANNER_SETTING_KEY = "board_banner";
       var BIRTHDAYS_SETTING_KEY = "member_birthdays";
+      var URGENT_META_SETTING_KEY = "urgent_notice_meta"; /* { [noticeId]: "YYYY-MM-DD" } — 긴급 게시 마감일 */
       var BOARD_BANNER_DEFAULT = "오늘도 안전 제일! 보호구 착용하고 즐거운 하루 보내세요 💪";
       var BOARD_BANNER_MAX_LEN = 120;
       var FAMILY_NOTICE_RECENT_DAYS = 7;
@@ -4708,7 +4941,7 @@
 
       var SETUP_SQL = "-- 기아공지(Kiamoon) 회원·게스트·관리자 설정\n-- Supabase > SQL Editor 에 붙여넣고 한 번만 실행하세요.\n-- 1) 공지 공개범위 컬럼 (all = 전체 공개, member = 정회원 전용)\nalter table public.notices add column if not exists visibility text not null default 'all';\n\n-- 2) 회원 명단\ncreate table if not exists public.members (\n  emp_no text primary key,\n  name text not null,\n  dept text default '조립2부도어B그룹',\n  schedule text default '',\n  round text default '',\n  role text not null default 'member',\n  active boolean not null default true,\n  created_at timestamptz not null default now()\n);\n\n-- 3) 앱 설정 (게스트 입장 여부·입장 코드·관리자 PIN)\ncreate table if not exists public.app_settings (\n  key text primary key,\n  value text not null,\n  updated_at timestamptz not null default now()\n);\ninsert into public.app_settings (key, value) values\n  ('guest_enabled', 'true'),\n  ('guest_code', 'kia2027'),\n  ('admin_pin', '1234')\non conflict (key) do nothing;\n\n-- 4) 접근 권한 (notices와 같은 공개키 방식 · RLS 끄고 anon 허용)\nalter table public.notices disable row level security;\nalter table public.members disable row level security;\nalter table public.app_settings disable row level security;\ngrant usage on schema public to anon, authenticated;\ngrant all on table public.notices, public.members, public.app_settings to anon, authenticated;\n\n-- 5) 회원 52명 (조립2부도어B그룹, 2449384 안승호 = 관리자)\ninsert into public.members (emp_no, name, dept, schedule, round, role) values\n('2514242','박주양','조립2부도어B그룹','5.29~30','15차','member'),('2424816','최낙중','조립2부도어B그룹','9.2~3','38차','member'),('2532322','정세헌','조립2부도어B그룹','9.4~5','39차','member'),('2740575','최정훈','조립2부도어B그룹','8.19~20','34차','member'),\n('2781513','박근우','조립2부도어B그룹','7.22~23','29차','member'),('2787853','송현길','조립2부도어B그룹','6.12~13','18차','member'),('2794259','김종희','조립2부도어B그룹','4.15~16','3차','member'),('2793954','윤상희','조립2부도어B그룹','7.24~25','30차','member'),\n('2794556','홍준식','조립2부도어B그룹','4.17~18','4차','member'),('2794586','윤득용','조립2부도어B그룹','4.29~30','7차','member'),('2794675','김성옥','조립2부도어B그룹','7.10~11','26차','member'),('2795142','최재훈','조립2부도어B그룹','8.19~20','34차','member'),\n('2795165','함정주','조립2부도어B그룹','6.10~11','17차','member'),('2798488','백혁기','조립2부도어B그룹','5.16~17','11차','member'),('2802744','신흥승','조립2부도어B그룹','6.24~25','21차','member'),('2805761','안준상','조립2부도어B그룹','7.10~11','26차','member'),\n('2807031','김대석','조립2부도어B그룹','5.16~17','11차','member'),('2808556','김원식','조립2부도어B그룹','4.29~30','7차','member'),('2812279','송태선','조립2부도어B그룹','5.2~3','8차','member'),('2813089','박상호','조립2부도어B그룹','6.26~27','22차','member'),\n('2815467','박승찬','조립2부도어B그룹','8.21~22','35차','member'),('2815794','권병훈','조립2부도어B그룹','8.21~22','35차','member'),('2816448','송인우','조립2부도어B그룹','10.28~29','49차','member'),('2817822','이동진','조립2부도어B그룹','5.29~30','15차','member'),\n('2817964','조남상','조립2부도어B그룹','4.17~18','4차','member'),('2818111','석영철','조립2부도어B그룹','10.16~17','47차','member'),('2818447','김광옥','조립2부도어B그룹','10.30~31','50차','member'),('2841713','이보정','조립2부도어B그룹','10.30~31','50차','member'),\n('2842948','김재만','조립2부도어B그룹','11.11~12','53차','member'),('2843013','이한근','조립2부도어B그룹','10.28~29','49차','member'),('2874977','박영주','조립2부도어B그룹','7.22~23','29차','member'),('2875526','박수영','조립2부도어B그룹','10.16~17','47차','member'),\n('2887074','이해선','조립2부도어B그룹','10.14~15','46차','member'),('2891719','최성국','조립2부도어B그룹','9.4~5','39차','member'),('2894186','이화영','조립2부도어B그룹','10.14~15','46차','member'),('2901854','김영내','조립2부도어B그룹','6.10~11','17차','member'),\n('2902084','김종섭','조립2부도어B그룹','9.2~3','38차','member'),('2902106','김진신','조립2부도어B그룹','11.11~12','53차','member'),('2902716','유완규','조립2부도어B그룹','7.22~23','29차','member'),('2906328','김광희','조립2부도어B그룹','7.8~9','25차','member'),\n('2906536','김영훈','조립2부도어B그룹','6.26~27','22차','member'),('2907287','안동영','조립2부도어B그룹','7.8~9','25차','member'),('2909902','이헌희','조립2부도어B그룹','5.27~28','14차','member'),('2909962','임옥순','조립2부도어B그룹','5.27~28','14차','member'),\n('2915499','이보연','조립2부도어B그룹','5.13~14','10차','member'),('2449384','안승호','조립2부도어B그룹','4.15~16','3차','admin'),('2720667','서재문','조립2부도어B그룹','5.2~3','8차','member'),('2874641','임경묵','조립2부도어B그룹','6.12~13','18차','member'),\n('2841512','김경석','조립2부도어B그룹','7.24.~25','30차','member'),('2940131','임소정','조립2부도어B그룹','5.13~14','10차','member'),('2936461','이동근','조립2부도어B그룹','6.24~25','21차','member'),('2949526','김승주','조립2부도어B그룹','10.30~31','50차','member')\non conflict (emp_no) do nothing;\n";
 
-      var ATT_SETUP_SQL = "-- 기아공지(Kiamoon) 출근기록부 · 🪪 출근판 설정\n-- Supabase > SQL Editor 에 붙여넣고 한 번만 실행하세요.\n-- 정회원 1년 예정 출근 스케줄 · 관리자/근태운영자 월별 출근율 · 엑셀(.xlsx) 출력 ·\n-- 디지털 출근 명찰판(🪪 출근판) · 개인 GPS 출근 체크에 사용합니다.\n\n-- 1) 출근 예정 스케줄 테이블 (회원 1명 · 하루 1건)\ncreate table if not exists public.attendance_schedules (\n  id uuid primary key default gen_random_uuid(),\n  emp_no text not null references public.members(emp_no) on delete cascade,\n  work_date date not null,\n  status_type text not null,\n  memo text not null default '',\n  updated_at timestamptz not null default now(),\n  unique (emp_no, work_date)\n);\n\n-- 2) 월별 조회용 인덱스\ncreate index if not exists attendance_schedules_work_date_idx\n  on public.attendance_schedules (work_date);\n\n-- 3) 접근 권한 (notices · members와 같은 공개키 방식 · RLS 끄고 anon 허용)\nalter table public.attendance_schedules disable row level security;\ngrant usage on schema public to anon, authenticated;\ngrant all on table public.attendance_schedules to anon, authenticated;\n\n-- 4) 디지털 출근 명찰판 · 개인 GPS 출근 체크 테이블 (회원 1명 · 하루 1건)\ncreate table if not exists public.daily_attendance (\n  id uuid primary key default gen_random_uuid(),\n  emp_no text not null references public.members(emp_no) on delete cascade,\n  work_date date not null,\n  shift_type text not null default 'day',   -- 'day' = 주간(06:30~), 'swing' = 오후(15:00~)\n  state text not null default 'present',    -- 'present' = 출근, 'absent' = 부재, 'off' = 퇴근\n  reason text not null default '',          -- 부재 사유(노란 딱지): 연차 · 출장 · 병가 · 부서회의 등\n  checked_at timestamptz,\n  lat double precision,\n  lng double precision,\n  distance_m integer,\n  updated_by text not null default '',\n  updated_at timestamptz not null default now(),\n  unique (emp_no, work_date)\n);\n\n-- 5) 출근판 날짜별 조회용 인덱스\ncreate index if not exists daily_attendance_work_date_idx\n  on public.daily_attendance (work_date);\n\n-- 6) 접근 권한 (daily_attendance도 공개키 방식 · RLS 끄고 anon 허용)\nalter table public.daily_attendance disable row level security;\ngrant usage on schema public to anon, authenticated;\ngrant all on table public.daily_attendance to anon, authenticated;\n\n-- 7) 출근판 기본 설정 (회사 기준 위치 좌표 · 허용 반경 · 근무조)\n--    · today_shift: 앱은 2026-12-21(월) 주간 기준 격주 자동 계산(짝수주 주간 / 홀수주 오후)을 기본으로 하고,\n--      관리자·근태운영자가 예외 전환하면 'YYYY-MM-DD:day' 또는 'YYYY-MM-DD:swing' 형식으로 저장합니다.\ninsert into public.app_settings (key, value) values\n  ('company_lat', '37.0335'),\n  ('company_lng', '126.7784'),\n  ('company_radius_m', '1000'),\n  ('today_shift', 'day')\non conflict (key) do nothing;\n";
+      var ATT_SETUP_SQL = "-- 기아공지(Kiamoon) 출근기록부 · 🪪 출근판 설정\n-- Supabase > SQL Editor 에 붙여넣고 한 번만 실행하세요.\n-- 정회원 1년 예정 출근 스케줄 · 관리자/근태운영자 월별 출근율 · 엑셀(.xlsx) 출력 ·\n-- 디지털 출근 명찰판(🪪 출근판) · 개인 GPS 출근 체크에 사용합니다.\n\n-- 1) 출근 예정 스케줄 테이블 (회원 1명 · 하루 1건)\ncreate table if not exists public.attendance_schedules (\n  id uuid primary key default gen_random_uuid(),\n  emp_no text not null references public.members(emp_no) on delete cascade,\n  work_date date not null,\n  status_type text not null,\n  memo text not null default '',\n  updated_at timestamptz not null default now(),\n  unique (emp_no, work_date)\n);\n\n-- 2) 월별 조회용 인덱스\ncreate index if not exists attendance_schedules_work_date_idx\n  on public.attendance_schedules (work_date);\n\n-- 3) 접근 권한 (notices · members와 같은 공개키 방식 · RLS 끄고 anon 허용)\nalter table public.attendance_schedules disable row level security;\ngrant usage on schema public to anon, authenticated;\ngrant all on table public.attendance_schedules to anon, authenticated;\n\n-- 4) 디지털 출근 명찰판 · 개인 GPS 출근 체크 테이블 (회원 1명 · 하루 1건)\ncreate table if not exists public.daily_attendance (\n  id uuid primary key default gen_random_uuid(),\n  emp_no text not null references public.members(emp_no) on delete cascade,\n  work_date date not null,\n  shift_type text not null default 'day',   -- 'day' = 주간(06:50~15:30), 'swing' = 야간(15:30~00:10)\n  state text not null default 'present',    -- 'present' = 출근, 'absent' = 부재, 'off' = 퇴근\n  reason text not null default '',          -- 부재 사유(노란 딱지): 연차 · 출장 · 병가 · 부서회의 등\n  checked_at timestamptz,\n  lat double precision,\n  lng double precision,\n  distance_m integer,\n  updated_by text not null default '',\n  updated_at timestamptz not null default now(),\n  unique (emp_no, work_date)\n);\n\n-- 5) 출근판 날짜별 조회용 인덱스\ncreate index if not exists daily_attendance_work_date_idx\n  on public.daily_attendance (work_date);\n\n-- 6) 접근 권한 (daily_attendance도 공개키 방식 · RLS 끄고 anon 허용)\nalter table public.daily_attendance disable row level security;\ngrant usage on schema public to anon, authenticated;\ngrant all on table public.daily_attendance to anon, authenticated;\n\n-- 7) 출근판 기본 설정 (회사 기준 위치 좌표 · 허용 반경 · 근무조)\n--    · today_shift: 앱은 2026-12-21(월) 주간 기준 격주 자동 계산(짝수주 주간 / 홀수주 야간)을 기본으로 하고,\n--      관리자·근태운영자가 예외 전환하면 'YYYY-MM-DD:day' 또는 'YYYY-MM-DD:swing' 형식으로 저장합니다.\ninsert into public.app_settings (key, value) values\n  ('company_lat', '37.0334'),\n  ('company_lng', '126.7784'),\n  ('company_radius_m', '500'),\n  ('today_shift', 'day')\non conflict (key) do nothing;\n";
 
       var MAX_IMAGE_EDGE = 1400;
       var JPEG_QUALITY = 0.85;
@@ -4760,6 +4993,8 @@
         noticeAcks: {},
         boardBanner: BOARD_BANNER_DEFAULT,
         birthdays: {},
+        urgentMeta: {},
+        urgentPopupId: "",
         ackNoticeId: "",
         ackBusy: {}
       };
@@ -4796,14 +5031,14 @@
           items: ["년차", "월차", "의무휴", "대휴", "힐링휴가"] },
         { key: "family", label: "경조/근속", excel: "경조/근속/정년", color: "#7C3AED",
           items: ["경조", "장기근속", "근무면제"] },
-        { key: "edu", label: "교육/출장/검진", excel: "교육/훈련/공가/출장/파견/검진/보건", color: "#0D9488",
-          items: ["조합파견", "교육", "훈련", "공가", "출장", "파견", "검진", "보건"] },
+        { key: "edu", label: "교육/출장/검진", excel: "교육/훈련/공가/출장/파견/검진/검진결과/보건", color: "#0D9488",
+          items: ["조합파견", "교육", "훈련", "공가", "출장", "파견", "검진", "검진결과", "보건"] },
         { key: "etc", label: "기타/회의", excel: "기타", color: "#D97706",
           items: ["회의유급", "조퇴", "기타"] }
       ];
       var ATT_SPECIAL_TYPE = "특근";   /* 부재율에서 제외 · 표 하단 별도 구간 */
       var ATT_TYPE_OVERRIDE_COLOR = { "특근": "#E11D48", "회의유급": "#4F46E5", "조퇴": "#EA580C" };
-      var ATT_QUICK_TYPES = ["년차", "월차", "특근", "힐링휴가", "검진", "출장", "교육", "경조", "장기근속", "조퇴", "회의유급", "기타"];
+      var ATT_QUICK_TYPES = ["년차", "월차", "특근", "힐링휴가", "검진", "검진결과", "출장", "교육", "경조", "장기근속", "조퇴", "회의유급", "기타"];
       var ATT_TYPES = [];
       (function () {
         for (var c = 0; c < ATT_CATEGORIES.length; c++) {
@@ -5248,6 +5483,7 @@
         try { applyNoticeAcksFromSettings(map); } catch (eAcks) { /* 무시 */ }
         try { applyBoardBannerFromSettings(map); } catch (eBanner) { /* 무시 */ }
         try { applyBirthdaysFromSettings(map); } catch (eBdays) { /* 무시 */ }
+        try { applyUrgentMetaFromSettings(map); } catch (eUrg) { /* 무시 */ }
         return map;
       }
 
@@ -5312,7 +5548,7 @@
           id: cleanText(row.id, 80),
           title: title,
           category: category,
-          urgent: row.urgent === true,
+          urgent: (row.urgent === true) || (category === "긴급"),
           summary: cleanText(row.summary, 600),
           body: cleanText(row.body, 20000),
           image_url: serializeImageUrls(imageUrls),
@@ -5374,6 +5610,67 @@
         } catch (e) {
           return null;
         }
+      }
+
+      /* ---------- 🚨 긴급 게시 기간 (urgent_notice_meta) ---------- */
+      function sanitizeUrgentMeta(raw) {
+        var src = raw;
+        if (typeof src === "string") {
+          var t = src.trim();
+          if (!t) return {};
+          try { src = JSON.parse(t); } catch (e) { return {}; }
+        }
+        if (!src || typeof src !== "object" || Array.isArray(src)) return {};
+        var out = {};
+        for (var k in src) {
+          if (!Object.prototype.hasOwnProperty.call(src, k)) continue;
+          var id = cleanText(k, 80);
+          var d = String(src[k] === undefined || src[k] === null ? "" : src[k]).trim();
+          if (!id || !/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+          out[id] = d;
+        }
+        return out;
+      }
+      function applyUrgentMetaFromSettings(settings) {
+        var s = settings || state.settings || {};
+        if (hasOwnProp(s, URGENT_META_SETTING_KEY)) {
+          state.urgentMeta = sanitizeUrgentMeta(String(s[URGENT_META_SETTING_KEY] || ""));
+        }
+      }
+      async function saveUrgentMetaForNotice(noticeId, endDate) {
+        var id = cleanText(noticeId, 80);
+        if (!id) return;
+        var next = {};
+        var cur = state.urgentMeta || {};
+        for (var k in cur) { if (hasOwnProp(cur, k)) next[k] = cur[k]; }
+        var d = String(endDate || "").trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(d)) next[id] = d; else delete next[id];
+        state.urgentMeta = next;
+        try {
+          await saveSetting(URGENT_META_SETTING_KEY, JSON.stringify(sanitizeUrgentMeta(next)));
+        } catch (e) { /* 마감일 저장 실패는 공지 등록을 막지 않음 */ }
+      }
+      /* 긴급 공지인데 마감일이 지났으면 일반 공지로 내려 본다 */
+      function isUrgentActive(notice, urgentMeta, todayDateStr) {
+        if (!notice || typeof notice !== "object") return false;
+        var cat = String(notice.category === undefined || notice.category === null ? "" : notice.category);
+        if (notice.urgent !== true && cat !== "긴급") return false;
+        var meta = (urgentMeta && typeof urgentMeta === "object") ? urgentMeta : {};
+        var id = (notice.id === undefined || notice.id === null) ? "" : String(notice.id);
+        var end = (id && Object.prototype.hasOwnProperty.call(meta, id)) ? String(meta[id] === undefined || meta[id] === null ? "" : meta[id]).trim() : "";
+        if (!end) return true;                       /* 마감일 없음 = 계속 긴급 */
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(end)) return true;
+        var today = String(todayDateStr === undefined || todayDateStr === null ? "" : todayDateStr).trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) return true;
+        return today <= end;                         /* 마감일 당일까지는 긴급 */
+      }
+      function isNoticeUrgentActive(n) {
+        return isUrgentActive(n, state.urgentMeta || {}, todayStr());
+      }
+      function noticeDisplayCategory(n) {
+        var c = (n && n.category) ? String(n.category) : "일반";
+        if (c === "긴급" && !isNoticeUrgentActive(n)) return "일반";
+        return c;
       }
 
       function readDismissed() {
@@ -5438,7 +5735,7 @@
       }
 
       function anyOverlayOpen() {
-        var nodes = [el.urgentModal, el.detailModal, el.alarmModal, el.composeModal, el.familyEventModal, el.deleteModal, el.profileModal, el.adminModal, el.adminPinModal, el.lightbox, el.attEntryModal, el.attShareModal, el.attSavePromptModal, el.boardEditModal, el.boardColorModal, el.boardOrderModal, el.boardGreetingModal, el.boardGreetingsModal, el.rosterModal, el.noticeAckModal, el.boardBannerModal];
+        var nodes = [el.urgentModal, el.detailModal, el.alarmModal, el.composeModal, el.familyEventModal, el.deleteModal, el.profileModal, el.adminModal, el.adminPinModal, el.lightbox, el.attEntryModal, el.attShareModal, el.attSavePromptModal, el.boardEditModal, el.boardColorModal, el.boardOrderModal, el.boardGreetingModal, el.boardGreetingsModal, el.boardAutoCheckinModal, el.urgentNoticePopup, el.rosterPreLeaveModal, el.rosterModal, el.noticeAckModal, el.boardBannerModal];
         for (var i = 0; i < nodes.length; i++) {
           if (nodes[i] && !nodes[i].hidden) return true;
         }
@@ -5606,6 +5903,8 @@
         syncUserUI();
         try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
         loadFeatureMeta();
+        try { boardAutoCheckinKickoff(); } catch (eAutoKick) { /* ignore */ }
+        try { rosterPreLeaveKickoff(); } catch (eRosterKick) { /* ignore */ }
         loadNotices().then(function (ok) {
           checkDueAlarms();
           if (ok || state.notices.length) {
@@ -5622,7 +5921,7 @@
       function closeAllOverlays() {
         var nodes = [el.urgentModal, el.detailModal, el.alarmModal, el.composeModal, el.familyEventModal,
           el.deleteModal, el.profileModal, el.adminModal, el.adminPinModal, el.lightbox,
-          el.attEntryModal, el.attShareModal, el.attSavePromptModal, el.boardEditModal, el.boardColorModal, el.boardOrderModal, el.boardGreetingModal, el.boardGreetingsModal, el.rosterModal, el.noticeAckModal, el.boardBannerModal];
+          el.attEntryModal, el.attShareModal, el.attSavePromptModal, el.boardEditModal, el.boardColorModal, el.boardOrderModal, el.boardGreetingModal, el.boardGreetingsModal, el.boardAutoCheckinModal, el.urgentNoticePopup, el.rosterPreLeaveModal, el.rosterModal, el.noticeAckModal, el.boardBannerModal];
         for (var i = 0; i < nodes.length; i++) {
           if (nodes[i] && !nodes[i].hidden) hideOverlay(nodes[i]);
         }
@@ -5644,6 +5943,8 @@
         state.noticeAcks = {};
         state.boardBanner = BOARD_BANNER_DEFAULT;
         state.birthdays = {};
+        state.urgentMeta = {};
+        state.urgentPopupId = "";
         state.ackNoticeId = "";
         state.ackBusy = {};
         state.editingId = null;
@@ -6210,8 +6511,8 @@
             row.setAttribute("data-id", n.id);
             var info = make("div", "admin-notice-info");
             info.appendChild(make("p", "admin-notice-title", n.title));
-            var meta = catLabel(n.category) + " · " + n.author +
-              (n.visibility === "member" ? " · 🔒 회원전용" : "") + (n.urgent ? " · 🚨 긴급" : "");
+            var meta = catLabel(noticeDisplayCategory(n)) + " · " + n.author +
+              (n.visibility === "member" ? " · 🔒 회원전용" : "") + (isNoticeUrgentActive(n) ? " · 🚨 긴급" : "");
             info.appendChild(make("p", "admin-notice-meta", meta));
             row.appendChild(info);
             var actions = make("div", "admin-notice-actions");
@@ -6384,9 +6685,9 @@
           var n = state.notices[i];
           if (isGuest() && n.visibility === "member") continue;
           if (state.filter === "urgent") {
-            if (!n.urgent) continue;
+            if (!isNoticeUrgentActive(n)) continue;
           } else if (state.filter !== "all") {
-            if (n.category !== state.filter) continue;
+            if (noticeDisplayCategory(n) !== state.filter) continue;
           }
           if (tokens.length) {
             var hay = searchText(n);
@@ -6435,7 +6736,7 @@
         syncUserUI();
         var urgentCount = 0;
         for (var i = 0; i < state.notices.length; i++) {
-          if (state.notices[i].urgent) urgentCount++;
+          if (isNoticeUrgentActive(state.notices[i])) urgentCount++;
         }
         if (urgentCount > 0) {
           el.urgentBtn.hidden = false;
@@ -6514,15 +6815,17 @@
       }
 
       function renderCard(n) {
-        var article = make("article", "card" + (n.urgent ? " is-urgent" : ""));
+        var urgentOn = isNoticeUrgentActive(n);
+        var dispCat = noticeDisplayCategory(n);
+        var article = make("article", "card" + (urgentOn ? " is-urgent" : ""));
         article.setAttribute("role", "button");
         article.setAttribute("tabindex", "0");
-        article.setAttribute("aria-label", (n.urgent ? "긴급 공지: " : "공지: ") + n.title);
+        article.setAttribute("aria-label", (urgentOn ? "긴급 공지: " : "공지: ") + n.title);
 
         var main = make("div", "card-main");
         var badges = make("div", "badges");
-        if (n.urgent) badges.appendChild(make("span", "badge badge-urgent", "🚨 긴급"));
-        badges.appendChild(make("span", "badge " + badgeClass(n.category), catLabel(n.category)));
+        if (urgentOn) badges.appendChild(make("span", "badge badge-urgent", "🚨 긴급"));
+        badges.appendChild(make("span", "badge " + badgeClass(dispCat), catLabel(dispCat)));
         if (n.visibility === "member" && !isGuest()) badges.appendChild(make("span", "badge badge-lock", "🔒 회원전용"));
         var alarmText = alarmBadgeText(n);
         if (alarmText) badges.appendChild(make("span", "badge badge-alarm", "⏰ " + alarmText));
@@ -6638,7 +6941,7 @@
         for (var i = 0; i < state.notices.length; i++) {
           var un = state.notices[i];
           if (isGuest() && un.visibility === "member") continue;
-          if (un.urgent) urgent.push(un);
+          if (isNoticeUrgentActive(un)) urgent.push(un);
         }
         if (!urgent.length) {
           if (force) toast("긴급 공지가 없습니다.");
@@ -6737,6 +7040,62 @@
         renderUrgent();
       }
 
+      /* ---------- 출근카드를 뒤집고 명찰판을 본 뒤 보여 주는 긴급 공지 카드 ---------- */
+      function urgentPopupDismissedRead() {
+        var raw = storeGet(LS.urgentPopupDismissed);
+        if (!raw) return {};
+        try { var o = JSON.parse(raw); return (o && typeof o === "object" && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; }
+      }
+      function urgentPopupDismissedToday(id) {
+        var map = urgentPopupDismissedRead();
+        return !!id && map[String(id)] === todayStr();
+      }
+      function dismissUrgentNoticePopup(id) {
+        var nid = String(id || state.urgentPopupId || "");
+        var today = todayStr();
+        var map = urgentPopupDismissedRead();
+        var next = {};
+        for (var k in map) { if (Object.prototype.hasOwnProperty.call(map, k) && map[k] === today) next[k] = today; }
+        if (nid) next[nid] = today;
+        storeSet(LS.urgentPopupDismissed, JSON.stringify(next));
+        if (el.urgentNoticePopup && !el.urgentNoticePopup.hidden) hideOverlay(el.urgentNoticePopup);
+        state.urgentPopupId = "";
+      }
+      function findUrgentNoticeForPopup() {
+        for (var i = 0; i < state.notices.length; i++) {
+          var n = state.notices[i];
+          if (!n || !isNoticeUrgentActive(n)) continue;
+          if (isGuest() && n.visibility === "member") continue;
+          if (urgentPopupDismissedToday(n.id)) continue;
+          return n;
+        }
+        return null;
+      }
+      function maybeShowUrgentNoticePopup() {
+        if (!el.urgentNoticePopup) return false;
+        if (!state.notices || !state.notices.length) return false;
+        var n = findUrgentNoticeForPopup();
+        if (!n) return false;
+        state.urgentPopupId = n.id;
+        if (el.urgentPopupTitle) el.urgentPopupTitle.textContent = n.title || "";
+        if (el.urgentPopupMeta) el.urgentPopupMeta.textContent = "🚨 긴급 공지 · " + (n.author || "직원") + " · " + formatFullDate(n.created_at);
+        if (el.urgentPopupBody) {
+          var snippet = n.summary || bodyPreview(n.body) || "내용을 확인해 주세요.";
+          if (snippet.length > 220) snippet = snippet.slice(0, 220) + "…";
+          el.urgentPopupBody.textContent = snippet;
+        }
+        showOverlay(el.urgentNoticePopup);
+        return true;
+      }
+      function onUrgentPopupAck() {
+        var id = state.urgentPopupId || "";
+        var emp = state.user ? String(state.user.empId || "") : "";
+        if (id && emp && noticeAckList(id).indexOf(emp) === -1) {
+          try { onNoticeAckToggle(id); } catch (e) { /* ignore */ }
+        }
+        dismissUrgentNoticePopup(id);
+      }
+
       /* ============================================================
          자세히 보기
          ============================================================ */
@@ -6765,14 +7124,16 @@
       }
 
       function renderDetail(n) {
+        var urgentOn = isNoticeUrgentActive(n);
+        var dispCat = noticeDisplayCategory(n);
         state.detailId = n.id;
-        el.detailCard.classList.toggle("is-urgent", n.urgent);
+        el.detailCard.classList.toggle("is-urgent", urgentOn);
         if (el.detailEdit) el.detailEdit.hidden = !canEditNotice(n);
         if (el.detailDelete) el.detailDelete.hidden = !canEditNotice(n);
 
         clear(el.detailBadges);
-        if (n.urgent) el.detailBadges.appendChild(make("span", "badge badge-urgent", "🚨 긴급"));
-        el.detailBadges.appendChild(make("span", "badge " + badgeClass(n.category), catLabel(n.category)));
+        if (urgentOn) el.detailBadges.appendChild(make("span", "badge badge-urgent", "🚨 긴급"));
+        el.detailBadges.appendChild(make("span", "badge " + badgeClass(dispCat), catLabel(dispCat)));
         if (n.visibility === "member" && !isGuest()) el.detailBadges.appendChild(make("span", "badge badge-lock", "🔒 회원전용"));
 
         clear(el.detailContent);
@@ -8201,8 +8562,15 @@
         for (var i = 0; i < radios.length; i++) radios[i].checked = (radios[i].value === val);
       }
 
+      function syncUrgentUntilField() {
+        if (!el.urgentUntilField) return;
+        var on = !!(el.inputUrgent && el.inputUrgent.checked);
+        el.urgentUntilField.hidden = !on;
+      }
       function resetComposeForm() {
         if (el.familyEventModal && !el.familyEventModal.hidden) hideOverlay(el.familyEventModal);
+        if (el.inputUrgentUntil) el.inputUrgentUntil.value = "";
+        if (el.urgentUntilField) el.urgentUntilField.hidden = true;
         el.composeForm.reset();
         clearPendingPhotos();
         clearComposeError();
@@ -8246,6 +8614,8 @@
           el.inputTitle.value = n.title;
           setSelectedCategory(n.category);
           el.inputUrgent.checked = !!n.urgent;
+          if (el.inputUrgentUntil) el.inputUrgentUntil.value = (state.urgentMeta && state.urgentMeta[n.id]) ? state.urgentMeta[n.id] : "";
+          syncUrgentUntilField();
           setSelectedVisibility(n.visibility);
           var d = parseNoticeDate(n);
           if (d) {
@@ -8288,6 +8658,7 @@
         var title = el.inputTitle.value.trim().slice(0, 100);
         var category = getSelectedCategory();
         var urgent = !!el.inputUrgent.checked;
+        var urgentUntil = urgent ? String(el.inputUrgentUntil ? el.inputUrgentUntil.value : "").trim() : "";
         var visibility = getSelectedVisibility();
         var summary = buildSummary();
         var body = el.inputBody.value.trim().slice(0, 5000);
@@ -8350,6 +8721,7 @@
               editing.visibility = visibility;
               if (newUrls.length) { editing.image_url = serializeImageUrls(allUrls); editing.image_urls = allUrls; }
             }
+            await saveUrgentMetaForNotice(editing.id, urgent ? urgentUntil : "");
             sortNotices(state.notices);
             state.error = null;
             state.fromCache = false;
@@ -8395,6 +8767,7 @@
               state.error = null;
               state.fromCache = false;
               saveCache(state.notices);
+              await saveUrgentMetaForNotice(created.id, urgent ? urgentUntil : "");
             }
 
             hideOverlay(el.composeModal);
@@ -8847,14 +9220,6 @@
           var qt = attTypeMeta(ATT_QUICK_TYPES[q]);
           if (qt) el.attTypeQuickChips.appendChild(makeAttTypeChip(qt));
         }
-        var direct = document.createElement("button");
-        direct.type = "button";
-        direct.id = "attTypeDirectBtn";
-        direct.className = "att-type-chip att-type-direct" + (att.customMode ? " active" : "");
-        direct.setAttribute("aria-pressed", String(att.customMode));
-        direct.textContent = "✏️ 직접입력";
-        direct.addEventListener("click", function () { setAttCustomMode(true); });
-        el.attTypeQuickChips.appendChild(direct);
 
         for (var c = 0; c < ATT_CATEGORIES.length; c++) {
           var cat = ATT_CATEGORIES[c];
@@ -8928,7 +9293,7 @@
           }
         } else {
           type = att.modalType;
-          if (!type) { showAttEntryError("항목을 선택하거나 ✏️ 직접입력을 눌러 주세요."); return; }
+          if (!type) { showAttEntryError("항목을 선택해 주세요. (위의 메뉴에서 탭해서 고르세요)"); return; }
         }
         var ymd = att.modalDate;
         if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) { showAttEntryError("날짜를 확인해 주세요."); return; }
@@ -10141,13 +10506,17 @@
 
       /* ============================================================
          🪪 출근판 (디지털 출근 명찰판 · GPS 출근 체크 · 근태운영자/관리자 도구)
-         - 격주 자동 근무조: 2026-12-21(월) 주간 기준 — 짝수 주차 = 주간(06:30~), 홀수 주차 = 오후(15:00~)
+         - 격주 자동 근무조: 2026-12-21(월) 1직 주간 기준 — 짝수 주차 = 1직 주간(06:50~15:30), 홀수 주차 = 2직 야간(15:30~00:10)
          - 관리자·근태운영자는 예외 시 해당 날짜만 수동 전환 (app_settings.today_shift = 'YYYY-MM-DD:day|swing')
+         - 기아 화성공장 공식 근무시간표 (주간연속 2교대 8+8 · 휴게·식사 포함)
+             · 1직 주간 06:50~15:30 (휴게 08:50~09:00 · 식사 10:50~11:30 · 휴게 13:30~13:40)
+             · 2직 야간 15:30~00:10 (휴게 17:30~17:40 · 식사 19:30~20:10 · 휴게 22:10~22:20)
          ============================================================ */
-      var BOARD_SHIFT_ANCHOR = "2026-12-21";                  /* 월요일 — 이 주는 주간(06:30~) */
-      var BOARD_SHIFT_START = { day: 390, swing: 900 };       /* 기준 시각(분): 06:30 = 390, 15:00 = 900 */
-      var BOARD_SHIFT_TEXT = { day: "☀️ 주간 (06:30~)", swing: "🌆 오후 (15:00~)" };
-      var BOARD_DEFAULT_GEO = { company_lat: "37.0335", company_lng: "126.7784", company_radius_m: "1000" };
+      var BOARD_SHIFT_ANCHOR = "2026-12-21";                  /* 월요일 — 이 주는 1직 주간(06:50~15:30) */
+      var BOARD_SHIFT_START = { day: 410, swing: 930 };       /* 근무 시작 시각(분): 06:50 = 410, 15:30 = 930 */
+      var BOARD_SHIFT_END = { day: 930, swing: 10 };          /* 근무 종료 시각(분): 15:30 = 930, 야간은 다음 날 00:10 = 10 */
+      var BOARD_SHIFT_TEXT = { day: "☀️ 주간 (06:50~15:30)", swing: "🌙 야간 (15:30~00:10)" };
+      var BOARD_DEFAULT_GEO = { company_lat: "37.0334", company_lng: "126.7784", company_radius_m: "500" };
       var BOARD_STATE_LABEL = { present: "출근", absent: "부재", off: "퇴근", none: "미출근" };
       var BOARD_ABSENT_REASONS = ["연차", "월차", "4H 조퇴", "병가", "출장", "부서회의", "조합교육", "교육", "산재", "육아휴직", "사외검진", "힐링휴가", "기타휴가", "특근 미참석", "경조/기타"];
       var BOARD_CUSTOM_REASON_LABEL = "직접입력";
@@ -10155,6 +10524,7 @@
         "년차": "연차",
         "조퇴": "4H 조퇴",
         "검진": "사외검진",
+        "검진결과": "사외검진",
         "조합파견": "조합교육",
         "회의유급": "부서회의"
       };
@@ -10517,8 +10887,320 @@
         greetingTimer: null,
         greetingSeq: 0,
         greetingOpen: false,
-        weekRows: [] /* 이번 주 내 출근 체크 기록 (연속 출근 배지 계산용) */
+        weekRows: [], /* 이번 주 내 출근 체크 기록 (연속 출근 배지 계산용) */
+        cols: "7", /* 명찰판 보기: "7" = 7열 한눈에(기본) · "3" = 3열 크게 */
+        autoOpen: false,       /* 자동 출근 체크 팝업 열림 */
+        autoShift: "",         /* 팝업이 뜬 근무조("day" / "swing") */
+        autoShownKey: "",      /* 이번 페이지에서 이미 띄운 날짜|근무조 */
+        autoBusy: false,
+        autoMsg: "",
+        autoMsgError: false,
+        autoNowMinutes: null,  /* 테스트용 시각(분) 덮어쓰기 · 평소 null = 실제 KST 시각 */
+        revealTimer: null      /* 출근 체크 뒤 명찰판으로 넘어가는 예약 타이머 */
       };
+
+      /* ---------- 명찰판 보기 방식: 7열 한눈에(기본) / 3열 크게 ---------- */
+      var BOARD_COLS_DEFAULT = "7";
+      function boardColsNormalize(v) { return String(v) === "3" ? "3" : "7"; }
+      function boardReadStoredCols() {
+        try {
+          var v = localStorage.getItem(LS.boardCols);
+          return (v === "7" || v === "3") ? v : "";
+        } catch (e) { return ""; }
+      }
+      function boardApplyCols(cols) {
+        var c = boardColsNormalize(cols || boardReadStoredCols() || BOARD_COLS_DEFAULT);
+        board.cols = c;
+        if (el.boardView) {
+          el.boardView.classList.toggle("board-cols-7", c === "7");
+          el.boardView.classList.toggle("board-cols-3", c === "3");
+          el.boardView.setAttribute("data-board-cols", c);
+        }
+        if (el.boardCols7Btn) {
+          el.boardCols7Btn.classList.toggle("is-active", c === "7");
+          el.boardCols7Btn.setAttribute("aria-pressed", String(c === "7"));
+        }
+        if (el.boardCols3Btn) {
+          el.boardCols3Btn.classList.toggle("is-active", c === "3");
+          el.boardCols3Btn.setAttribute("aria-pressed", String(c === "3"));
+        }
+        return c;
+      }
+      function boardSetCols(cols) {
+        var c = boardColsNormalize(cols);
+        board.cols = c;
+        try { localStorage.setItem(LS.boardCols, c); } catch (e) { /* ignore */ }
+        boardApplyCols(c);
+        return c;
+      }
+
+      /* ---------- ⏰ 자동 출근 체크 안내 (근무 시작 후 2시간 안에 아직 체크 전이면) ---------- */
+      var BOARD_AUTO_CHECKIN_MINUTES = 120;
+      function boardAutoCheckinShiftKey(shift) {
+        var t = String(shift === undefined || shift === null ? "" : shift).toLowerCase();
+        if (t === "day") return "day";
+        if (t === "swing" || t === "evening" || t === "night") return "swing";
+        return "";
+      }
+      function boardMinutesText(min) {
+        var m = parseInt(min, 10);
+        if (!isFinite(m)) return "";
+        return pad2(Math.floor(m / 60)) + ":" + pad2(m % 60);
+      }
+      function boardAutoCheckinWindow(shift) {
+        var sh = boardAutoCheckinShiftKey(shift);
+        if (!sh) return null;
+        var start = BOARD_SHIFT_START[sh];
+        var end = start + BOARD_AUTO_CHECKIN_MINUTES;
+        return { shift: sh, start: start, end: end, startText: boardMinutesText(start), endText: boardMinutesText(end) };
+      }
+      function boardNowMinutes(now) {
+        if (typeof now === "number" && isFinite(now)) return now;
+        if (now instanceof Date) {
+          var pd = boardKstParts(now.toISOString());
+          return pd ? pd.minutes : NaN;
+        }
+        if (typeof now === "string") {
+          var t = now.trim();
+          var hm = /^(\d{1,2}):(\d{2})$/.exec(t);
+          if (hm) return parseInt(hm[1], 10) * 60 + parseInt(hm[2], 10);
+          var pi = boardKstParts(t);
+          if (pi) return pi.minutes;
+        }
+        return NaN;
+      }
+      /* 자동 출근 체크 팝업을 띄울지 판단하는 순수 함수 */
+      function shouldShowAutoCheckinPrompt(opts) {
+        opts = opts || {};
+        var role = String(opts.role === undefined || opts.role === null ? "" : opts.role).toLowerCase();
+        if (role !== "member" && role !== "operator" && role !== "admin") return false;
+        if (opts.dismissedToday) return false;
+        var sh = boardAutoCheckinShiftKey(opts.shift);
+        if (!sh) return false;
+        var start = BOARD_SHIFT_START[sh];
+        var end = start + BOARD_AUTO_CHECKIN_MINUTES;
+        var nowMin = boardNowMinutes(opts.now);
+        if (!isFinite(nowMin) || nowMin < start || nowMin > end) return false;
+        var st = String(opts.myState === undefined || opts.myState === null ? "" : opts.myState).toLowerCase();
+        if (st === "present" || st === "absent") return false;
+        return true;
+      }
+      function boardAutoCheckinKey(ymd, shift, empNo) {
+        var sh = boardAutoCheckinShiftKey(shift) || "day";
+        return "kiamoon_auto_checkin_dismiss_" + String(ymd || "") + "_" + sh + "_" + String(empNo || "");
+      }
+      function boardAutoCheckinDismissed(ymd, shift, empNo) {
+        try { return localStorage.getItem(boardAutoCheckinKey(ymd, shift, empNo)) === "1"; } catch (e) { return false; }
+      }
+      function boardAutoCheckinNowMinutes() {
+        if (typeof board.autoNowMinutes === "number" && isFinite(board.autoNowMinutes)) return board.autoNowMinutes;
+        var p = boardKstParts(new Date().toISOString());
+        return p ? p.minutes : NaN;
+      }
+      function boardAutoCheckinContext() {
+        var u = state.user || {};
+        var role = isGuest() ? "guest" : normalizeRole(u.role || "member");
+        var ymd = todayStr();
+        var src = (state.settings && state.settings.today_shift) || "";
+        var shift = boardShiftForDate(ymd, src);
+        var loaded = (board.loadedKey === ymd && board.date === ymd && !board.error);
+        var myState = "";
+        if (loaded) {
+          var st = boardFindState(u.empId);
+          if (st) myState = st.state;
+        }
+        return {
+          ymd: ymd, shift: shift, role: role, myState: myState, loaded: loaded,
+          dismissedToday: boardAutoCheckinDismissed(ymd, shift, String(u.empId || "")),
+          now: boardAutoCheckinNowMinutes()
+        };
+      }
+      function buildAutoCheckinBadge(st) {
+        var u = state.user || {};
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "boardAutoCheckinBadge";
+        btn.className = "board-tile state-none is-auto-badge";
+        btn.setAttribute("aria-label", "내 사원증 · 카드를 눌러 출근 체크하기");
+        var photo = getBoardPhoto(st && st.emp_no ? st.emp_no : u.empId);
+        var face = appendBadgeBase(btn, { shade: false, photo: photo });
+        var body = make("span", "badge-body");
+        body.appendChild(make("span", "board-tile-name", (st && st.name) || u.name || ""));
+        body.appendChild(make("span", "badge-state-none", "미출근"));
+        face.appendChild(body);
+        btn.addEventListener("click", function (e) {
+          if (e && e.preventDefault) e.preventDefault();
+          boardAutoCheckinDo();
+        });
+        return btn;
+      }
+      function renderBoardAutoCheckin() {
+        if (!el.boardAutoCheckinModal) return;
+        var u = state.user || {};
+        var name = String(u.name || "");
+        var win = boardAutoCheckinWindow(board.autoShift) || boardAutoCheckinWindow(boardShiftState().shift) || boardAutoCheckinWindow("day");
+        if (el.boardAutoCheckinWho) el.boardAutoCheckinWho.textContent = name + " 님, 아직 출근 체크 전이에요!";
+        if (el.boardAutoCheckinWindow) {
+          el.boardAutoCheckinWindow.textContent = (win.shift === "day" ? "☀️ 주간" : "🌙 야간") +
+            " 출근 시간 " + win.startText + " ~ " + win.endText + " · 지금 출근 체크해 주세요";
+        }
+        if (el.boardAutoCheckinCard) {
+          clear(el.boardAutoCheckinCard);
+          var stMy = boardFindState(u.empId) || { emp_no: u.empId, name: name, state: "none" };
+          var card = buildAutoCheckinBadge(stMy);
+          card.disabled = !!board.autoBusy;
+          el.boardAutoCheckinCard.appendChild(card);
+        }
+        if (el.boardAutoCheckinGo) {
+          el.boardAutoCheckinGo.disabled = !!board.autoBusy;
+          el.boardAutoCheckinGo.textContent = board.autoBusy ? "📍 위치 확인 중…" : "📍 카드를 눌러 출근 체크하기";
+        }
+        if (el.boardAutoCheckinMsg) {
+          if (board.autoMsg) {
+            el.boardAutoCheckinMsg.hidden = false;
+            el.boardAutoCheckinMsg.className = "board-check-msg board-auto-msg" + (board.autoMsgError ? " is-error" : "");
+            el.boardAutoCheckinMsg.textContent = board.autoMsg;
+          } else if (board.autoBusy) {
+            el.boardAutoCheckinMsg.hidden = false;
+            el.boardAutoCheckinMsg.className = "board-check-msg board-auto-msg";
+            el.boardAutoCheckinMsg.textContent = "📍 위치를 확인하는 중…";
+          } else {
+            el.boardAutoCheckinMsg.hidden = true;
+            el.boardAutoCheckinMsg.textContent = "";
+          }
+        }
+      }
+      function boardAutoCheckinDismiss() {
+        var u = state.user || {};
+        var ymd = board.date || todayStr();
+        var sh = boardAutoCheckinShiftKey(board.autoShift) || boardShiftState().shift;
+        try { localStorage.setItem(boardAutoCheckinKey(ymd, sh, String(u.empId || "")), "1"); } catch (e) { /* ignore */ }
+        board.autoOpen = false;
+        board.autoBusy = false;
+        board.autoMsg = "";
+        board.autoMsgError = false;
+        if (el.boardAutoCheckinModal && !el.boardAutoCheckinModal.hidden) hideOverlay(el.boardAutoCheckinModal);
+      }
+      function maybeShowBoardAutoCheckin() {
+        if (!isMember() || board.autoOpen) return false;
+        if (typeof window !== "undefined" && window.__KIAMOON_TEST__ && window.__KIAMOON_TEST__.autoCheckinOff) return false;
+        var ctx = boardAutoCheckinContext();
+        if (!ctx.loaded) return false;
+        if (!shouldShowAutoCheckinPrompt({ shift: ctx.shift, now: ctx.now, myState: ctx.myState, role: ctx.role, dismissedToday: ctx.dismissedToday })) return false;
+        var key = ctx.ymd + "|" + ctx.shift;
+        if (board.autoShownKey === key) return false;
+        board.autoShownKey = key;
+        board.autoShift = ctx.shift;
+        board.autoOpen = true;
+        board.autoBusy = false;
+        board.autoMsg = "";
+        board.autoMsgError = false;
+        renderBoardAutoCheckin();
+        if (el.boardAutoCheckinModal) showOverlay(el.boardAutoCheckinModal);
+        return true;
+      }
+      function boardAutoCheckinKickoff() {
+        if (!isMember()) return;
+        var ymd = todayStr();
+        if (board.date && board.date !== ymd) return;
+        if (!board.date) board.date = ymd;
+        var run = function () { try { maybeShowBoardAutoCheckin(); } catch (e) { /* ignore */ } };
+        if (board.loadedKey === ymd && board.date === ymd && !board.loading) { run(); return; }
+        if (board.date !== ymd) return;
+        try { loadBoard(false).then(run, run); } catch (e2) { /* ignore */ }
+      }
+      function boardAutoCheckinDo() {
+        if (!isMember() || board.gpsBusy || board.autoBusy) return;
+        if (board.date !== todayStr()) board.date = todayStr();
+        if (typeof navigator === "undefined" || !navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== "function") {
+          board.autoMsg = "이 기기에서는 위치를 확인할 수 없어요.";
+          board.autoMsgError = true;
+          renderBoardAutoCheckin();
+          return;
+        }
+        board.autoBusy = true;
+        board.gpsBusy = true;
+        board.autoMsg = "";
+        board.autoMsgError = false;
+        renderBoardAutoCheckin();
+        try {
+          navigator.geolocation.getCurrentPosition(function (pos) {
+            boardOnPosition(pos);
+          }, function (err) {
+            board.gpsBusy = false;
+            board.autoBusy = false;
+            board.autoMsg = boardGeoErrorText(err);
+            board.autoMsgError = true;
+            renderBoardAutoCheckin();
+          }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+        } catch (e) {
+          board.gpsBusy = false;
+          board.autoBusy = false;
+          board.autoMsg = boardGeoErrorText(null);
+          board.autoMsgError = true;
+          renderBoardAutoCheckin();
+        }
+      }
+
+      /* ---------- 한눈에 부재현황 (오늘 absent 사유별 인원 묶기) ---------- */
+      function boardAbsentSummary(states) {
+        var order = [], counts = {}, i;
+        for (i = 0; i < (states || []).length; i++) {
+          var st = states[i];
+          if (!st || st.state !== "absent") continue;
+          var r = String(st.reason === undefined || st.reason === null ? "" : st.reason).trim() || "부재";
+          if (!Object.prototype.hasOwnProperty.call(counts, r)) { counts[r] = 0; order.push(r); }
+          counts[r] += 1;
+        }
+        var rows = [];
+        for (i = 0; i < order.length; i++) rows.push({ reason: order[i], count: counts[order[i]], idx: i });
+        rows.sort(function (a, b) { return (b.count - a.count) || (a.idx - b.idx); });
+        var out = [];
+        for (i = 0; i < rows.length; i++) out.push({ reason: rows[i].reason, count: rows[i].count });
+        return out;
+      }
+      function renderBoardAbsentStrip(states) {
+        if (!el.boardAbsentStrip) return;
+        el.boardAbsentStrip.hidden = !!board.error;
+        clear(el.boardAbsentStrip);
+        var sum = boardAbsentSummary(states);
+        el.boardAbsentStrip.appendChild(make("span", "board-absent-strip-label", "🟡 부재 현황"));
+        if (!sum.length) {
+          el.boardAbsentStrip.appendChild(make("span", "board-absent-empty", "부재 없음"));
+          return;
+        }
+        for (var i = 0; i < sum.length; i++) {
+          el.boardAbsentStrip.appendChild(make("span", "board-absent-pill", sum[i].reason + " " + sum[i].count));
+        }
+      }
+
+      /* ---------- 출근카드를 뒤집은 뒤: 전체 명찰판 + 부재현황을 한눈에 보여 준다 ---------- */
+      function boardAfterCheckinReveal() {
+        if (!isMember()) return;
+        if (att.view !== "board") {
+          att.view = "board";
+          if (!board.date) board.date = todayStr();
+          syncMainView();
+          try { loadBoard(false); } catch (eLb) { /* ignore */ }
+        }
+        /* 사용자가 직접 3열 크게를 고른 게 아니면 7열 한눈에로 보여 준다 */
+        if (boardReadStoredCols() !== "3") { try { boardApplyCols("7"); } catch (eCol) { /* ignore */ } }
+        try { renderBoard(); } catch (eRb) { /* ignore */ }
+        var frame = null;
+        try { frame = document.getElementById("boardFrame") || document.querySelector(".board-frame"); } catch (eF) { frame = null; }
+        if (frame && typeof frame.scrollIntoView === "function") {
+          try { frame.scrollIntoView({ behavior: "smooth", block: "start" }); }
+          catch (eSc) { try { frame.scrollIntoView(); } catch (eSc2) { /* ignore */ } }
+        }
+        try { maybeShowUrgentNoticePopup(); } catch (eUp) { /* ignore */ }
+      }
+      function scheduleBoardAfterCheckinReveal(delayMs) {
+        if (board.revealTimer) { clearTimeout(board.revealTimer); board.revealTimer = null; }
+        board.revealTimer = setTimeout(function () {
+          board.revealTimer = null;
+          try { boardAfterCheckinReveal(); } catch (eRev) { /* ignore */ }
+        }, typeof delayMs === "number" ? delayMs : 900);
+      }
 
       /* ---------- 날짜 · 근무조 계산 (순수 함수) ---------- */
       function boardYmdParts(ymd) {
@@ -10569,7 +11251,12 @@
       function boardIsAfterShiftStart(checkedAtIso, shift) {
         var p = boardKstParts(checkedAtIso);
         if (!p) return false;
-        return p.minutes > boardShiftStart(shift);
+        var start = boardShiftStart(shift);
+        if (shift === "swing") {
+          /* 2직 야간(15:30~00:10)은 자정을 넘기므로 00:00~00:10 도 근무 시작 뒤(기준후)로 본다 */
+          return p.minutes > start || p.minutes <= BOARD_SHIFT_END.swing;
+        }
+        return p.minutes > start;
       }
       function boardHaversine(lat1, lng1, lat2, lng2) {
         var R = 6371000;
@@ -10832,6 +11519,10 @@
         } finally {
           if (board.date === key) board.loading = false;
           renderBoard();
+          if (board.date === key && key === todayStr()) {
+            try { maybeShowBoardAutoCheckin(); } catch (eAutoShow) { /* ignore */ }
+            try { maybeShowRosterPreLeave(); } catch (ePreShow) { /* ignore */ }
+          }
         }
       }
 
@@ -11091,6 +11782,7 @@
 
       function renderBoard() {
         if (!el.boardView) return;
+        boardApplyCols(board.cols);
         if (el.boardRosterBtn) el.boardRosterBtn.hidden = !isMember();
         if (!board.date) board.date = todayStr();
         var ymd = board.date;
@@ -11112,7 +11804,7 @@
           el.boardShiftBadge.textContent = boardShiftText(sh.shift);
           el.boardShiftBadge.classList.toggle("is-day", sh.shift === "day");
           el.boardShiftBadge.classList.toggle("is-swing", sh.shift === "swing");
-          el.boardShiftBadge.title = isBoardManager() ? "탭해서 주간/오후 예외 전환" : "관리자·근태운영자만 전환할 수 있어요";
+          el.boardShiftBadge.title = isBoardManager() ? "탭해서 주간/야간 예외 전환" : "관리자·근태운영자만 전환할 수 있어요";
         }
         if (el.boardShiftMode) el.boardShiftMode.textContent = sh.manual ? "직접 바꿈" : "자동 계산";
         if (el.boardShiftHint) {
@@ -11147,6 +11839,7 @@
         renderBoardBirthdayBanner();
         renderBoardCheck(states);
         renderBoardAdmin();
+        renderBoardAbsentStrip(states);
 
         var loadingNow = board.loading && board.loadedKey !== ymd;
         if (el.boardGrid) {
@@ -11179,6 +11872,12 @@
       function boardSetCheckMsg(msg, isError) {
         board.checkMsg = msg || "";
         board.checkMsgError = !!isError;
+        if (board.autoBusy || board.autoOpen) {
+          board.autoMsg = msg || "";
+          board.autoMsgError = !!isError;
+          board.autoBusy = false;
+          renderBoardAutoCheckin();
+        }
         renderBoard();
       }
       function boardGeoErrorText(err) {
@@ -11264,15 +11963,34 @@
             } catch (eFlip) { /* ignore */ }
           }, 900);
           toast("🟢 출근 체크 완료 · " + (kp ? kp.hhmm : ""));
+          if (board.autoBusy || board.autoOpen) {
+            board.autoBusy = false;
+            board.autoOpen = false;
+            board.autoMsg = "";
+            board.autoMsgError = false;
+            if (el.boardAutoCheckinModal && !el.boardAutoCheckinModal.hidden) hideOverlay(el.boardAutoCheckinModal);
+            if (att.view !== "board") {
+              att.view = "board";
+              if (!board.date) board.date = todayStr();
+              syncMainView();
+            }
+          }
           scheduleBoardGreeting({
             emp_no: flipEmp,
             name: state.user.name || "",
             timeText: kp ? kp.hhmm : "",
             distance_m: (savedRow && savedRow.distance_m !== null && savedRow.distance_m !== undefined && isFinite(savedRow.distance_m)) ? savedRow.distance_m : distance
           });
+          if (boardGreetingOptOut()) scheduleBoardAfterCheckinReveal(900);
         } catch (err) {
           board.checkMsg = "출근 체크를 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요. " + attErrorText(err, "");
           board.checkMsgError = true;
+          if (board.autoBusy || board.autoOpen) {
+            board.autoBusy = false;
+            board.autoMsg = board.checkMsg;
+            board.autoMsgError = true;
+            renderBoardAutoCheckin();
+          }
         } finally {
           board.gpsBusy = false;
           renderBoard();
@@ -12117,6 +12835,7 @@
       function closeBoardGreeting() {
         if (el.boardGreetingModal && !el.boardGreetingModal.hidden) hideOverlay(el.boardGreetingModal);
         board.greetingOpen = false;
+        try { boardAfterCheckinReveal(); } catch (eRev) { /* ignore */ }
       }
       function showBoardGreeting(info) {
         if (!el.boardGreetingModal || !info) return;
@@ -12716,9 +13435,14 @@
 
       /* ============================================================
          👥 인원현황판 (정회원 전용)
-         - 주간(day):   15:00 이하 → 당일, 15:00 이후 → 다음날
-         - 오후(swing): 23:40 이하 → 당일, 23:40 이후 → 다음날
+         - 퇴근 1시간 전에 다음 날 인원현황판으로 자동 전환한다.
+             · 1직 주간(day, 06:50~15:30):   cutoff 14:30 (870분) — 14:30 이하 → 당일, 14:30 이후 → 다음날
+             · 2직 야간(swing, 15:30~00:10): cutoff 23:10 (1390분) — 23:10 이하 → 당일, 23:10 이후 → 다음날
+         - 그 1시간 창(주간 14:30~15:30 · 야간 23:10~00:10)에 인원현황판을 열거나 앱을 열면
+           '내일 인원현황판 보기 / 오늘 그대로 보기' 안내 팝업을 근무조·사번별 한 번 띄운다.
          ============================================================ */
+      var ROSTER_PRELEAVE_LEAD = 60;                      /* 퇴근(근무 종료) 1시간 전부터 다음 날 전환 안내 */
+      var ROSTER_CUTOFF = { day: 870, swing: 1390 };      /* 자동 다음 날 전환 시각(분): 주간 14:30 = 870, 야간 23:10 = 1390 */
       var roster = {
         open: false,
         rule: null,
@@ -12732,7 +13456,8 @@
         members: [],
         daily: [],
         sched: [],
-        loadedKey: ""
+        loadedKey: "",
+        preLeaveNowMinutes: null   /* 시험용: 지금 시각(분)을 강제로 지정 */
       };
 
       function getRosterTargetDate(nowDate, shiftType) {
@@ -12743,12 +13468,14 @@
         var ymd = kst.getUTCFullYear() + "-" + pad2(kst.getUTCMonth() + 1) + "-" + pad2(kst.getUTCDate());
         var minutes = kst.getUTCHours() * 60 + kst.getUTCMinutes();
         var shift = shiftType === "swing" ? "swing" : "day";
-        var cutoff = shift === "swing" ? (23 * 60 + 40) : (15 * 60);
+        var today = ymd;
+        var tomorrow = boardAddDays(ymd, 1);
+        var cutoff = shift === "swing" ? ROSTER_CUTOFF.swing : ROSTER_CUTOFF.day;
         var isNext = minutes > cutoff;
         return {
-          ymd: isNext ? boardAddDays(ymd, 1) : ymd,
-          today: ymd,
-          tomorrow: boardAddDays(ymd, 1),
+          ymd: isNext ? tomorrow : today,
+          today: today,
+          tomorrow: tomorrow,
           isNext: isNext,
           shift: shift,
           cutoffMinutes: cutoff,
@@ -12756,13 +13483,134 @@
           nowText: pad2(kst.getUTCHours()) + ":" + pad2(kst.getUTCMinutes())
         };
       }
-      function rosterShiftName(shift) { return shift === "swing" ? "오후" : "주간"; }
-      function rosterCutoffText(shift) { return shift === "swing" ? "23:40" : "15:00"; }
+      function rosterShiftName(shift) { return shift === "swing" ? "야간" : "주간"; }
+      function rosterCutoffText(shift) { return shift === "swing" ? "23:10" : "14:30"; }
       function rosterRuleBadgeText(t) {
         var x = t || { shift: "day", isNext: false, nowText: "" };
         return "⏰ " + rosterShiftName(x.shift) + " " + rosterCutoffText(x.shift) +
           (x.isNext ? " 이후 · 다음날 자동 표시" : " 전 · 당일 자동 표시") +
           (x.nowText ? " · 지금 " + x.nowText : "");
+      }
+
+      /* ---------- ⏰ 퇴근 1시간 전 — 내일 인원현황판 미리 보기 안내 ---------- */
+      var rosterPreLeave = { open: false, info: null };
+      function rosterPreLeaveOff() {
+        return !!(typeof window !== "undefined" && window.__KIAMOON_TEST__ && window.__KIAMOON_TEST__.rosterPreLeaveOff);
+      }
+      function rosterPreLeaveKey(ymd, shift, empNo) {
+        return "kiamoon_roster_preleave_" + String(ymd || "") + "_" + String(shift || "day") + "_" + String(empNo || "");
+      }
+      function rosterPreLeaveDismissed(ymd, shift, empNo) {
+        try { return localStorage.getItem(rosterPreLeaveKey(ymd, shift, empNo)) === "1"; } catch (e) { return false; }
+      }
+      function rosterPreLeaveMarkDismissed(ymd, shift, empNo) {
+        try { localStorage.setItem(rosterPreLeaveKey(ymd, shift, empNo), "1"); } catch (e) { /* ignore */ }
+      }
+      function buildRosterPreLeaveInfo(ymd, minutes, shiftType) {
+        var shift = shiftType === "swing" ? "swing" : "day";
+        var inWindow, workYmd, windowText;
+        if (shift === "swing") {
+          /* 2직 야간 15:30~00:10 → 퇴근 1시간 전 창은 23:10~00:10 (자정 넘김) */
+          inWindow = minutes >= ROSTER_CUTOFF.swing || minutes <= BOARD_SHIFT_END.swing;
+          workYmd = (minutes <= BOARD_SHIFT_END.swing) ? boardAddDays(ymd, -1) : ymd;
+          windowText = "야간 23:10~00:10";
+        } else {
+          /* 1직 주간 06:50~15:30 → 퇴근 1시간 전 창은 14:30~15:30 */
+          inWindow = minutes >= ROSTER_CUTOFF.day && minutes <= BOARD_SHIFT_END.day;
+          workYmd = ymd;
+          windowText = "주간 14:30~15:30";
+        }
+        return {
+          inWindow: inWindow,
+          shift: shift,
+          workYmd: workYmd,
+          nextYmd: boardAddDays(workYmd, 1),
+          today: ymd,
+          minutes: minutes,
+          nowText: boardMinutesText(minutes),
+          windowText: windowText
+        };
+      }
+      /* 지금이 '퇴근 1시간 전' 창(주간 14:30~15:30 · 야간 23:10~00:10)인지 알려 주는 순수 함수 */
+      function getRosterPreLeaveInfo(nowDate, shiftType) {
+        var d = (nowDate instanceof Date) ? nowDate : new Date(nowDate);
+        var ms = d.getTime();
+        if (isNaN(ms)) ms = Date.now();
+        var kst = new Date(ms + 9 * 3600000);
+        var ymd = kst.getUTCFullYear() + "-" + pad2(kst.getUTCMonth() + 1) + "-" + pad2(kst.getUTCDate());
+        var minutes = kst.getUTCHours() * 60 + kst.getUTCMinutes();
+        return buildRosterPreLeaveInfo(ymd, minutes, shiftType);
+      }
+      function rosterPreLeaveNowInfo() {
+        var setting = (state.settings && state.settings.today_shift) || "";
+        var ymd = todayStr();
+        var overrideMin = (typeof roster.preLeaveNowMinutes === "number" && isFinite(roster.preLeaveNowMinutes)) ? roster.preLeaveNowMinutes : null;
+        var p = boardKstParts(new Date().toISOString());
+        var minutes = overrideMin !== null ? overrideMin : (p ? p.minutes : NaN);
+        if (!isFinite(minutes)) return null;
+        /* 야간 근무가 자정을 넘긴 00:00~00:10 은 전날 날짜의 근무조를 따른다 */
+        var shiftYmd = (minutes <= BOARD_SHIFT_END.swing) ? boardAddDays(ymd, -1) : ymd;
+        var shift = boardShiftForDate(shiftYmd, setting);
+        return buildRosterPreLeaveInfo(ymd, minutes, shift);
+      }
+      function renderRosterPreLeavePrompt(info) {
+        info = info || rosterPreLeave.info || rosterPreLeaveNowInfo();
+        if (!info) return;
+        var u = state.user || {};
+        var pNext = boardYmdParts(info.nextYmd);
+        var pWork = boardYmdParts(info.workYmd);
+        var nextTxt = pNext ? (pNext.m + "월 " + pNext.d + "일") : info.nextYmd;
+        var workTxt = pWork ? (pWork.m + "월 " + pWork.d + "일") : info.workYmd;
+        if (el.rosterPreLeaveLead) {
+          el.rosterPreLeaveLead.textContent = (u.name ? u.name + " 님, " : "") +
+            "오늘 퇴근이 1시간 남았어요! 내일(" + nextTxt + ") 인원현황판을 미리 볼까요?";
+        }
+        if (el.rosterPreLeaveWindow) {
+          el.rosterPreLeaveWindow.textContent = "⏰ " + (info.shift === "swing" ? "2직 야간" : "1직 주간") +
+            " · 퇴근 1시간 전 " + info.windowText.replace(/^(주간|야간) /, "") + " · 지금 " + info.nowText;
+        }
+        if (el.rosterPreLeaveDate) {
+          el.rosterPreLeaveDate.textContent = "‘내일 인원현황판 보기’ → " + nextTxt + " 인원현황판이 바로 열려요. " +
+            "‘오늘 그대로 보기’ → 오늘(" + workTxt + ") 인원현황판을 보여 드려요.";
+        }
+      }
+      function showRosterPreLeavePrompt(info) {
+        if (!el.rosterPreLeaveModal) return false;
+        rosterPreLeave.info = info || rosterPreLeaveNowInfo();
+        rosterPreLeave.open = true;
+        renderRosterPreLeavePrompt(rosterPreLeave.info);
+        showOverlay(el.rosterPreLeaveModal);
+        return true;
+      }
+      function rosterPreLeaveDismissOnly() {
+        var info = rosterPreLeave.info || rosterPreLeaveNowInfo();
+        if (info) rosterPreLeaveMarkDismissed(info.workYmd, info.shift, String((state.user || {}).empId || ""));
+        if (el.rosterPreLeaveModal && !el.rosterPreLeaveModal.hidden) hideOverlay(el.rosterPreLeaveModal);
+        rosterPreLeave.open = false;
+      }
+      function closeRosterPreLeavePrompt() { rosterPreLeaveDismissOnly(); }
+      function rosterPreLeaveChoose(which) {
+        var info = rosterPreLeave.info || rosterPreLeaveNowInfo();
+        rosterPreLeaveDismissOnly();
+        if (!info) return;
+        if (which === "next") openRosterBoard("next", info.nextYmd);
+        else openRosterBoard("today", info.workYmd);
+      }
+      function maybeShowRosterPreLeave() {
+        if (!isMember()) return false;
+        if (rosterPreLeaveOff()) return false;
+        if (rosterPreLeave.open) return false;
+        if (anyOverlayOpen()) return false;
+        var info = rosterPreLeaveNowInfo();
+        if (!info || !info.inWindow) return false;
+        var emp = String((state.user || {}).empId || "");
+        if (rosterPreLeaveDismissed(info.workYmd, info.shift, emp)) return false;
+        return showRosterPreLeavePrompt(info);
+      }
+      function rosterPreLeaveKickoff() {
+        if (!isMember()) return;
+        if (rosterPreLeaveOff()) return;
+        setTimeout(function () { try { maybeShowRosterPreLeave(); } catch (e) { /* ignore */ } }, 900);
       }
       function rosterGroupAbsences(states) {
         var map = {}, order = [];
@@ -12788,15 +13636,29 @@
         var sh = boardShiftForDate(today, shiftVal);
         return getRosterTargetDate(new Date(), sh);
       }
-      function openRosterBoard() {
+      function openRosterBoard(preferMode, preferYmd) {
         if (!isMember()) { toast("정회원만 인원현황판을 볼 수 있어요."); return; }
+        var mode = (preferMode === "today" || preferMode === "next") ? preferMode : "";
+        if (!mode) {
+          try {
+            var info = rosterPreLeaveNowInfo();
+            var emp = String((state.user || {}).empId || "");
+            if (info && info.inWindow && !rosterPreLeaveOff() && !rosterPreLeaveDismissed(info.workYmd, info.shift, emp)) {
+              showRosterPreLeavePrompt(info);
+              return;
+            }
+          } catch (ePre) { /* ignore */ }
+        }
+        rosterOpen(mode, preferYmd);
+      }
+      function rosterOpen(preferMode, preferYmd) {
         var t = rosterRuleNow();
         roster.rule = t;
         roster.todayYmd = t.today;
         roster.tomorrowYmd = t.tomorrow;
         roster.autoYmd = t.ymd;
-        roster.mode = "auto";
-        roster.selected = t.ymd;
+        roster.mode = (preferMode === "today" || preferMode === "next") ? preferMode : "auto";
+        roster.selected = preferYmd || (roster.mode === "next" ? t.tomorrow : (roster.mode === "today" ? t.today : t.ymd));
         roster.loadedKey = "";
         roster.error = null;
         roster.loading = true;
@@ -12886,7 +13748,7 @@
             var names = ["일", "월", "화", "수", "목", "금", "토"];
             wd = " (" + names[new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay()] + ")";
           }
-          var tagTxt = (ymd === t.ymd) ? "자동 선택된 날짜" : (roster.mode === "today" ? "당일 선택" : "다음날 선택");
+          var tagTxt = roster.mode === "today" ? "당일 선택" : (roster.mode === "next" ? "다음날 선택" : "자동 선택된 날짜");
           el.rosterDateLine.textContent = (p ? (p.y + "년 " + p.m + "월 " + p.d + "일" + wd) : ymd) + " · " + tagTxt + " · " + rosterShiftName(sh) + " 근무조";
         }
         if (el.rosterTabToday) {
@@ -13045,6 +13907,12 @@
           })(chips[i]);
         }
 
+        /* 출근판 뒤 긴급 공지 카드 */
+        if (el.urgentPopupClose) el.urgentPopupClose.addEventListener("click", function () { dismissUrgentNoticePopup(); });
+        if (el.urgentPopupDismiss) el.urgentPopupDismiss.addEventListener("click", function () { dismissUrgentNoticePopup(); });
+        if (el.urgentPopupAck) el.urgentPopupAck.addEventListener("click", onUrgentPopupAck);
+        if (el.urgentNoticePopup) el.urgentNoticePopup.addEventListener("click", function (e) { if (e.target === el.urgentNoticePopup) dismissUrgentNoticePopup(); });
+
         /* 긴급 팝업 */
         el.urgentX.addEventListener("click", closeUrgentModal);
         el.urgentCloseBtn.addEventListener("click", closeUrgentModal);
@@ -13155,6 +14023,7 @@
         el.inputTitle.addEventListener("input", syncQuickTitleChips);
         el.inputDate.addEventListener("input", updateSummaryPreview);
         el.inputDate.addEventListener("change", updateSummaryPreview);
+        if (el.inputUrgent) el.inputUrgent.addEventListener("change", syncUrgentUntilField);
         el.inputTime.addEventListener("input", updateSummaryPreview);
         el.inputTime.addEventListener("change", updateSummaryPreview);
         el.inputPlace.addEventListener("input", updateSummaryPreview);
@@ -13258,6 +14127,8 @@
         if (el.boardNextDate) el.boardNextDate.addEventListener("click", function () { boardShiftDate(1); });
         if (el.boardTodayBtn) el.boardTodayBtn.addEventListener("click", boardGoToday);
         if (el.boardShiftBadge) el.boardShiftBadge.addEventListener("click", function () { boardToggleShift(); });
+        if (el.boardCols7Btn) el.boardCols7Btn.addEventListener("click", function () { boardSetCols("7"); });
+        if (el.boardCols3Btn) el.boardCols3Btn.addEventListener("click", function () { boardSetCols("3"); });
         if (el.boardCheckBtn) el.boardCheckBtn.addEventListener("click", boardCheckIn);
         if (el.boardSeedBtn) el.boardSeedBtn.addEventListener("click", function () { boardSeedFromSchedules(); });
         if (el.boardAllOffBtn) el.boardAllOffBtn.addEventListener("click", function () { boardAllOff(); });
@@ -13313,6 +14184,10 @@
         if (el.boardGreetingClose) el.boardGreetingClose.addEventListener("click", closeBoardGreeting);
         if (el.boardGreetingNever) el.boardGreetingNever.addEventListener("click", onBoardGreetingNever);
         if (el.boardGreetingModal) el.boardGreetingModal.addEventListener("click", function (e) { if (e.target === el.boardGreetingModal) closeBoardGreeting(); });
+        if (el.boardAutoCheckinClose) el.boardAutoCheckinClose.addEventListener("click", boardAutoCheckinDismiss);
+        if (el.boardAutoCheckinLater) el.boardAutoCheckinLater.addEventListener("click", boardAutoCheckinDismiss);
+        if (el.boardAutoCheckinGo) el.boardAutoCheckinGo.addEventListener("click", boardAutoCheckinDo);
+        if (el.boardAutoCheckinModal) el.boardAutoCheckinModal.addEventListener("click", function (e) { if (e.target === el.boardAutoCheckinModal) boardAutoCheckinDismiss(); });
         if (el.boardGreetingSettingsBtn) el.boardGreetingSettingsBtn.addEventListener("click", openBoardGreetingsModal);
         if (el.boardGreetingsClose) el.boardGreetingsClose.addEventListener("click", closeBoardGreetingsModal);
         if (el.boardGreetingsCancel) el.boardGreetingsCancel.addEventListener("click", closeBoardGreetingsModal);
@@ -13339,6 +14214,10 @@
         if (el.rosterModal) el.rosterModal.addEventListener("click", function (e) { if (e.target === el.rosterModal) closeRosterBoard(); });
         if (el.rosterTabToday) el.rosterTabToday.addEventListener("click", function () { rosterPickDay("today"); });
         if (el.rosterTabNext) el.rosterTabNext.addEventListener("click", function () { rosterPickDay("next"); });
+        if (el.rosterPreLeaveClose) el.rosterPreLeaveClose.addEventListener("click", closeRosterPreLeavePrompt);
+        if (el.rosterPreLeaveToday) el.rosterPreLeaveToday.addEventListener("click", function () { rosterPreLeaveChoose("today"); });
+        if (el.rosterPreLeaveNext) el.rosterPreLeaveNext.addEventListener("click", function () { rosterPreLeaveChoose("next"); });
+        if (el.rosterPreLeaveModal) el.rosterPreLeaveModal.addEventListener("click", function (e) { if (e.target === el.rosterPreLeaveModal) closeRosterPreLeavePrompt(); });
 
         /* 🎨 카드 색상 설정 (관리자 · 근태운영자) */
         if (el.boardColorBtn) el.boardColorBtn.addEventListener("click", openBoardColorModal);
@@ -13396,10 +14275,13 @@
         if (el.attEntryModal && !el.attEntryModal.hidden) { closeAttEntryModal(); return; }
         if (el.attShareModal && !el.attShareModal.hidden) { closeAttShareModal(); return; }
         if (el.attSavePromptModal && !el.attSavePromptModal.hidden) { closeAttSavePrompt(); return; }
+        if (el.urgentNoticePopup && !el.urgentNoticePopup.hidden) { dismissUrgentNoticePopup(); return; }
+        if (el.boardAutoCheckinModal && !el.boardAutoCheckinModal.hidden) { boardAutoCheckinDismiss(); return; }
         if (el.boardGreetingModal && !el.boardGreetingModal.hidden) { closeBoardGreeting(); return; }
         if (el.boardGreetingsModal && !el.boardGreetingsModal.hidden) { closeBoardGreetingsModal(); return; }
         if (el.noticeAckModal && !el.noticeAckModal.hidden) { closeNoticeAckModal(); return; }
         if (el.boardBannerModal && !el.boardBannerModal.hidden) { closeBoardBannerModal(); return; }
+        if (el.rosterPreLeaveModal && !el.rosterPreLeaveModal.hidden) { closeRosterPreLeavePrompt(); return; }
         if (el.rosterModal && !el.rosterModal.hidden) { closeRosterBoard(); return; }
         if (el.boardOrderModal && !el.boardOrderModal.hidden) { closeBoardOrderModal(); return; }
         if (el.boardColorModal && !el.boardColorModal.hidden) { closeBoardColorModal(); return; }
@@ -13440,7 +14322,8 @@
           "familyEventModal", "familyEventForm", "familyEventClose", "familyEventError",
           "familyEventApply", "familyEventCancel", "feType", "fePerson", "fePersonLabel",
           "feRelation", "feRelationLabel", "feNote",
-          "inputDate", "inputTime", "inputPlace", "summaryPreview", "inputBody", "inputUrgent",
+          "inputDate", "inputTime", "inputPlace", "summaryPreview", "inputBody", "inputUrgent", "urgentUntilField", "inputUrgentUntil",
+          "urgentNoticePopup", "urgentPopupClose", "urgentPopupTitle", "urgentPopupMeta", "urgentPopupBody", "urgentPopupDismiss", "urgentPopupAck",
           "inputPhoto", "photoPickLabel", "photoPickText", "photoCountText", "photoPreview",
           "editPhotoNote", "composeError", "composeSubmit", "composeCancel",
           "deleteModal", "deleteTarget", "deleteClose", "deleteCancel", "deleteConfirm",
@@ -13477,9 +14360,14 @@
           "boardCheckCard", "boardCheckBtn", "boardCheckStatus", "boardCheckGuide", "boardCheckMsg", "boardConnBanner",
           "boardAdminLockedNote", "boardAdminUnlockBtn", "boardAdminBar", "boardAdminRoleNote", "boardSeedBtn", "boardAllOffBtn", "boardGeoBtn", "boardAdminTip", "boardAdminMsg",
           "boardGeoPanel", "boardGeoNow", "boardGeoRadiusNow", "boardGeoGpsBtn", "boardRadiusSelect", "boardRadiusInput", "boardRadiusSave", "boardGeoMsg", "boardGeoClose",
+          "boardAutoCheckinModal", "boardAutoCheckinTitle", "boardAutoCheckinClose", "boardAutoCheckinWho", "boardAutoCheckinWindow",
+          "boardAutoCheckinCard", "boardAutoCheckinGo", "boardAutoCheckinMsg", "boardAutoCheckinLater",
+          "boardAbsentStrip", "boardFrame",
+          "boardColsToggle", "boardCols7Btn", "boardCols3Btn",
           "boardRosterInfo", "boardGrid", "boardExtraWrap", "boardExtraGrid", "boardExtraCount", "boardEditModal", "boardEditTitle", "boardEditWho", "boardEditNow", "boardEditPresent", "boardEditOff", "boardEditNone",
           "boardEditBaseList", "boardCustomWrap", "boardReasonChips", "boardReasonInput", "boardEditError", "boardEditCancel", "boardEditSave", "boardEditClose",
           "boardRosterBtn", "rosterModal", "rosterClose", "rosterCloseBtn", "rosterRefreshBtn", "rosterRuleBadge", "rosterDateLine", "rosterTabToday", "rosterTabNext", "rosterStats", "rosterPlanBox", "rosterPlanText", "rosterAbsentList", "rosterMsg", "rosterError",
+          "rosterPreLeaveModal", "rosterPreLeaveClose", "rosterPreLeaveLead", "rosterPreLeaveWindow", "rosterPreLeaveDate", "rosterPreLeaveToday", "rosterPreLeaveNext",
           "boardColorBtn", "boardColorModal", "boardColorClose", "boardColorSave", "boardColorReset", "boardColorPresent", "boardColorUnchecked", "boardColorAbsent", "boardColorOff", "boardColorPresentHex", "boardColorUncheckedHex", "boardColorAbsentHex", "boardColorOffHex", "boardColorPresets", "boardColorPreview", "boardColorMsg",
           "boardOrderBtn", "boardOrderModal", "boardOrderClose", "boardOrderCancel", "boardOrderSave", "boardOrderReset", "boardOrderSummary", "boardOrderList", "boardOrderMsg",
           "boardCheckTools", "boardMyPhotoBtn", "boardGreetingResetBtn", "boardPhotoInput",
@@ -13508,6 +14396,7 @@
       function init() {
         cacheEls();
         applyTheme(currentTheme());
+        try { boardApplyCols(); } catch (eCols) { /* ignore */ }
         try { boardApplyStoredColors(); } catch (e) { /* ignore */ }
         try { boardApplyStoredOrder(); } catch (eOrder) { /* ignore */ }
         try { boardApplyStoredPhotos(); } catch (ePhotos) { /* ignore */ }
@@ -14175,6 +15064,33 @@
             buildAttendanceSheet2Xml: buildAttendanceSheet2Xml,
             syncAttendanceAdmin: syncAttendanceAdmin,
             board: board,
+            boardSetCols: boardSetCols,
+            boardApplyCols: boardApplyCols,
+            boardReadStoredCols: boardReadStoredCols,
+            boardColsNormalize: boardColsNormalize,
+            boardColsDefault: BOARD_COLS_DEFAULT,
+            shouldShowAutoCheckinPrompt: shouldShowAutoCheckinPrompt,
+            boardAutoCheckinWindow: boardAutoCheckinWindow,
+            boardAutoCheckinShiftKey: boardAutoCheckinShiftKey,
+            boardAutoCheckinKey: boardAutoCheckinKey,
+            boardAutoCheckinDismissed: boardAutoCheckinDismissed,
+            boardAutoCheckinDismiss: boardAutoCheckinDismiss,
+            boardAutoCheckinDo: boardAutoCheckinDo,
+            maybeShowBoardAutoCheckin: maybeShowBoardAutoCheckin,
+            boardAutoCheckinKickoff: boardAutoCheckinKickoff,
+            boardAutoCheckinMinutes: BOARD_AUTO_CHECKIN_MINUTES,
+            boardAbsentSummary: boardAbsentSummary,
+            boardAfterCheckinReveal: boardAfterCheckinReveal,
+            sanitizeUrgentMeta: sanitizeUrgentMeta,
+            applyUrgentMetaFromSettings: applyUrgentMetaFromSettings,
+            saveUrgentMetaForNotice: saveUrgentMetaForNotice,
+            isUrgentActive: isUrgentActive,
+            isNoticeUrgentActive: isNoticeUrgentActive,
+            noticeDisplayCategory: noticeDisplayCategory,
+            maybeShowUrgentNoticePopup: maybeShowUrgentNoticePopup,
+            dismissUrgentNoticePopup: dismissUrgentNoticePopup,
+            urgentPopupDismissedToday: urgentPopupDismissedToday,
+            urgentMetaSettingKey: URGENT_META_SETTING_KEY,
             boardColorDefaults: BOARD_COLOR_DEFAULTS,
             boardColorPresets: BOARD_COLOR_PRESETS,
             boardHexValid: boardHexValid,
@@ -14194,6 +15110,17 @@
             rosterGroupAbsences: rosterGroupAbsences,
             rosterRuleBadgeText: rosterRuleBadgeText,
             rosterRuleNow: rosterRuleNow,
+            rosterShiftName: rosterShiftName,
+            rosterCutoffText: rosterCutoffText,
+            getRosterPreLeaveInfo: getRosterPreLeaveInfo,
+            rosterPreLeaveKey: rosterPreLeaveKey,
+            rosterPreLeaveDismissed: rosterPreLeaveDismissed,
+            rosterPreLeaveMarkDismissed: rosterPreLeaveMarkDismissed,
+            maybeShowRosterPreLeave: maybeShowRosterPreLeave,
+            showRosterPreLeavePrompt: showRosterPreLeavePrompt,
+            rosterPreLeaveChoose: rosterPreLeaveChoose,
+            rosterPreLeaveDismissOnly: rosterPreLeaveDismissOnly,
+            rosterPreLeave: rosterPreLeave,
             enterBoardView: enterBoardView,
             loadBoard: loadBoard,
             boardShiftDate: boardShiftDate,
