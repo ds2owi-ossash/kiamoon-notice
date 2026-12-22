@@ -2175,6 +2175,7 @@
     .att-lock-card p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
     .att-basis-note { margin: 4px 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
     .att-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .att-export-hint { margin: 2px 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
     .att-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 6px 0 4px; }
     .att-stat { padding: 8px 6px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); text-align: center; }
     .att-stat-num { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
@@ -2246,7 +2247,30 @@
     #attEntryModal .modal-head .icon-btn { width: 32px; height: 32px; font-size: 13px; }
     #attEntryModal .modal-title { font-size: 16px; }
     #attEntryModal .modal-body { padding: 2px 12px 8px; }
-    #attEntryModal .att-entry-date { margin: 0 0 5px; font-size: 13px; }
+    #attEntryModal .att-entry-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 0 0 5px; }
+    #attEntryModal .att-entry-head .att-entry-date { margin: 0; flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.3; }
+    #attEntryModal .att-multi-toggle { flex: none; display: inline-flex; align-items: center; gap: 3px; min-height: 26px; padding: 2px 8px; border-radius: 999px; border: 1.3px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; line-height: 1.15; }
+    #attEntryModal .att-multi-toggle.active { background: var(--accent); color: var(--accent-fg); }
+    .att-mini-cal { margin: 2px 0 6px; padding: 6px 7px 5px; border: 1px solid var(--border); border-radius: 12px; background: var(--field-bg); }
+    .att-mini-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+    .att-mini-title { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+    .att-mini-nav { width: 28px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; padding: 0; }
+    .att-mini-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-bottom: 2px; text-align: center; font-size: 9.5px; font-weight: 750; color: var(--faint); }
+    .att-mini-weekdays .sun { color: #D92D20; }
+    .att-mini-weekdays .sat { color: #2457D6; }
+    .att-mini-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+    .att-mini-cell { height: 27px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 9px; border: 1.2px solid transparent; background: transparent; color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .att-mini-cell.is-sun { color: #D92D20; }
+    .att-mini-cell.is-sat { color: #2457D6; }
+    .att-mini-cell.is-today { border-color: var(--accent); }
+    .att-mini-cell.is-selected { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 800; box-shadow: 0 0 0 2px var(--accent-ring); }
+    .att-mini-cell.is-selected.is-sun, .att-mini-cell.is-selected.is-sat { color: var(--accent-fg); }
+    .att-mini-cell:active { transform: scale(0.94); }
+    .att-mini-cell.att-mini-empty { pointer-events: none; }
+    .att-mini-summary { display: flex; align-items: center; gap: 5px; margin-top: 5px; padding-top: 4px; border-top: 1px dashed var(--border); font-size: 10.5px; }
+    .att-mini-count { flex: none; padding: 2px 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 800; white-space: nowrap; }
+    .att-mini-dates { flex: 1 1 auto; min-width: 0; color: var(--muted); font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+    .att-mini-clear { flex: none; border: 0; background: transparent; color: #B42318; font-size: 10.5px; font-weight: 800; text-decoration: underline; cursor: pointer; padding: 2px 3px; }
     #attEntryModal .att-type-block { margin-bottom: 5px; }
     #attEntryModal .att-type-block-label { margin: 0 0 3px; font-size: 10.5px; }
     #attEntryModal .att-type-chips { gap: 4px; margin-bottom: 0; }
@@ -2390,6 +2414,7 @@
     .board-lock-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 9px 11px; border: 1px dashed var(--border-strong); border-radius: 12px; background: var(--field-bg); font-size: 12.5px; font-weight: 650; color: var(--muted); }
     .board-admin-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .board-admin-role { display: inline-block; padding: 3px 8px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 800; }
+    .board-admin-role.is-clickable { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 2px; }
     .board-admin-bar .btn { min-height: 36px; border-radius: 10px; font-size: 12.5px; }
     .board-admin-msg { margin: 0; }
     .board-geo-panel { display: flex; flex-direction: column; gap: 8px; }
@@ -3819,7 +3844,7 @@
                 <button id="attAdminPrev" class="icon-btn" type="button" aria-label="이전 달">‹</button>
                 <div class="att-cal-title-wrap">
                   <h2 id="attAdminTitle" class="att-cal-title">전체 출근율</h2>
-                  <p id="attAdminSub" class="att-cal-sub">매월 28일 기준 · 다음 달 예정 출근율 미리 파악</p>
+                  <p id="attAdminSub" class="att-cal-sub">매월 1~27일은 당월 · 28일~말일은 다음 달 엑셀이 기본이에요</p>
                 </div>
                 <button id="attAdminNext" class="icon-btn" type="button" aria-label="다음 달">›</button>
               </div>
@@ -3827,10 +3852,12 @@
                 <button id="attAdminThisMonth" class="att-mini-btn" type="button">이번 달</button>
                 <button id="attAdminNextMonth" class="att-mini-btn" type="button">다음 달</button>
               </div>
-              <p class="att-basis-note">📌 매월 28일 기준 다음 달 사전휴가·부재를 미리 파악해요 · 부재율 = 총 부재 연인원 ÷ (총원 × 평일수) × 100 · 평일수 = 월~금요일 수 · 출근율 = 100 − 부재율 · 특근은 부재에서 제외</p>
+              <p class="att-basis-note">📌 매월 1~27일은 당월 수정 내용을 반영하고, 28일~말일은 다음 달 사전휴가·부재를 미리 파악해요 · 부재율 = 총 부재 연인원 ÷ (총원 × 평일수) × 100 · 평일수 = 월~금요일 수 · 출근율 = 100 − 부재율 · 특근은 부재에서 제외</p>
               <div class="att-admin-actions">
-                <button id="attExcelBtn" class="btn primary" type="button">📥 엑셀(.xlsx) 다운로드</button>
+                <button id="attExcelBtn" class="btn primary" type="button">📥 사전년차 일괄표 엑셀 다운로드</button>
+                <button id="attExcelShareBtn" class="btn" type="button">📤 공유하기</button>
               </div>
+              <p id="attExportHint" class="att-export-hint">매월 1~27일은 당월, 28일~말일은 다음 달이 기본으로 선택돼요.</p>
               <div id="attAdminMsg" class="att-msg" hidden></div>
               <div id="attConnBannerAdmin" class="banner banner-warn" hidden role="status"></div>
               <div id="attAdminStats" class="att-stats"></div>
@@ -4472,7 +4499,10 @@
         <button id="attEntryClose" class="icon-btn" type="button" aria-label="닫기">✕</button>
       </div>
       <div class="modal-body">
-        <p id="attEntryDateText" class="att-entry-date"></p>
+        <div class="att-entry-head">
+          <p id="attEntryDateText" class="att-entry-date"></p>
+          <button id="attCalToggle" class="att-multi-toggle" type="button" aria-expanded="false" aria-controls="attMiniCal">📅 여러 날짜 선택</button>
+        </div>
         <div class="att-type-block">
           <p class="att-type-block-label">자주 쓰는 항목 · 메뉴에서 탭해서 선택</p>
           <div id="attTypeQuickChips" class="att-type-chips" role="group" aria-label="자주 쓰는 항목"></div>
@@ -4480,6 +4510,22 @@
         <div class="att-type-block">
           <p class="att-type-block-label">전체 분류</p>
           <div id="attTypeGroupChips" class="att-type-groups"></div>
+        </div>
+        <div id="attMiniCal" class="att-mini-cal" hidden>
+          <div class="att-mini-head">
+            <button id="attMiniPrev" class="att-mini-nav" type="button" aria-label="이전 달">‹</button>
+            <span id="attMiniTitle" class="att-mini-title" aria-live="polite">여러 날짜 선택</span>
+            <button id="attMiniNext" class="att-mini-nav" type="button" aria-label="다음 달">›</button>
+          </div>
+          <div class="att-mini-weekdays" aria-hidden="true">
+            <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+          </div>
+          <div id="attMiniGrid" class="att-mini-grid" role="grid" aria-label="여러 날짜 선택 달력"></div>
+          <div class="att-mini-summary">
+            <span id="attMiniCount" class="att-mini-count" role="status">선택된 날짜 1일</span>
+            <span id="attMiniDates" class="att-mini-dates"></span>
+            <button id="attMiniClear" class="att-mini-clear" type="button">초기화</button>
+          </div>
         </div>
         <div id="attCustomWrap" class="field" hidden>
           <label class="field-label" for="attCustomInput">✏️ 직접입력 — 항목명</label>
@@ -5010,6 +5056,9 @@
         loading: false,
         error: null,
         modalDate: "",
+        modalDates: [],          /* 여러 날짜 선택 시 고른 날짜들 (YYYY-MM-DD, 정렬) */
+        calOpen: false,          /* 입력 팝업 안 미니 달력 펼침 여부 */
+        calYear: 0, calMonth: 0, /* 미니 달력에 보이는 달 */
         modalType: "",
         saving: false,
         deleteArmed: false,
@@ -6116,8 +6165,11 @@
         el.adminPinError.hidden = false;
       }
 
-      function openAdminPinModal() {
+      var adminPinIntent = "panel";   /* "panel" = 확인 후 회원 관리 열기 · "board" = 출근판 화면에 그대로 머물기 */
+
+      function openAdminPinModal(intent) {
         if (!isAdminUser()) return;
+        adminPinIntent = (intent === "board") ? "board" : "panel";
         showAdminPinError("");
         el.adminPinEntry.value = "";
         showOverlay(el.adminPinModal);
@@ -6128,12 +6180,14 @@
         hideOverlay(el.adminPinModal);
         el.adminPinEntry.value = "";
         showAdminPinError("");
+        adminPinIntent = "panel";
       }
 
       function onAdminBtnClick() {
         if (!isAdminUser()) return;
-        if (state.adminUnlocked) openAdminPanel();
-        else openAdminPinModal();
+        if (state.adminUnlocked) { openAdminPanel(); return; }
+        /* 출근판에서 👑 를 누르면 비밀번호 확인 뒤에도 출근판에 그대로 머물며 관리자 도구만 켠다 */
+        openAdminPinModal(att.view === "board" ? "board" : "panel");
       }
 
       function lockAdminMode() {
@@ -6163,13 +6217,19 @@
           }
           state.adminUnlocked = true;
           try { sessionStorage.setItem(SS_ADMIN_UNLOCK, state.user.empId); } catch (e2) { /* ignore */ }
+          var stayOnBoard = (adminPinIntent === "board" && att.view === "board");
+          adminPinIntent = "panel";
           hideOverlay(el.adminPinModal);
           el.adminPinEntry.value = "";
           syncUserUI();
           render();
           refreshAttendanceAdminAfterUnlock();
           refreshBoardAfterUnlock();
-          openAdminPanel();
+          if (stayOnBoard) {
+            toast("👑 관리자 모드가 켜졌어요!");
+          } else {
+            openAdminPanel();
+          }
         } catch (err) {
           showAdminPinError(authErrorText(err, "관리자 비밀번호를 확인하지 못했습니다."));
         } finally {
@@ -8867,6 +8927,19 @@
         if (now.getDate() >= 25) { m += 1; if (m > 11) { m = 0; y += 1; } }
         return { year: y, month: m };
       }
+      /* 엑셀 내보내기 기본 달 (YYYY-MM): 매월 1~27일은 당월, 28일~말일은 다음 달 */
+      function getDefaultExportMonth(todayDateStr) {
+        var mm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(todayDateStr || "").trim());
+        var y, mo, d;
+        if (mm) { y = parseInt(mm[1], 10); mo = parseInt(mm[2], 10) - 1; d = parseInt(mm[3], 10); }
+        else { var now = new Date(); y = now.getFullYear(); mo = now.getMonth(); d = now.getDate(); }
+        if (d >= 28) { mo += 1; if (mo > 11) { mo = 0; y += 1; } }
+        return y + "-" + pad2(mo + 1);
+      }
+      function attDefaultExportYearMonth() {
+        var p = getDefaultExportMonth(todayStr()).split("-");
+        return { year: parseInt(p[0], 10), month: parseInt(p[1], 10) - 1 };
+      }
       function attDateLong(ymd) {
         var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ""));
         if (!m) return String(ymd || "");
@@ -8924,7 +8997,7 @@
         else if (att.tab === "admin" && !canSeeAttendanceReport()) att.tab = "mine";
         var dm = attDefaultYearMonth();
         if (!att.year) { att.year = dm.year; att.month = dm.month; }
-        if (!att.adminYear) { att.adminYear = dm.year; att.adminMonth = dm.month; }
+        if (!att.adminYear) { var dx = attDefaultExportYearMonth(); att.adminYear = dx.year; att.adminMonth = dx.month; }
         syncMainView();
         renderAttendance();
         renderAttendanceAdminTabs();
@@ -9209,6 +9282,8 @@
           if (el.attCustomInput) el.attCustomInput.value = "";
           showAttEntryError("");
           renderAttTypeChips();
+          /* 항목을 고르면 여러 날짜 미니 달력이 바로 펼쳐져 날짜를 톡톡 눌러 고를 수 있어요 */
+          if (!att.calOpen) setAttCalOpen(true);
         });
         return b;
       }
@@ -9254,16 +9329,134 @@
           renderAttTypeChips();
         }
       }
+      /* ---------- 여러 날짜 선택 (입력 팝업 안 미니 달력) ---------- */
+      function attModalDateList() {
+        var out = [];
+        for (var i = 0; i < att.modalDates.length; i++) {
+          var d = String(att.modalDates[i] || "");
+          if (/^\d{4}-\d{2}-\d{2}$/.test(d) && out.indexOf(d) === -1) out.push(d);
+        }
+        out.sort();
+        return out;
+      }
+      function attCalDateChip(ymd) {
+        var p = String(ymd || "").split("-");
+        if (p.length !== 3) return String(ymd || "");
+        return parseInt(p[1], 10) + "/" + parseInt(p[2], 10);
+      }
+      function attMiniShift(delta) {
+        var m = (att.calMonth || 0) + delta, y = att.calYear || new Date().getFullYear();
+        while (m < 0) { m += 12; y -= 1; }
+        while (m > 11) { m -= 12; y += 1; }
+        att.calYear = y; att.calMonth = m;
+        renderAttMiniCal();
+      }
+      function renderAttMiniCal() {
+        if (!el.attMiniCal) return;
+        var dates = attModalDateList();
+        el.attMiniCal.hidden = !att.calOpen;
+        if (att.calOpen) {
+          var y = att.calYear || new Date().getFullYear();
+          var m = (typeof att.calMonth === "number") ? att.calMonth : new Date().getMonth();
+          att.calYear = y; att.calMonth = m;
+          if (el.attMiniTitle) el.attMiniTitle.textContent = y + "년 " + (m + 1) + "월";
+          if (el.attMiniGrid) {
+            clear(el.attMiniGrid);
+            var todayKey = todayStr();
+            var firstDow = new Date(y, m, 1).getDay();
+            var dim = attDaysInMonth(y, m);
+            for (var b = 0; b < firstDow; b++) el.attMiniGrid.appendChild(make("div", "att-mini-cell att-mini-empty"));
+            for (var d = 1; d <= dim; d++) {
+              (function (d) {
+                var ymd = attYmd(y, m, d);
+                var dow = new Date(y, m, d).getDay();
+                var selected = dates.indexOf(ymd) !== -1;
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "att-mini-cell" + (dow === 0 ? " is-sun" : dow === 6 ? " is-sat" : "") +
+                  (ymd === todayKey ? " is-today" : "") + (selected ? " is-selected" : "");
+                btn.setAttribute("data-date", ymd);
+                btn.setAttribute("role", "gridcell");
+                btn.setAttribute("aria-selected", String(selected));
+                btn.setAttribute("aria-label", (m + 1) + "월 " + d + "일" + (selected ? " · 선택됨" : ""));
+                btn.textContent = String(d);
+                btn.addEventListener("click", function () { attModalDateToggle(ymd); });
+                el.attMiniGrid.appendChild(btn);
+              })(d);
+            }
+            while (el.attMiniGrid.children.length % 7 !== 0) el.attMiniGrid.appendChild(make("div", "att-mini-cell att-mini-empty"));
+          }
+        }
+        if (el.attMiniCount) el.attMiniCount.textContent = "선택된 날짜 " + dates.length + "일";
+        if (el.attMiniDates) el.attMiniDates.textContent = dates.map(attCalDateChip).join(", ");
+        if (el.attMiniClear) el.attMiniClear.disabled = dates.length === 0;
+        if (el.attCalToggle) {
+          el.attCalToggle.textContent = att.calOpen ? "📅 달력 접기" : "📅 여러 날짜 선택";
+          el.attCalToggle.classList.toggle("active", att.calOpen);
+          el.attCalToggle.setAttribute("aria-expanded", String(att.calOpen));
+        }
+      }
+      function renderAttEntryDateLine() {
+        if (!el.attEntryDateText) return;
+        var dates = attModalDateList();
+        if (!dates.length) {
+          el.attEntryDateText.textContent = attDateLong(att.modalDate) + " · 날짜를 눌러 선택";
+        } else if (dates.length === 1) {
+          var ex = attFindEntry(dates[0]);
+          el.attEntryDateText.textContent = attDateLong(dates[0]) + (ex ? " · 입력됨" : " · 새 일정");
+        } else {
+          el.attEntryDateText.textContent = attDateLong(dates[0]) + " ~ " + attDateLong(dates[dates.length - 1]) + " · " + dates.length + "일 선택";
+        }
+        if (el.attEntryDelete) {
+          var single = dates.length === 1 ? attFindEntry(dates[0]) : null;
+          el.attEntryDelete.hidden = !single;
+          if (!single) att.deleteArmed = false;
+        }
+      }
+      function attModalDateToggle(ymd) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(ymd || ""))) return;
+        var i = att.modalDates.indexOf(ymd);
+        if (i === -1) att.modalDates.push(ymd);
+        else att.modalDates.splice(i, 1);
+        att.modalDates.sort();
+        att.deleteArmed = false;
+        if (el.attEntryDelete) el.attEntryDelete.textContent = "삭제";
+        showAttEntryError("");
+        renderAttMiniCal();
+        renderAttEntryDateLine();
+      }
+      function setAttCalOpen(on) {
+        att.calOpen = !!on;
+        renderAttMiniCal();
+        renderAttEntryDateLine();
+        if (att.calOpen) {
+          /* 미니 달력이 펼쳐지면 팝업 본문을 살짝 스크롤해 달력 전체가 한눈에 보이게 */
+          setTimeout(function () {
+            try {
+              if (!el.attEntryModal || !el.attMiniCal) return;
+              var body = el.attEntryModal.querySelector(".modal-body");
+              if (!body) return;
+              var br = body.getBoundingClientRect();
+              var cr = el.attMiniCal.getBoundingClientRect();
+              var delta = cr.bottom - br.bottom + 8;
+              if (delta > 0) body.scrollTop = body.scrollTop + delta;
+            } catch (eSC) { /* ignore */ }
+          }, 30);
+        }
+      }
       function openAttEntryModal(ymd) {
         if (!isMember()) return;
         att.modalDate = ymd;
+        att.modalDates = /^\d{4}-\d{2}-\d{2}$/.test(String(ymd || "")) ? [ymd] : [];
+        var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ""));
+        if (dm) { att.calYear = parseInt(dm[1], 10); att.calMonth = parseInt(dm[2], 10) - 1; }
+        att.calOpen = false;
         att.deleteArmed = false;
         var existing = attFindEntry(ymd);
         var known = existing ? attTypeMeta(existing.status_type) : null;
         if (existing && known) { att.modalType = existing.status_type; att.customMode = false; }
         else if (existing) { att.modalType = ""; att.customMode = true; }
         else { att.modalType = ""; att.customMode = false; }
-        if (el.attEntryDateText) el.attEntryDateText.textContent = attDateLong(ymd) + (existing ? " · 입력됨" : " · 새 일정");
         if (el.attMemoInput) el.attMemoInput.value = existing ? existing.memo : "";
         if (el.attCustomWrap) el.attCustomWrap.hidden = !att.customMode;
         if (el.attCustomInput) el.attCustomInput.value = (existing && !known) ? existing.status_type : "";
@@ -9271,12 +9464,16 @@
         if (el.attEntrySave) { el.attEntrySave.disabled = false; el.attEntrySave.textContent = "저장"; }
         showAttEntryError("");
         renderAttTypeChips();
+        renderAttMiniCal();
+        renderAttEntryDateLine();
         showOverlay(el.attEntryModal);
       }
       function closeAttEntryModal() {
         if (!el.attEntryModal) return;
         hideOverlay(el.attEntryModal);
         att.modalDate = "";
+        att.modalDates = [];
+        att.calOpen = false;
         att.modalType = "";
         att.customMode = false;
         att.deleteArmed = false;
@@ -9295,44 +9492,96 @@
           type = att.modalType;
           if (!type) { showAttEntryError("항목을 선택해 주세요. (위의 메뉴에서 탭해서 고르세요)"); return; }
         }
-        var ymd = att.modalDate;
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) { showAttEntryError("날짜를 확인해 주세요."); return; }
+        var dates = attModalDateList();
+        if (!dates.length) { showAttEntryError("날짜를 한 개 이상 선택해 주세요. (미니 달력에서 날짜를 눌러 고르세요)"); return; }
         var memo = cleanText(el.attMemoInput ? el.attMemoInput.value : "", 100);
         att.saving = true;
         if (el.attEntrySave) { el.attEntrySave.disabled = true; el.attEntrySave.textContent = "저장 중…"; }
         showAttEntryError("");
         try {
-          var body = {
-            emp_no: state.user.empId,
-            work_date: ymd,
-            status_type: type,
-            memo: memo,
-            updated_at: new Date().toISOString()
-          };
-          var rows = await apiRequest(ATTENDANCE_URL + "?on_conflict=emp_no,work_date", {
-            method: "POST",
-            headers: apiHeaders({
-              "Content-Type": "application/json",
-              "Prefer": "resolution=merge-duplicates,return=representation"
-            }),
-            body: JSON.stringify(body)
-          }, "출근 일정을 저장하지 못했습니다.");
-          var saved = (Array.isArray(rows) && rows.length) ? normalizeAttendanceRow(rows[0]) : null;
-          if (!saved) saved = { id: "", emp_no: state.user.empId, work_date: ymd, status_type: type, memo: memo, updated_at: body.updated_at };
-          var replaced = false;
-          att.entries = att.entries.map(function (x) {
-            if (x.work_date === ymd) { replaced = true; return saved; }
-            return x;
-          });
-          if (!replaced) att.entries.push(saved);
-          attSortEntries();
-          writeAttendanceCache();
-          renderAttendance();
-          invalidateAttendanceAdminCache();
-          hideOverlay(el.attEntryModal);
-          att.modalDate = ""; att.modalType = ""; att.customMode = false;
-          toast(type + " 일정을 저장했어요.");
-          maybeOpenAttSavePrompt(saved);
+          var nowIso = new Date().toISOString();
+          if (dates.length === 1) {
+            /* 한 날짜만 선택 — 기존과 똑같이 저장 */
+            var ymd = dates[0];
+            var body = {
+              emp_no: state.user.empId,
+              work_date: ymd,
+              status_type: type,
+              memo: memo,
+              updated_at: nowIso
+            };
+            var rows = await apiRequest(ATTENDANCE_URL + "?on_conflict=emp_no,work_date", {
+              method: "POST",
+              headers: apiHeaders({
+                "Content-Type": "application/json",
+                "Prefer": "resolution=merge-duplicates,return=representation"
+              }),
+              body: JSON.stringify(body)
+            }, "출근 일정을 저장하지 못했습니다.");
+            var saved = (Array.isArray(rows) && rows.length) ? normalizeAttendanceRow(rows[0]) : null;
+            if (!saved) saved = { id: "", emp_no: state.user.empId, work_date: ymd, status_type: type, memo: memo, updated_at: body.updated_at };
+            var replaced = false;
+            att.entries = att.entries.map(function (x) {
+              if (x.work_date === ymd) { replaced = true; return saved; }
+              return x;
+            });
+            if (!replaced) att.entries.push(saved);
+            attSortEntries();
+            writeAttendanceCache();
+            renderAttendance();
+            invalidateAttendanceAdminCache();
+            hideOverlay(el.attEntryModal);
+            att.modalDate = ""; att.modalDates = []; att.calOpen = false; att.modalType = ""; att.customMode = false;
+            toast(type + " 일정을 저장했어요.");
+            maybeOpenAttSavePrompt(saved);
+          } else {
+            /* 여러 날짜 한 번에 저장 — (emp_no, work_date) 충돌 시 덮어쓰기로 일괄 upsert */
+            var batch = [];
+            for (var bi = 0; bi < dates.length; bi++) {
+              batch.push({
+                emp_no: state.user.empId,
+                work_date: dates[bi],
+                status_type: type,
+                memo: memo,
+                updated_at: nowIso
+              });
+            }
+            var multiRows = await apiRequest(ATTENDANCE_URL + "?on_conflict=emp_no,work_date", {
+              method: "POST",
+              headers: apiHeaders({
+                "Content-Type": "application/json",
+                "Prefer": "resolution=merge-duplicates,return=representation"
+              }),
+              body: JSON.stringify(batch)
+            }, "출근 일정을 저장하지 못했습니다.");
+            var savedList = [];
+            if (Array.isArray(multiRows)) {
+              for (var mr = 0; mr < multiRows.length; mr++) {
+                var norm = normalizeAttendanceRow(multiRows[mr]);
+                if (norm) savedList.push(norm);
+              }
+            }
+            if (!savedList.length) {
+              for (var ms = 0; ms < dates.length; ms++) {
+                savedList.push({ id: "", emp_no: state.user.empId, work_date: dates[ms], status_type: type, memo: memo, updated_at: nowIso });
+              }
+            }
+            var dateMap = {};
+            for (var md = 0; md < dates.length; md++) dateMap[dates[md]] = true;
+            var kept = [];
+            for (var ei = 0; ei < att.entries.length; ei++) {
+              if (!dateMap[att.entries[ei].work_date]) kept.push(att.entries[ei]);
+            }
+            att.entries = kept.concat(savedList);
+            attSortEntries();
+            writeAttendanceCache();
+            renderAttendance();
+            invalidateAttendanceAdminCache();
+            hideOverlay(el.attEntryModal);
+            att.modalDate = ""; att.modalDates = []; att.calOpen = false; att.modalType = ""; att.customMode = false;
+            toast(type + " " + dates.length + "일 저장 완료!");
+            maybeOpenAttSavePrompt(savedList[0], "· " + attDateLong(dates[0]) + " ~ " + attDateLong(dates[dates.length - 1]) + " · " + type + " " + dates.length + "일");
+          }
         } catch (err) {
           showAttEntryError(attErrorText(err, "저장하지 못했습니다."));
         } finally {
@@ -9342,7 +9591,8 @@
       }
       async function onAttEntryDelete() {
         if (att.saving || !isMember() || !att.modalDate) return;
-        var ymd = att.modalDate;
+        var pick = attModalDateList();
+        var ymd = (pick.length === 1) ? pick[0] : att.modalDate;
         var existing = attFindEntry(ymd);
         if (!existing) { closeAttEntryModal(); return; }
         if (!att.deleteArmed) {
@@ -9361,7 +9611,7 @@
           renderAttendance();
           invalidateAttendanceAdminCache();
           hideOverlay(el.attEntryModal);
-          att.modalDate = ""; att.modalType = ""; att.customMode = false; att.deleteArmed = false;
+          att.modalDate = ""; att.modalDates = []; att.calOpen = false; att.modalType = ""; att.customMode = false; att.deleteArmed = false;
           toast("출근 일정을 삭제했어요.");
         } catch (err) {
           showAttEntryError(attErrorText(err, "삭제하지 못했습니다."));
@@ -9465,13 +9715,13 @@
         if (!el.attPromptResetBtn) return;
         el.attPromptResetBtn.hidden = !attSharePromptOff();
       }
-      function maybeOpenAttSavePrompt(entry) {
+      function maybeOpenAttSavePrompt(entry, summaryText) {
         renderAttPromptResetBtn();
         if (attSharePromptOff()) return;
         if (!entry || !el.attSavePromptModal) return;
         att.promptEntry = entry;
         if (el.attPromptItemText) {
-          el.attPromptItemText.textContent = "· " + attDateLong(entry.work_date) + " · " + entry.status_type + (entry.memo ? " · " + entry.memo : "");
+          el.attPromptItemText.textContent = summaryText || ("· " + attDateLong(entry.work_date) + " · " + entry.status_type + (entry.memo ? " · " + entry.memo : ""));
         }
         showOverlay(el.attSavePromptModal);
       }
@@ -9534,7 +9784,7 @@
       }
       async function syncAttendanceAdmin(force) {
         if (!canManageAttendanceNow()) return;
-        if (!att.adminYear) { var dm = attDefaultYearMonth(); att.adminYear = dm.year; att.adminMonth = dm.month; }
+        if (!att.adminYear) { var dx = attDefaultExportYearMonth(); att.adminYear = dx.year; att.adminMonth = dx.month; }
         var key = attAdminKey();
         if (!force && att.adminLoadedKey === key) { renderAttendanceAdminScreen(); return; }
         att.adminLoading = true;
@@ -9898,6 +10148,8 @@
         if (banner) { clear(banner); banner.hidden = true; }
         var loaded = att.adminLoadedKey === key && !att.adminError;
         if (el.attExcelBtn) el.attExcelBtn.disabled = !(loaded && !att.adminLoading && att.adminMembers.length > 0);
+        if (el.attExcelShareBtn) el.attExcelShareBtn.disabled = !(loaded && !att.adminLoading && att.adminMembers.length > 0);
+        if (el.attExportHint && att.adminYear) el.attExportHint.textContent = "매월 1~27일은 당월, 28일~말일은 다음 달이 기본으로 선택돼요 · 지금 선택: " + String(att.adminYear).slice(-2) + "년" + pad2(att.adminMonth + 1) + "월";
         if (el.attAdminStats) clear(el.attAdminStats);
         if (el.attAdminGridWrap) clear(el.attAdminGridWrap);
         if (el.attAdminMemberWrap) clear(el.attAdminMemberWrap);
@@ -9981,6 +10233,53 @@
         } catch (err) {
           toast("엑셀 파일을 만들지 못했습니다.");
         }
+      }
+
+      function shareAttendanceExcel() {
+        if (!canManageAttendanceNow()) return;
+        if (att.adminLoadedKey !== attAdminKey() || !att.adminMembers.length) {
+          toast("먼저 출근율 데이터를 불러와 주세요.");
+          return;
+        }
+        var res;
+        try {
+          res = buildAttendanceXlsx(att.adminYear, att.adminMonth, att.adminMembers, att.adminEntries);
+        } catch (err) {
+          toast("엑셀 파일을 만들지 못했습니다.");
+          return;
+        }
+        var mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+        var blob = new Blob([res.bytes], { type: mime });
+        var title = String(att.adminYear).slice(-2) + "년" + pad2(att.adminMonth + 1) + "월 사전휴가 및 부재현황";
+        var shareFallbackMsg = "이 기기 브라우저에서는 바로 공유가 안 되어 파일로 저장했어요. 카톡/이메일에 첨부해 주세요.";
+        function fallbackDownload() {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = res.filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }, 4000);
+        }
+        var file = null;
+        try { file = new File([blob], res.filename, { type: mime }); } catch (eFile) { file = null; }
+        if (file && typeof navigator !== "undefined" && navigator.canShare && navigator.share) {
+          var can = false;
+          try { can = navigator.canShare({ files: [file] }); } catch (eCan) { can = false; }
+          if (can) {
+            navigator.share({ files: [file], title: res.filename, text: title + " 파일입니다." }).then(function () {
+              toast("공유했어요: " + res.filename);
+            }).catch(function (err) {
+              if (err && err.name === "AbortError") return;
+              fallbackDownload();
+              toast(shareFallbackMsg);
+            });
+            return;
+          }
+        }
+        fallbackDownload();
+        toast(shareFallbackMsg);
       }
 
       /* ---------- 엑셀(.xlsx) 생성기 (외부 CDN 없이 순수 JS · OOXML zip store) ---------- */
@@ -10105,13 +10404,13 @@
         var fonts = [
           '<font><sz val="10"/><name val="맑은 고딕"/></font>',
           '<font><b/><sz val="10"/><name val="맑은 고딕"/></font>',
-          '<font><b/><sz val="15"/><color rgb="FF1F3A6E"/><name val="맑은 고딕"/></font>',
+          '<font><b/><sz val="17"/><color rgb="FF1F3A6E"/><name val="맑은 고딕"/></font>',
           '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font>',
           '<font><b/><sz val="9"/><color rgb="FF1F2937"/><name val="맑은 고딕"/></font>',
           '<font><b/><sz val="10"/><color rgb="FF1F3A6E"/><name val="맑은 고딕"/></font>',
           '<font><b/><sz val="10"/><color rgb="FFB42318"/><name val="맑은 고딕"/></font>'
         ];
-        var border = '<border><left style="thin"><color rgb="FFB7C2D4"/></left><right style="thin"><color rgb="FFB7C2D4"/></right><top style="thin"><color rgb="FFB7C2D4"/></top><bottom style="thin"><color rgb="FFB7C2D4"/></bottom><diagonal/></border>';
+        var border = '<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>';
         var c = '<alignment horizontal="center" vertical="center"/>';
         var xfs = [
           '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>', /* 0 */
@@ -10173,109 +10472,151 @@
         return '<c r="' + ref + '" s="' + styleId + '" t="str"><f>' + xmlEscape(formula) + '</f><v>' + xmlEscape(cachedText) + '</v></c>';
       }
 
-      /* 시트1: 'YY년MM월 사전휴가 및 부재현황' (현장 양식) */
+      /* ---------- 엑셀 1장 양식 (현장 사진 '25년04월 사전휴가 및 부재현황' · A4 가로 1장 인쇄) ---------- */
+      var ATT_XL_SHEET_NAME = "사전년차 일괄표";
+      /* 사진 양식의 고정 행: 결/휴직(육아휴직 + 빈 줄) · 산재/공상/병가(산재) · 연차/휴가(년차·월차·힐링휴가)
+         · 경조/근속(장기근속·근무면제) · 교육/출장/검진(조합파견·교육·출장·검진) · 기타(검진결과·회의유급) */
+      var ATT_XL_FORM = [
+        { cat: "leave",    label: "결/휴직",                          rows: ["육아휴직"], blank: 1 },
+        { cat: "injury",   label: "산재/공상/병가",                    rows: ["산재"] },
+        { cat: "vacation", label: "년월차/의무휴/대휴/힐링",           rows: ["년차", "월차", "힐링휴가"] },
+        { cat: "family",   label: "경조/근속/정년",                    rows: ["장기근속", "근무면제"] },
+        { cat: "edu",      label: "교육/훈련/공가/출장/파견/검진/보건", rows: ["조합파견", "교육", "출장", "검진"] },
+        { cat: "etc",      label: "기타",                              rows: ["검진결과", "회의유급"] }
+      ];
+
+      /* 시트1(유일한 시트): '{YY}년{MM}월 사전휴가 및 부재현황' — 사진 양식 그대로 */
       function buildAttendanceSheet1Xml(year, month, members, entries) {
         var st = computeAttendanceMonth(year, month, members, entries);
         var days = st.days;
         var N = st.total;
-        var lastCol = days + 3;              /* A=1, B=2, C..=1..days, lastCol=휴가사유 */
-        var lastColL = attColLetter(lastCol);
-        var memoColL = lastColL;
-        var firstDayCol = 3;
+        var firstDayCol = 3;                 /* A=구분, B=휴가명, C..=1..days */
         var lastDayCol = 2 + days;
+        var lastCol = lastDayCol + 1;        /* 마지막 열 = 휴가사유 */
+        var lastColL = attColLetter(lastCol);
         var dayFirstL = attColLetter(firstDayCol);
         var dayLastL = attColLetter(lastDayCol);
         var firstBodyRow = 5;
-        var d, i;
+        var wd = ["일", "월", "화", "수", "목", "금", "토"];
+        var d, i, b, k;
 
-        /* 본문 행 배치: 분류별 항목(항목에 입력이 있을 때만) + 같은 날 겹치면 인원수만큼 줄 추가, 특근은 하단 별도 구간 */
-        var groups = [], groupMap = {};
+        var blockByType = {};
         var specialBlock = null;
-        for (var b = 0; b < st.blocks.length; b++) {
-          var blk = st.blocks[b];
-          if (blk.isSpecial) { specialBlock = blk; continue; }
-          if (!groupMap[blk.category]) { groupMap[blk.category] = []; groups.push(blk.category); }
-          groupMap[blk.category].push(blk);
+        for (b = 0; b < st.blocks.length; b++) {
+          if (st.blocks[b].isSpecial) specialBlock = st.blocks[b];
+          else blockByType[st.blocks[b].type] = st.blocks[b];
         }
-        var layout = [];
-        for (var g = 0; g < groups.length; g++) {
-          var gk = groups[g];
-          var glist = groupMap[gk];
-          var span = 0;
-          for (b = 0; b < glist.length; b++) span += glist[b].lines;
-          var firstOfCat = true;
-          for (b = 0; b < glist.length; b++) {
-            for (var ln = 0; ln < glist[b].lines; ln++) {
-              layout.push({
-                type: glist[b].type, line: ln, isSpecial: false, category: gk,
-                catStart: firstOfCat, catSpan: firstOfCat ? span : 0, block: glist[b]
-              });
-              firstOfCat = false;
-            }
+
+        /* 분류(그룹)별 행 구성: 사진 양식 고정 행 + 입력 항목 줄(같은 날 여러 명이면 그 수만큼 줄 추가) */
+        var groups = [];
+        var usedTypes = {};
+        for (var uf = 0; uf < ATT_XL_FORM.length; uf++) {
+          for (var ur = 0; ur < ATT_XL_FORM[uf].rows.length; ur++) usedTypes[ATT_XL_FORM[uf].rows[ur]] = true;
+        }
+        for (var fi = 0; fi < ATT_XL_FORM.length; fi++) {
+          var form = ATT_XL_FORM[fi];
+          var items = [];
+          for (var ri = 0; ri < form.rows.length; ri++) {
+            var tk = form.rows[ri];
+            var blk = blockByType[tk] || null;
+            var ln = blk ? Math.max(1, blk.lines) : 1;
+            for (k = 0; k < ln; k++) items.push({ type: tk, line: k, block: blk });
           }
+          for (var bz = 0; bz < (form.blank || 0); bz++) {
+            items.push({ type: "", line: 0, block: null, blank: true });
+          }
+          /* 고정 행에 없는 표준 항목(예: 병가·대휴·공가·조퇴)이 입력돼 있으면 같은 분류 아래에 덧붙인다 */
+          for (b = 0; b < st.blocks.length; b++) {
+            var eb = st.blocks[b];
+            if (eb.isSpecial || usedTypes[eb.type]) continue;
+            if (attCategoryOf(eb.type) !== form.cat) continue;
+            usedTypes[eb.type] = true;
+            for (k = 0; k < Math.max(1, eb.lines); k++) items.push({ type: eb.type, line: k, block: eb });
+          }
+          groups.push({ catKey: form.cat, label: form.label, catIdx: attCatIndex(form.cat), isSpecial: false, items: items });
+        }
+        /* 어느 분류에도 속하지 않은 직접입력 항목(예: 반차) → 기타 */
+        var etcGroup = groups[groups.length - 1];
+        for (b = 0; b < st.blocks.length; b++) {
+          var cb = st.blocks[b];
+          if (cb.isSpecial || usedTypes[cb.type]) continue;
+          usedTypes[cb.type] = true;
+          for (k = 0; k < Math.max(1, cb.lines); k++) etcGroup.items.push({ type: cb.type, line: k, block: cb });
         }
         if (specialBlock) {
-          for (ln = 0; ln < specialBlock.lines; ln++) {
+          var spItems = [];
+          for (k = 0; k < Math.max(1, specialBlock.lines); k++) spItems.push({ type: ATT_SPECIAL_TYPE, line: k, block: specialBlock });
+          groups.push({ catKey: "__special", label: "특근 (부재 제외)", catIdx: -1, isSpecial: true, items: spItems });
+        }
+
+        /* 같은 종류가 이어지는 줄 묶음(사유 병합용) */
+        var layout = [];
+        for (var gi = 0; gi < groups.length; gi++) {
+          var grp = groups[gi];
+          var git = grp.items;
+          var runSpan = {};
+          var j = 0;
+          while (j < git.length) {
+            if (git[j].blank) { j++; continue; }
+            var tt = git[j].type, e = j + 1;
+            while (e < git.length && !git[e].blank && git[e].type === tt) e++;
+            runSpan[j] = e - j;
+            j = e;
+          }
+          for (var ii = 0; ii < git.length; ii++) {
             layout.push({
-              type: specialBlock.type, line: ln, isSpecial: true, category: "__special",
-              catStart: ln === 0, catSpan: ln === 0 ? specialBlock.lines : 0, block: specialBlock
+              group: grp, item: git[ii],
+              catStart: ii === 0, catSpan: ii === 0 ? git.length : 0,
+              typeStart: !!runSpan[ii], typeSpan: runSpan[ii] || 0
             });
           }
         }
-        var placeholder = false;
-        if (!layout.length) {
-          placeholder = true;
-          layout.push({ placeholder: true });
+        var firstSpecialRow = 0;
+        for (i = 0; i < layout.length; i++) {
+          if (layout[i].group.isSpecial) { firstSpecialRow = firstBodyRow + i; break; }
         }
         var lastBodyRow = firstBodyRow + layout.length - 1;
-        var lastAbsentRow = specialBlock ? (lastBodyRow - specialBlock.lines) : lastBodyRow;
+        var lastAbsentRow = firstSpecialRow ? firstSpecialRow - 1 : lastBodyRow;
         var totRow = lastBodyRow + 1;
-        var refTotalRow = totRow + 2;
-        var refWdRow = totRow + 3;
-        var refAbsRow = totRow + 4;
 
         var rows = [];
         var merges = [];
         var yy = String(year).slice(-2);
         var title = yy + "년" + pad2(month + 1) + "월 사전휴가 및 부재현황";
-        var apprStart = lastCol - 3;         /* 그룹장·주임·과장·부서장 결재란 */
-        var noteEndCol = lastCol - 9;
-        var rateLabelCol = lastCol - 8;
-        var rateValCol = lastCol - 7;
-        var attLabelCol = lastCol - 6;
-        var attValCol = lastCol - 5;
+        var apprStart = lastCol - 3;          /* 그룹장·주임·과장·부서장 결재란 (맨 오른쪽 4칸) */
+        var rateLabelCol = apprStart - 2;
+        var rateValCol = apprStart - 1;
+        var rateCell = attColLetter(rateValCol) + "1";
+        var rateFormula = "IF(" + N + "*" + st.workdays + "=0,0,ROUND(SUM(" + dayFirstL + totRow + ":" + dayLastL + totRow + ")/(" + N + "*" + st.workdays + ")*100,1))";
 
-        var r1 = '<row r="1" ht="26" customHeight="1">' + xxlCell("A1", 1, title);
+        /* 1행: 제목 · 부재율 · 결재란 */
+        var r1 = '<row r="1" ht="30" customHeight="1">' + xxlCell("A1", 1, title);
+        r1 += xxlCell(attColLetter(rateLabelCol) + "1", 26, "부재율");
+        r1 += xxlFormula(rateCell, 19, rateFormula, st.absenceRate);
         var apprLabels = ["그룹장", "주임", "과장", "부서장"];
         for (var a = 0; a < 4; a++) r1 += xxlCell(attColLetter(apprStart + a) + "1", 20, apprLabels[a]);
         r1 += '</row>';
         rows.push(r1);
-        merges.push("A1:" + attColLetter(apprStart - 1) + "1");
+        merges.push("A1:" + attColLetter(rateLabelCol - 1) + "1");
 
-        var rateCell = attColLetter(rateValCol) + "2";
-        var r2 = '<row r="2" ht="30" customHeight="1">';
-        r2 += xxlCell("A2", 2, "기준: 매월 28일 다음 달 사전휴가·부재 파악 · 부재율 = 총 부재 연인원 ÷ (총원 × 평일수) × 100 · 평일수 = 월~금요일 수 · 특근은 부재에서 제외");
-        r2 += xxlCell(attColLetter(rateLabelCol) + "2", 26, "부재율");
-        r2 += xxlFormula(rateCell, 19,
-          "IF(C" + refTotalRow + "*C" + refWdRow + "=0,0,ROUND(SUM(" + dayFirstL + totRow + ":" + dayLastL + totRow + ")/(C" + refTotalRow + "*C" + refWdRow + ")*100,1))",
-          st.absenceRate);
-        r2 += xxlCell(attColLetter(attLabelCol) + "2", 26, "출근율");
-        r2 += xxlFormula(attColLetter(attValCol) + "2", 19, "ROUND(100-" + rateCell + ",1)", st.attendanceRate);
+        /* 2행: 기준 안내 + 결재 서명 칸 */
+        var r2 = '<row r="2" ht="22" customHeight="1">' +
+          xxlCell("A2", 2, "기준: 매월 1~27일은 당월 수정 반영 · 28일~말일은 다음 달 사전휴가·부재 파악 · 부재율 = 총 부재 연인원 ÷ (총원 × 평일수) × 100 · 평일수 = 월~금요일 수 · 특근은 부재에서 제외");
         for (a = 0; a < 4; a++) r2 += xxlCell(attColLetter(apprStart + a) + "2", 5, "");
         r2 += '</row>';
         rows.push(r2);
-        merges.push("A2:" + attColLetter(noteEndCol) + "2");
+        merges.push("A2:" + attColLetter(apprStart - 1) + "2");
 
+        /* 3~4행: 열 머리글(구분·휴가명·1..N·휴가사유 / 요일) */
         var r3 = '<row r="3" ht="20" customHeight="1">' + xxlCell("A3", 3, "구분") + xxlCell("B3", 3, "휴가명");
         for (d = 1; d <= days; d++) r3 += xxlCell(attColLetter(firstDayCol + d - 1) + "3", 3, d);
-        r3 += xxlCell(memoColL + "3", 3, "휴가사유") + '</row>';
+        r3 += xxlCell(lastColL + "3", 3, "휴가사유") + '</row>';
         rows.push(r3);
         merges.push("A3:A4");
         merges.push("B3:B4");
-        merges.push(memoColL + "3:" + memoColL + "4");
+        merges.push(lastColL + "3:" + lastColL + "4");
 
         var r4 = '<row r="4" ht="18" customHeight="1">';
-        var wd = ["일", "월", "화", "수", "목", "금", "토"];
         for (d = 1; d <= days; d++) {
           var dow = new Date(year, month, d).getDay();
           r4 += xxlCell(attColLetter(firstDayCol + d - 1) + "4", attIsWeekend(year, month, d) ? 24 : 4, wd[dow]);
@@ -10283,75 +10624,53 @@
         r4 += '</row>';
         rows.push(r4);
 
+        /* 본문: 분류는 세로 병합, 같은 날 여러 명이면 줄 추가 */
         for (i = 0; i < layout.length; i++) {
           var L = layout[i];
           var r = firstBodyRow + i;
-          var rowXml = '<row r="' + r + '" ht="18" customHeight="1">';
-          if (L.placeholder) {
-            rowXml += xxlCell("A" + r, 6, "이 달에 입력된 사전휴가·부재가 없습니다");
-            merges.push("A" + r + ":B" + r);
-            for (d = 1; d <= days; d++) {
-              rowXml += xxlCell(attColLetter(firstDayCol + d - 1) + r, attIsWeekend(year, month, d) ? 23 : 5, "");
-            }
-            rowXml += xxlCell(memoColL + r, 6, "");
-          } else {
-            if (L.catStart) {
-              rowXml += xxlCell("A" + r, 22, attCatExcelLabel(L.category));
-              if (L.catSpan > 1) merges.push("A" + r + ":A" + (r + L.catSpan - 1));
-            }
-            rowXml += xxlCell("B" + r, L.isSpecial ? 27 : 7, L.type);
-            for (d = 1; d <= days; d++) {
-              var ymd = st.prefix + "-" + pad2(d);
-              var names = L.block.dayNames[ymd];
-              var nm = names && names[L.line] ? names[L.line] : "";
-              var colL = attColLetter(firstDayCol + d - 1);
-              if (nm) rowXml += xxlCell(colL + r, 21, nm);
-              else rowXml += xxlCell(colL + r, attIsWeekend(year, month, d) ? 23 : 5, "");
-            }
-            if (L.line === 0) {
-              rowXml += xxlCell(memoColL + r, 25, L.block.memos || "");
-              if (L.block.lines > 1) merges.push(memoColL + r + ":" + memoColL + (r + L.block.lines - 1));
-            }
+          var it = L.item;
+          var rowXml = '<row r="' + r + '" ht="17" customHeight="1">';
+          if (L.catStart) {
+            if (L.group.isSpecial) rowXml += xxlCell("A" + r, 27, L.group.label);
+            else rowXml += xxlCell("A" + r, 13 + L.group.catIdx, L.group.label);
+            if (L.catSpan > 1) merges.push("A" + r + ":A" + (r + L.catSpan - 1));
+          }
+          rowXml += xxlCell("B" + r, it.blank ? 5 : (L.group.isSpecial ? 27 : 7), it.type || "");
+          for (d = 1; d <= days; d++) {
+            var ymd = st.prefix + "-" + pad2(d);
+            var names = it.block ? it.block.dayNames[ymd] : null;
+            var nm = names && names[it.line] ? names[it.line] : "";
+            var colL = attColLetter(firstDayCol + d - 1);
+            if (nm) rowXml += xxlCell(colL + r, 21, nm);
+            else rowXml += xxlCell(colL + r, attIsWeekend(year, month, d) ? 23 : 5, "");
+          }
+          if (it.block && L.typeStart) {
+            rowXml += xxlCell(lastColL + r, 25, it.block.memos || "");
+            if (L.typeSpan > 1) merges.push(lastColL + r + ":" + lastColL + (r + L.typeSpan - 1));
           }
           rowXml += '</row>';
           rows.push(rowXml);
         }
 
-        var totXml = '<row r="' + totRow + '" ht="22" customHeight="1">';
+        /* 합계 행: 반원총 N명 | 일별 COUNTA | 부재 총합 */
+        var totXml = '<row r="' + totRow + '" ht="20" customHeight="1">';
         totXml += xxlCell("A" + totRow, 8, "반원총 " + N + "명");
         merges.push("A" + totRow + ":B" + totRow);
         for (d = 1; d <= days; d++) {
-          var colL2 = attColLetter(firstDayCol + d - 1);
-          var cntFormula = "COUNTA(" + colL2 + firstBodyRow + ":" + colL2 + lastAbsentRow + ")";
-          totXml += xxlFormula(colL2 + totRow, 9, cntFormula, st.dayStats[d - 1].absence);
+          var cL = attColLetter(firstDayCol + d - 1);
+          totXml += xxlFormula(cL + totRow, 9, "COUNTA(" + cL + firstBodyRow + ":" + cL + lastAbsentRow + ")", st.dayStats[d - 1].absence);
         }
-        totXml += xxlFormulaStr(memoColL + totRow, 8,
-          '"부재 "&SUM(' + dayFirstL + totRow + ':' + dayLastL + totRow + ')&"명"',
+        totXml += xxlFormulaStr(lastColL + totRow, 8,
+          '"부재 "&SUM(' + dayFirstL + totRow + ":" + dayLastL + totRow + ')&"명"',
           "부재 " + st.totalAbsence + "명");
         totXml += '</row>';
         rows.push(totXml);
 
-        /* 계산 기준 블록 (수식 참조용) */
-        var refs = [
-          { row: refTotalRow, label: "총원", formula: "COUNTA('개인별_월간_요약'!$C$4:$C$" + (3 + N) + ")", cached: N },
-          { row: refWdRow, label: "평일수(월~금)", value: st.workdays },
-          { row: refAbsRow, label: "총 부재 연인원", formula: "SUM(" + dayFirstL + totRow + ":" + dayLastL + totRow + ")", cached: st.totalAbsence }
-        ];
-        for (i = 0; i < refs.length; i++) {
-          var rf = refs[i];
-          var rx = '<row r="' + rf.row + '" ht="18" customHeight="1">' + xxlCell("A" + rf.row, 26, rf.label);
-          merges.push("A" + rf.row + ":B" + rf.row);
-          if (rf.formula) rx += xxlFormula("C" + rf.row, 12, rf.formula, rf.cached);
-          else rx += xxlCell("C" + rf.row, 12, rf.value);
-          rx += '</row>';
-          rows.push(rx);
-        }
-
         var cols = '<cols>' +
-          '<col min="1" max="1" width="16" customWidth="1"/>' +
-          '<col min="2" max="2" width="9" customWidth="1"/>' +
-          '<col min="' + firstDayCol + '" max="' + lastDayCol + '" width="5.5" customWidth="1"/>' +
-          '<col min="' + lastCol + '" max="' + lastCol + '" width="20" customWidth="1"/>' +
+          '<col min="1" max="1" width="12" customWidth="1"/>' +
+          '<col min="2" max="2" width="10" customWidth="1"/>' +
+          '<col min="' + firstDayCol + '" max="' + lastDayCol + '" width="3.7" customWidth="1"/>' +
+          '<col min="' + lastCol + '" max="' + lastCol + '" width="15" customWidth="1"/>' +
           '</cols>';
         var mergeXml = '';
         if (merges.length) {
@@ -10361,114 +10680,31 @@
         }
         var out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
         out += '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
-        out += '<sheetViews><sheetView workbookViewId="0"><pane xSplit="2" ySplit="4" topLeftCell="C5" activePane="bottomRight" state="frozen"/></sheetView></sheetViews>';
-        out += '<sheetFormatPr defaultRowHeight="16"/>';
+        out += '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>';
+        out += '<sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane xSplit="2" ySplit="4" topLeftCell="C5" activePane="bottomRight" state="frozen"/></sheetView></sheetViews>';
+        out += '<sheetFormatPr defaultRowHeight="15"/>';
         out += cols;
         out += '<sheetData>' + rows.join("") + '</sheetData>';
         out += mergeXml;
-        out += '<pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/>';
-        out += '</worksheet>';
-        return out;
-      }
-
-      /* 시트2: 개인별_월간_요약 (52명 월간 횟수 요약 + 상세 목록) */
-      function buildAttendanceSheet2Xml(year, month, members, entries) {
-        var st = computeAttendanceMonth(year, month, members, entries);
-        var typeCols = [];
-        for (var k = 0; k < st.allKeys.length; k++) {
-          if (st.allKeys[k] !== ATT_SPECIAL_TYPE) typeCols.push(st.allKeys[k]);
-        }
-        var N = st.total;
-        var totalCols = 3 + typeCols.length + 2;
-        var lastColL = attColLetter(totalCols);
-        var rows = [];
-        var merges = [];
-        var r1 = '<row r="1" ht="26" customHeight="1">' + xxlCell("A1", 1, year + "년 " + (month + 1) + "월 개인별 월간 요약") + '</row>';
-        rows.push(r1);
-        merges.push("A1:" + lastColL + "1");
-        var r2 = '<row r="2" ht="24" customHeight="1">' + xxlCell("A2", 2, "부재계 = 특근을 제외한 모든 부재 횟수 · 특근은 별도 열 · 아래 상세 목록은 날짜순") + '</row>';
-        rows.push(r2);
-        merges.push("A2:" + lastColL + "2");
-        var r3 = '<row r="3" ht="22" customHeight="1">' + xxlCell("A3", 3, "번호") + xxlCell("B3", 3, "사번") + xxlCell("C3", 3, "성명");
-        for (var t = 0; t < typeCols.length; t++) r3 += xxlCell(attColLetter(4 + t) + "3", 3, typeCols[t]);
-        r3 += xxlCell(attColLetter(4 + typeCols.length) + "3", 3, "부재계");
-        r3 += xxlCell(attColLetter(5 + typeCols.length) + "3", 3, "특근");
-        r3 += '</row>';
-        rows.push(r3);
-        for (var i = 0; i < members.length; i++) {
-          var m = members[i];
-          var emp = String(m.emp_no || "");
-          var ms = st.memberStats[i];
-          var r = 4 + i;
-          var rx = '<row r="' + r + '" ht="18" customHeight="1">' + xxlCell("A" + r, 5, i + 1) + xxlCell("B" + r, 5, emp) + xxlCell("C" + r, 7, ms.name);
-          for (t = 0; t < typeCols.length; t++) {
-            var n = ms.counts[typeCols[t]] || 0;
-            rx += xxlCell(attColLetter(4 + t) + r, 11, n > 0 ? n : "");
-          }
-          rx += xxlCell(attColLetter(4 + typeCols.length) + r, 12, ms.absence > 0 ? ms.absence : 0);
-          rx += xxlCell(attColLetter(5 + typeCols.length) + r, 11, ms.overtime > 0 ? ms.overtime : "");
-          rx += '</row>';
-          rows.push(rx);
-        }
-        /* 상세 목록 */
-        var nameByEmp = {};
-        for (i = 0; i < members.length; i++) nameByEmp[String(members[i].emp_no || "")] = members[i].name || "";
-        var detail = [];
-        for (i = 0; i < entries.length; i++) {
-          var en = entries[i];
-          if (en && en.work_date.slice(0, 7) === st.prefix) detail.push(en);
-        }
-        detail.sort(function (a, b) {
-          if (a.work_date !== b.work_date) return a.work_date < b.work_date ? -1 : 1;
-          return String(a.emp_no).localeCompare(String(b.emp_no));
-        });
-        var dr = 4 + N + 1;
-        var dh = '<row r="' + dr + '" ht="22" customHeight="1">' +
-          xxlCell("A" + dr, 3, "날짜") + xxlCell("B" + dr, 3, "사번") + xxlCell("C" + dr, 3, "성명") +
-          xxlCell("D" + dr, 3, "대분류") + xxlCell("E" + dr, 3, "구분") + xxlCell("F" + dr, 3, "사유") + '</row>';
-        rows.push(dh);
-        for (i = 0; i < detail.length; i++) {
-          var de = detail[i];
-          var rr = dr + 1 + i;
-          var catIdx = attCatIndex(attCategoryOf(de.status_type));
-          var dx = '<row r="' + rr + '" ht="18" customHeight="1">' +
-            xxlCell("A" + rr, 5, de.work_date) +
-            xxlCell("B" + rr, 5, de.emp_no) +
-            xxlCell("C" + rr, 7, nameByEmp[de.emp_no] || "") +
-            xxlCell("D" + rr, 13 + catIdx, attCatLabel(attCategoryOf(de.status_type))) +
-            xxlCell("E" + rr, 7, de.status_type) +
-            xxlCell("F" + rr, 25, de.memo || "") + '</row>';
-          rows.push(dx);
-        }
-        var cols = '<cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="11" customWidth="1"/><col min="3" max="3" width="10" customWidth="1"/>';
-        if (typeCols.length) cols += '<col min="4" max="' + (3 + typeCols.length) + '" width="9" customWidth="1"/>';
-        cols += '<col min="' + (4 + typeCols.length) + '" max="' + totalCols + '" width="8" customWidth="1"/></cols>';
-        var mergeXml = '';
-        if (merges.length) {
-          mergeXml = '<mergeCells count="' + merges.length + '">';
-          for (var mg = 0; mg < merges.length; mg++) mergeXml += '<mergeCell ref="' + merges[mg] + '"/>';
-          mergeXml += '</mergeCells>';
-        }
-        var out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-        out += '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
-        out += '<sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
-        out += '<sheetFormatPr defaultRowHeight="16"/>';
-        out += cols;
-        out += '<sheetData>' + rows.join("") + '</sheetData>';
-        out += mergeXml;
-        out += '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/>';
+        out += '<pageMargins left="0.2" right="0.2" top="0.3" bottom="0.3" header="0.15" footer="0.15"/>';
+        out += '<pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/>';
         out += '</worksheet>';
         return out;
       }
 
       function buildAttendanceXlsx(year, month, members, entries) {
+        var sheet1Xml = buildAttendanceSheet1Xml(year, month, members, entries);
+        var sheetXmlEscape = ATT_XL_SHEET_NAME.replace(/'/g, "''");
+        var maxRow = 1, rxRow = /<row r="(\d+)"/g, mx;
+        while ((mx = rxRow.exec(sheet1Xml))) maxRow = parseInt(mx[1], 10);
+        var lastColL = attColLetter(attDaysInMonth(year, month) + 3);
+        var printArea = "'" + sheetXmlEscape + "'!$A$1:$" + lastColL + "$" + maxRow;
         var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
           '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
           '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
           '<Default Extension="xml" ContentType="application/xml"/>' +
           '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
           '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
-          '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
           '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
           '</Types>';
         var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
@@ -10478,16 +10714,15 @@
         var workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
           '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
           '<sheets>' +
-          '<sheet name="사전휴가 및 부재현황" sheetId="1" r:id="rId1"/>' +
-          '<sheet name="개인별_월간_요약" sheetId="2" r:id="rId2"/>' +
+          '<sheet name="' + xmlEscape(ATT_XL_SHEET_NAME) + '" sheetId="1" r:id="rId1"/>' +
           '</sheets>' +
+          '<definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">' + xmlEscape(printArea) + '</definedName></definedNames>' +
           '<calcPr calcId="191029" fullCalcOnLoad="1"/>' +
           '</workbook>';
         var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
           '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
           '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
-          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>' +
-          '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
           '</Relationships>';
         var files = [
           { name: "[Content_Types].xml", data: utf8Bytes(contentTypes) },
@@ -10495,12 +10730,12 @@
           { name: "xl/workbook.xml", data: utf8Bytes(workbook) },
           { name: "xl/_rels/workbook.xml.rels", data: utf8Bytes(wbRels) },
           { name: "xl/styles.xml", data: utf8Bytes(attXlsxStylesXml()) },
-          { name: "xl/worksheets/sheet1.xml", data: utf8Bytes(buildAttendanceSheet1Xml(year, month, members, entries)) },
-          { name: "xl/worksheets/sheet2.xml", data: utf8Bytes(buildAttendanceSheet2Xml(year, month, members, entries)) }
+          { name: "xl/worksheets/sheet1.xml", data: utf8Bytes(sheet1Xml) }
         ];
+        var yy = String(year).slice(-2);
         return {
           bytes: attZipStore(files),
-          filename: "사전휴가_부재현황_" + year + "-" + pad2(month + 1) + ".xlsx"
+          filename: yy + "년" + pad2(month + 1) + "월_사전년차_일괄표.xlsx"
         };
       }
 
@@ -11753,7 +11988,11 @@
         if (el.boardAdminBar) el.boardAdminBar.hidden = !manager;
         if (el.boardAdminTip) el.boardAdminTip.hidden = !manager;
         if (el.boardAdminLockedNote) el.boardAdminLockedNote.hidden = !(adminRole && !state.adminUnlocked);
-        if (el.boardAdminRoleNote) el.boardAdminRoleNote.textContent = isOperator() ? "📋 근태운영자" : (adminRole && state.adminUnlocked ? "👑 관리자" : "");
+        if (el.boardAdminRoleNote) {
+          el.boardAdminRoleNote.textContent = isOperator() ? "📋 근태운영자" : (adminRole && state.adminUnlocked ? "👑 관리자" : "");
+          el.boardAdminRoleNote.title = adminActive() ? "눌러서 회원 관리 열기" : "";
+          el.boardAdminRoleNote.classList.toggle("is-clickable", adminActive());
+        }
         if (el.boardGeoBtn) el.boardGeoBtn.hidden = !adminActive();
         if (el.boardGreetingSettingsBtn) el.boardGreetingSettingsBtn.hidden = !manager;
         if (el.boardBannerBtn) el.boardBannerBtn.hidden = !manager;
@@ -13864,7 +14103,11 @@
         el.adminBtn.addEventListener("click", onAdminBtnClick);
         el.profileClose.addEventListener("click", closeProfileModal);
         el.profileCloseBtn.addEventListener("click", closeProfileModal);
-        el.profileAdminBtn.addEventListener("click", function () { closeProfileModal(); onAdminBtnClick(); });
+        el.profileAdminBtn.addEventListener("click", function () {
+          closeProfileModal();
+          if (!isAdminUser()) return;
+          if (state.adminUnlocked) openAdminPanel(); else openAdminPinModal("panel");
+        });
         el.profileLogoutBtn.addEventListener("click", onProfileLogout);
         el.profileModal.addEventListener("click", function (e) {
           if (e.target === el.profileModal) closeProfileModal();
@@ -14107,6 +14350,17 @@
         if (el.attEntryCancel) el.attEntryCancel.addEventListener("click", closeAttEntryModal);
         if (el.attEntrySave) el.attEntrySave.addEventListener("click", onAttEntrySave);
         if (el.attEntryDelete) el.attEntryDelete.addEventListener("click", onAttEntryDelete);
+        if (el.attCalToggle) el.attCalToggle.addEventListener("click", function () { setAttCalOpen(!att.calOpen); });
+        if (el.attMiniPrev) el.attMiniPrev.addEventListener("click", function () { attMiniShift(-1); });
+        if (el.attMiniNext) el.attMiniNext.addEventListener("click", function () { attMiniShift(1); });
+        if (el.attMiniClear) el.attMiniClear.addEventListener("click", function () {
+          att.modalDates = [];
+          att.deleteArmed = false;
+          if (el.attEntryDelete) el.attEntryDelete.textContent = "삭제";
+          showAttEntryError("");
+          renderAttMiniCal();
+          renderAttEntryDateLine();
+        });
         if (el.attEntryModal) el.attEntryModal.addEventListener("click", function (e) { if (e.target === el.attEntryModal) closeAttEntryModal(); });
         if (el.attMemoInput) el.attMemoInput.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); onAttEntrySave(); } });
         if (el.attShareClose) el.attShareClose.addEventListener("click", closeAttShareModal);
@@ -14114,12 +14368,13 @@
         if (el.attShareModal) el.attShareModal.addEventListener("click", function (e) { if (e.target === el.attShareModal) closeAttShareModal(); });
         if (el.attShareMonthBtn) el.attShareMonthBtn.addEventListener("click", function () { attSendToCalendar("month"); });
         if (el.attShareAllBtn) el.attShareAllBtn.addEventListener("click", function () { attSendToCalendar("all"); });
-        if (el.attAdminUnlockBtn) el.attAdminUnlockBtn.addEventListener("click", openAdminPinModal);
+        if (el.attAdminUnlockBtn) el.attAdminUnlockBtn.addEventListener("click", function () { openAdminPinModal("panel"); });
         if (el.attAdminPrev) el.attAdminPrev.addEventListener("click", function () { attAdminShift(-1); });
         if (el.attAdminNext) el.attAdminNext.addEventListener("click", function () { attAdminShift(1); });
         if (el.attAdminThisMonth) el.attAdminThisMonth.addEventListener("click", function () { var n = new Date(); att.adminYear = n.getFullYear(); att.adminMonth = n.getMonth(); att.adminLoadedKey = ""; att.adminError = null; syncAttendanceAdmin(false); });
         if (el.attAdminNextMonth) el.attAdminNextMonth.addEventListener("click", function () { var n = new Date(); var y = n.getFullYear(), m = n.getMonth() + 1; if (m > 11) { m = 0; y += 1; } att.adminYear = y; att.adminMonth = m; att.adminLoadedKey = ""; att.adminError = null; syncAttendanceAdmin(false); });
         if (el.attExcelBtn) el.attExcelBtn.addEventListener("click", downloadAttendanceExcel);
+        if (el.attExcelShareBtn) el.attExcelShareBtn.addEventListener("click", shareAttendanceExcel);
 
         /* 🪪 출근판 */
         if (el.tabBoard) el.tabBoard.addEventListener("click", enterBoardView);
@@ -14147,7 +14402,10 @@
           }
           el.boardRadiusSelect.value = found && v ? v : "custom";
         });
-        if (el.boardAdminUnlockBtn) el.boardAdminUnlockBtn.addEventListener("click", openAdminPinModal);
+        if (el.boardAdminUnlockBtn) el.boardAdminUnlockBtn.addEventListener("click", function () { openAdminPinModal("board"); });
+        if (el.boardAdminRoleNote) el.boardAdminRoleNote.addEventListener("click", function () {
+          if (adminActive()) openAdminPanel();
+        });
         if (el.boardEditClose) el.boardEditClose.addEventListener("click", closeBoardEditModal);
         if (el.boardEditCancel) el.boardEditCancel.addEventListener("click", closeBoardEditModal);
         if (el.boardEditSave) el.boardEditSave.addEventListener("click", function () { onBoardEditSave(); });
@@ -14347,9 +14605,11 @@
           "attSumMonthLabel", "attSumMonth", "attSumYearLabel", "attSumYear", "attShareBtn",
           "attAdminLock", "attAdminUnlockBtn", "attAdminContent", "attAdminPrev", "attAdminNext",
           "attAdminTitle", "attAdminSub", "attAdminThisMonth", "attAdminNextMonth",
-          "attExcelBtn", "attAdminMsg", "attConnBannerAdmin", "attAdminStats",
+          "attExcelBtn", "attExcelShareBtn", "attExportHint", "attAdminMsg", "attConnBannerAdmin", "attAdminStats",
           "attAdminGridWrap", "attAdminMemberWrap", "attAdminDayTableWrap",
           "attEntryModal", "attEntryTitle", "attEntryClose", "attEntryDateText",
+          "attCalToggle", "attMiniCal", "attMiniTitle", "attMiniPrev", "attMiniNext", "attMiniGrid",
+          "attMiniCount", "attMiniDates", "attMiniClear",
           "attTypeQuickChips", "attTypeGroupChips", "attCustomWrap", "attCustomInput",
           "attMemoInput", "attEntryError", "attEntryDelete", "attEntryCancel", "attEntrySave",
           "attShareModal", "attShareClose", "attShareMonthText", "attShareAllText",
@@ -15057,11 +15317,14 @@
             attWorkdaysInMonth: attWorkdaysInMonth,
             computeAttendanceMonth: computeAttendanceMonth,
             attShareItems: attShareItems,
+            attModalDateList: attModalDateList,
+            attCalDateChip: attCalDateChip,
             attBuildShareUrl: attBuildShareUrl,
             base64Utf8Encode: base64Utf8Encode,
             buildAttendanceXlsx: buildAttendanceXlsx,
             buildAttendanceSheet1Xml: buildAttendanceSheet1Xml,
-            buildAttendanceSheet2Xml: buildAttendanceSheet2Xml,
+            getDefaultExportMonth: getDefaultExportMonth,
+            attDefaultExportYearMonth: attDefaultExportYearMonth,
             syncAttendanceAdmin: syncAttendanceAdmin,
             board: board,
             boardSetCols: boardSetCols,
