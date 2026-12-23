@@ -1,22 +1,40 @@
 {
   "id": "./",
-  "name": "기아공지 (Kiamoon 공지 · 회의록)",
+  "name": "기아공지",
   "short_name": "기아공지",
-  "description": "Kiamoon 공지 · 회의록 — 우리 회사 공용 공지함",
+  "description": "기아공지 — 조립2부 DOOR B그룹 공지 · 회의록 · 출근판",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F3F5F8",
-  "theme_color": "#F3F5F8",
-  "launch_handler": { "client_mode": "focus-existing" },
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "launch_handler": { "client_mode": ["focus-existing", "auto"] },
   "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
