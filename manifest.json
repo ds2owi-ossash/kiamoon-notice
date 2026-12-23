@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "기아공지 (Kiamoon 공지 · 회의록)",
+  "short_name": "기아공지",
+  "description": "Kiamoon 공지 · 회의록 — 우리 회사 공용 공지함",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F5F8",
+  "theme_color": "#F3F5F8",
+  "launch_handler": { "client_mode": "focus-existing" },
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
