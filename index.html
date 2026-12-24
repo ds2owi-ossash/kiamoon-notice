@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 기아공지 v17.2 (2026-12-24) -->
+<!-- 기아공지 v17.2-lock (2026-12-24) -->
 <html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -4149,9 +4149,93 @@
       .st-indirect .st-blank, .st-floor2 .st-blank { height: 14px !important; }
       .st-gap td { height: 14px !important; }
     }
+
+    /* ============================================================
+       🔒 v17.2-lock: 점검 중 잠금 (관리자 전용 · 2026-12-24)
+       - 잠금 상태(body.maint-lock-on)에서는 잠금 화면만 보이고
+         앱(#app) · 입장(#gate) · 오버레이는 display:none 으로 가린다.
+       ============================================================ */
+    #maintLock[hidden] { display: none !important; }
+    .maint-lock {
+      position: fixed; inset: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px 20px; box-sizing: border-box;
+      background: linear-gradient(165deg, #081A33 0%, #0B1F3A 48%, #12325E 100%);
+      color: #FFFFFF; font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .maint-lock-card {
+      width: 100%; max-width: 360px; box-sizing: border-box;
+      background: #FFFFFF; color: #0B1F3A;
+      border-radius: 22px; padding: 36px 24px 24px;
+      text-align: center;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.42);
+    }
+    .maint-lock-title {
+      margin: 0 0 10px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+      color: #0B1F3A; line-height: 1.35; word-break: keep-all;
+    }
+    .maint-lock-desc { margin: 0 0 26px; font-size: 14px; color: #5B6270; line-height: 1.5; }
+    .maint-lock-admin-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 40px; padding: 0 18px;
+      border-radius: 10px; border: 1px solid rgba(11, 31, 58, 0.22);
+      background: #F4F6F9; color: #0B1F3A; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .maint-lock-admin-btn:active { background: #E7EBF1; }
+    .maint-admin-form { margin-top: 4px; text-align: left; }
+    .maint-admin-label { display: block; margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: #344054; }
+    .maint-admin-input {
+      width: 100%; box-sizing: border-box; height: 46px; padding: 0 14px;
+      border-radius: 12px; border: 1px solid rgba(11, 31, 58, 0.22);
+      background: #F4F6F9; color: #0B1F3A; font: inherit; font-size: 16px; letter-spacing: 0.18em;
+      outline: none;
+    }
+    .maint-admin-input:focus { border-color: #0B1F3A; box-shadow: 0 0 0 3px rgba(11, 31, 58, 0.12); }
+    .maint-admin-error { margin: 8px 0 0; font-size: 12.5px; color: #B42318; }
+    .maint-admin-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .maint-admin-actions button {
+      flex: 1 1 0; min-height: 42px; border-radius: 11px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(11, 31, 58, 0.22); background: #FFFFFF; color: #0B1F3A;
+    }
+    .maint-admin-actions button[type="submit"] { background: #0B1F3A; border-color: #0B1F3A; color: #FFFFFF; }
+    .maint-admin-actions button:disabled { opacity: 0.6; }
+    .maint-lock-card.shake { animation: maintShake 0.34s ease; }
+    @keyframes maintShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    body.maint-lock-on > *:not(#maintLock):not(script):not(style):not(link) { display: none !important; }
   </style>
 </head>
 <body>
+
+  <!-- ============================================================
+       🔒 v17.2-lock: 점검 중 잠금 화면 (관리자 전용 · 2026-12-24)
+       - 잠금 중에는 이 화면만 보이고 앱(#app) · 입장(#gate)은 display:none
+       - ‘관리자 열기’ → 기존 관리자 비밀번호(app_settings.admin_pin) 확인
+       - 비밀번호·개인정보는 이 화면에 적지 않는다
+       ============================================================ -->
+  <section id="maintLock" class="maint-lock" role="dialog" aria-modal="true" aria-labelledby="maintLockTitle" hidden>
+    <div id="maintLockCard" class="maint-lock-card">
+      <h1 id="maintLockTitle" class="maint-lock-title">🔒 현재 관리자 점검 중입니다</h1>
+      <p class="maint-lock-desc">잠시 후 다시 이용해 주세요.</p>
+      <button id="maintAdminOpenBtn" class="maint-lock-admin-btn" type="button">관리자 열기</button>
+      <form id="maintAdminForm" class="maint-admin-form" novalidate hidden>
+        <label class="maint-admin-label" for="maintAdminPin">관리자 비밀번호</label>
+        <input id="maintAdminPin" class="maint-admin-input" type="password" inputmode="numeric"
+               autocomplete="off" maxlength="8" placeholder="비밀번호" aria-label="관리자 비밀번호" />
+        <p id="maintAdminError" class="maint-admin-error" role="alert" hidden></p>
+        <div class="maint-admin-actions">
+          <button id="maintAdminCancel" type="button">취소</button>
+          <button id="maintAdminConfirm" type="submit">확인</button>
+        </div>
+      </form>
+    </div>
+  </section>
 
   <!-- ============================================================
        입장 게이트 (정회원 사번+이름 / 게스트 입장 코드)
@@ -5690,6 +5774,9 @@
       var FAMILY_NOTICE_RECENT_DAYS = 7;
       var BIRTHDAY_WINDOW_DAYS = 3;
       var SS_ADMIN_UNLOCK = "kiamoon_admin_unlock_v1";
+      /* 🔒 v17.2-lock: 점검 중 잠금 (관리자 전용 · 2026-12-24). false 로 바꾸면 잠금 해제 */
+      var MAINTENANCE_LOCK = true;
+      var maintGateUnlocked = false; /* 이번 화면에서 관리자 비밀번호를 확인해 정회원 로그인 화면을 연 상태(저장 안 함) */
 
       var ALARM_POLL_MS = 20000;        /* 앱이 열려 있는 동안 알람 확인 주기 */
       var ALARM_WINDOW_MS = 3600000;    /* 알람 시각이 지난 뒤에도 1시간 안이면 울림 */
@@ -6814,7 +6901,112 @@
         showGuestError("");
       }
 
+      /* ============================================================
+         🔒 v17.2-lock: 점검 중 잠금 (관리자 전용)
+         - MAINTENANCE_LOCK = true 인 동안 비관리자(게스트·정회원·근태운영자)는
+           잠금 화면만 보고, 공지·사전 년차·출근판·S/T 배치표에 접근할 수 없다.
+         - localStorage 에 저장된 관리자 세션(isAdminUser())은 자동 통과.
+         - ‘관리자 열기’는 기존 관리자 비밀번호(app_settings.admin_pin)를 확인하고
+           회원 명단의 role=admin 계정으로 연다.
+         ============================================================ */
+      function maintPass() { return !MAINTENANCE_LOCK || isAdminUser(); }
+      function showMaintError(message) {
+        if (!el.maintAdminError) return;
+        if (!message) { el.maintAdminError.hidden = true; el.maintAdminError.textContent = ""; return; }
+        el.maintAdminError.textContent = message;
+        el.maintAdminError.hidden = false;
+      }
+      function showLock() {
+        try { closeAllOverlays(); } catch (e0) { /* ignore */ }
+        if (el.boot) el.boot.hidden = true;
+        if (el.gate) el.gate.hidden = true;
+        if (el.app) el.app.hidden = true;
+        document.body.classList.add("maint-lock-on");
+        if (el.maintLock) el.maintLock.hidden = false;
+        if (el.maintAdminForm) el.maintAdminForm.hidden = true;
+        if (el.maintAdminOpenBtn) el.maintAdminOpenBtn.hidden = false;
+        if (el.maintAdminPin) el.maintAdminPin.value = "";
+        showMaintError("");
+        try { window.scrollTo(0, 0); } catch (e1) { /* ignore */ }
+      }
+      function hideLock() {
+        document.body.classList.remove("maint-lock-on");
+        if (el.maintLock) el.maintLock.hidden = true;
+        if (el.maintAdminForm) el.maintAdminForm.hidden = true;
+        if (el.maintAdminOpenBtn) el.maintAdminOpenBtn.hidden = false;
+        if (el.maintAdminPin) el.maintAdminPin.value = "";
+        showMaintError("");
+      }
+      function onMaintAdminOpen() {
+        if (el.maintAdminOpenBtn) el.maintAdminOpenBtn.hidden = true;
+        if (el.maintAdminForm) el.maintAdminForm.hidden = false;
+        showMaintError("");
+        if (el.maintAdminPin) {
+          el.maintAdminPin.value = "";
+          setTimeout(function () { try { el.maintAdminPin.focus(); } catch (e) { /* ignore */ } }, 30);
+        }
+      }
+      function onMaintAdminCancel() {
+        if (el.maintAdminForm) el.maintAdminForm.hidden = true;
+        if (el.maintAdminOpenBtn) el.maintAdminOpenBtn.hidden = false;
+        if (el.maintAdminPin) el.maintAdminPin.value = "";
+        showMaintError("");
+      }
+      async function onMaintAdminSubmit(e) {
+        if (e) e.preventDefault();
+        var pin = String(el.maintAdminPin.value || "").trim();
+        if (!pin) { showMaintError("관리자 비밀번호를 넣어 주세요."); return; }
+        if (el.maintAdminConfirm) el.maintAdminConfirm.disabled = true;
+        try {
+          var settings = null;
+          try { settings = await fetchSettings(); } catch (e0) { settings = state.settings || DEFAULT_SETTINGS; }
+          var expected = String((settings && settings.admin_pin) || DEFAULT_SETTINGS.admin_pin);
+          if (pin !== expected) {
+            showMaintError("비밀번호가 올바르지 않아요. 다시 확인해 주세요.");
+            if (el.maintLockCard) {
+              el.maintLockCard.classList.remove("shake");
+              void el.maintLockCard.offsetWidth;
+              el.maintLockCard.classList.add("shake");
+            }
+            try { el.maintAdminPin.select(); } catch (e1) { /* ignore */ }
+            return;
+          }
+          /* 회원 명단에서 활성 관리자(role = admin) 계정을 서버 기준으로 확인해 연다 */
+          var adminRow = null;
+          try {
+            var rows = await fetchMembers();
+            for (var i = 0; i < rows.length; i++) {
+              var r = rows[i];
+              if (r && r.active !== false && normalizeRole(r.role) === "admin") { adminRow = r; break; }
+            }
+          } catch (eM) { adminRow = null; }
+          if (adminRow) {
+            state.user = memberStateFromRow(adminRow);
+            state.adminUnlocked = true;
+            state.duplicateKicked = false;
+            try { sessionStorage.setItem(SS_ADMIN_UNLOCK, state.user.empId); } catch (e2) { /* ignore */ }
+            writeSessionFromUser();
+            try { registerSessionToken(state.user.empId); } catch (eTok) { /* ignore */ }
+            hideLock();
+            openApp();
+            toast("👑 관리자 모드로 열었어요!");
+            return;
+          }
+          /* 관리자 계정을 확인하지 못하면 기존 정회원 로그인 화면으로 */
+          maintGateUnlocked = true;
+          hideLock();
+          showGate("member");
+        } catch (err) {
+          showMaintError(authErrorText(err, "관리자 비밀번호를 확인하지 못했습니다."));
+        } finally {
+          if (el.maintAdminConfirm) el.maintAdminConfirm.disabled = false;
+        }
+      }
+
       function showGate(tab, message) {
+        /* 🔒 잠금 중에는 관리자 확인을 거치지 않으면 입장 화면 대신 잠금 화면만 */
+        if (!maintPass() && !maintGateUnlocked) { showLock(); return; }
+        hideLock();
         setGateTab(tab || state.gateTab || "member");
         if (message) showGateError(message);
         if (el.boot) el.boot.hidden = true;
@@ -6903,6 +7095,14 @@
       }
 
       function openApp() {
+        /* 🔒 잠금 중에는 관리자 세션만 통과 — 비관리자는 데이터를 불러오지 않고 잠금 화면만 */
+        if (!maintPass()) {
+          state.user = null;
+          state.adminUnlocked = false;
+          showLock();
+          return;
+        }
+        hideLock();
         if (el.boot) el.boot.hidden = true;
         el.gate.hidden = true;
         el.app.hidden = false;
@@ -17355,6 +17555,10 @@
          이벤트 연결
          ============================================================ */
       function bindEvents() {
+        /* 🔒 v17.2-lock: 점검 중 잠금 화면 */
+        if (el.maintAdminOpenBtn) el.maintAdminOpenBtn.addEventListener("click", onMaintAdminOpen);
+        if (el.maintAdminCancel) el.maintAdminCancel.addEventListener("click", onMaintAdminCancel);
+        if (el.maintAdminForm) el.maintAdminForm.addEventListener("submit", onMaintAdminSubmit);
         el.gateForm.addEventListener("submit", onGateSubmit);
         el.guestForm.addEventListener("submit", onGuestSubmit);
         el.gateTabMember.addEventListener("click", function () { setGateTab("member"); try { el.gateEmpId.focus(); } catch (e) { /* ignore */ } });
@@ -17930,6 +18134,7 @@
          ============================================================ */
       function cacheEls() {
         var ids = [
+          "maintLock", "maintLockCard", "maintAdminOpenBtn", "maintAdminForm", "maintAdminPin", "maintAdminError", "maintAdminCancel", "maintAdminConfirm",
           "boot", "gate", "gateCard", "gateForm", "gateSub", "gateError",
           "gateTabMember", "gateTabGuest", "gateEmpId", "gateName", "gateSubmit", "gateIcon",
           "guestForm", "guestCodeInput", "guestEye", "guestError", "guestSubmit",
@@ -18078,6 +18283,11 @@
         var s = readSession();
         if (!s) {
           showGate("member");
+          return;
+        }
+        /* 🔒 v17.2-lock: 잠금 중에는 관리자 세션만 통과 — 비관리자 세션은 확인·로딩 없이 잠금 화면만 */
+        if (MAINTENANCE_LOCK && !(s.kind === "member" && s.role === "admin") && !maintGateUnlocked) {
+          showLock();
           return;
         }
         if (el.boot) el.boot.hidden = false;
@@ -18707,6 +18917,8 @@
             getVisibleNotices: getVisibleNotices,
             isGuest: isGuest,
             isAdminUser: isAdminUser,
+            maintPass: maintPass,
+            MAINTENANCE_LOCK: MAINTENANCE_LOCK,
             canEditNotice: canEditNotice,
             setGateTab: setGateTab,
             readSession: readSession,
