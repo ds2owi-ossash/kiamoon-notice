@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 기아공지 v16.1 (2026-12-24) -->
+<!-- 기아공지 v17.2 (2026-12-24) -->
 <html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -2626,6 +2626,20 @@
       padding: 0 7% 4.2%;
       z-index: 3;
     }
+    /* v17.2: 카드판 최소 표시 — 근속년(입사년도 · 근속 N년). 일반 정회원은 근속년·이름·부재 사유만 본다 */
+    .board-tile-tenure {
+      display: block;
+      font-size: 8.2cqw;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .board-tile.state-off .board-tile-tenure { color: #6B7280; }
+    .board-tile.state-none .board-tile-tenure { color: #64748B; }
     .board-tile-name {
       display: block;
       font-size: calc(13px * var(--font-scale, 1));
@@ -2783,7 +2797,10 @@
       height: 24%;
       z-index: 3;
       display: flex;
-      align-items: flex-end;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 0.9cqw;
       padding: 0 7% 5%;
     }
     .board-tile.state-absent .board-tile-name { font-size: calc(12px * var(--font-scale, 1)); font-size: 13.4cqw; }
@@ -3212,7 +3229,7 @@
       position: absolute;
       top: 27.4%;
       left: 50%;
-      width: 67%;
+      width: 56%;     /* v17.2: 근속년 줄이 들어가도 사진과 이름이 겹치지 않게 67%→56% */
       height: auto;
       aspect-ratio: 1 / 1;
       transform: translateX(-50%);
@@ -3230,12 +3247,15 @@
     /* 퇴근 카드: 아래 ‘퇴근·이름·수고하셨습니다’와 겹치지 않게 사진을 조금 줄여 가운데 위쪽에 둔다 */
     .board-tile.state-off .badge-photo {
       top: 27.5%;
-      width: 54%;
+      width: 50%;     /* v17.2: 54%→50% — 근속년 줄과 겹치지 않게 */
       border: 0;
       box-shadow: none;
     }
     /* 7열 한눈에(작은 카드)에서는 모서리만 살짝 둥글게 — 사진이 카드에 자연스럽게 녹아들도록 */
     #boardView.board-cols-7 .badge-photo { border-radius: 4px; }
+    /* v17.2: 일반 정회원 카드 — 글자가 근속년·이름뿐이라 사진을 큼직하게 */
+    .board-tile.is-member-view .badge-photo { width: 74%; }
+    .board-tile.is-member-view.state-off .badge-photo { width: 70%; }
 
     /* ---------- 출근 체크 카드: 내 사진 · 인사 팝업 다시 켜기 ---------- */
     .board-check-tools { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
@@ -4019,6 +4039,21 @@
     .st-dot.off { background: #111317; }
     .st-dot.none { background: #CBD5E1; }
     .st-dot.out { background: transparent; border: 1.5px dashed #94A3B8; }
+    /* v17: 특근미참석 범례 점 · 기준 날짜 바 · 부재 현황 바 */
+    .st-dot.ot { background: #FEE2E2; border: 1.8px solid #DC2626; }
+    .st-date-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .st-date-label { font-size: calc(12px * var(--font-scale, 1)); font-weight: 850; color: var(--text); }
+    .st-date-nav { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 18px; font-weight: 800; line-height: 1; cursor: pointer; color: var(--text); }
+    .st-date-input { height: 34px; border-radius: 10px; border: 1px solid var(--border); padding: 0 8px; font: inherit; font-size: calc(13px * var(--font-scale, 1)); font-weight: 800; background: var(--surface); color: var(--text); }
+    .st-date-today { height: 34px; padding: 0 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font: inherit; font-size: calc(12px * var(--font-scale, 1)); font-weight: 800; cursor: pointer; color: var(--text); }
+    .st-date-hint { font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 800; color: #C2410C; }
+    .st-absent-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; padding: 6px 9px; border-radius: 10px; background: #FEF2F2; border: 1px solid #FCA5A5; font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 700; color: #7F1D1D; }
+    .st-absent-bar.is-empty { background: var(--surface); border-color: var(--border); color: var(--muted); }
+    .st-absent-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2E8F0; color: #334155; font-weight: 800; }
+    /* v17.2: 사람 이름은 검정 글씨 — 빨강은 라벨(특근미참석)에만, 이름은 검정 굵게 */
+    .st-absent-pill.is-ot { background: #FEE2E2; border-color: #DC2626; color: #111827; font-weight: 800; }
+    .st-absent-pill.is-ot .st-pill-ot-label { color: #B91C1C; font-weight: 900; }
+    .st-absent-pill.is-normal { background: #FEF9C3; border-color: #EAB308; color: #854D0E; }
     .st-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .st-actions .btn, .st-edit-bar .btn { min-height: 38px; border-radius: 10px; font-size: calc(12.5px * var(--font-scale, 1)); }
     .st-edit-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
@@ -4041,11 +4076,14 @@
     .st-meta-date { border: 0 !important; text-align: right !important; font-size: 13px; font-weight: 700; padding: 0 4px 3px 0 !important; }
     .st-label { font-size: 12px; font-weight: 800; }
     /* v16.1: 세로 성명 — writing-mode 대신 글자별 span을 1자 폭 상자에 위→아래로 쌓는다 (삼성 브라우저에서 3글자가 오른쪽→왼쪽 2열로 꺾이던 버그 수정) */
-    .st-vname { display: inline-block; width: 1.05em; text-align: center; line-height: 1.05; vertical-align: middle; }
-    .st-vchar { display: inline-block; width: 1em; line-height: 1.05; }
+    /* v17.1: 세로 성명 — 글자 사이 간격(line-height 1·gap 0·padding 0)을 촘촘히 해 위아래로 붕 뜨지 않게 */
+    .st-vname { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; width: 1.05em; text-align: center; line-height: 1; vertical-align: middle; letter-spacing: 0; }
+    .st-vchar { display: block; width: 1em; height: 1em; line-height: 1; }
+    .st-vname.st-vlong { font-size: 0.8em; }   /* 4글자 이상 성명도 잘리지 않게 글자만 축소 */
     .st-label-v { font-size: 12px; font-weight: 800; line-height: 1.05; }
-    .st-name-v { font-size: 15px; font-weight: 500; line-height: 1.05; height: 78px; }
-    .st-empty-cell { height: 78px; }
+    /* v17.1: 성명 행 78px→56px(-28%) · 글자 15→14px · 줄간격 1.0 */
+    .st-name-v { font-size: 14px; font-weight: 500; line-height: 1; height: 56px; }
+    .st-empty-cell { height: 56px; }
     .st-st { font-size: 11px; font-weight: 700; letter-spacing: -0.02em; height: 19px; white-space: nowrap; padding: 0 !important; }
     .st-sub { font-size: 9.5px; font-weight: 500; height: 17px; white-space: nowrap; overflow: hidden; letter-spacing: -0.02em; padding: 0 !important; }
     .st-process { font-size: 8.5px; font-weight: 500; line-height: 1.15; height: 32px; padding: 1px 0 !important; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; overflow: hidden; }
@@ -4061,6 +4099,11 @@
     .st-state-dot { position: absolute; top: 2px; left: 2px; width: 7px; height: 7px; border-radius: 50%; }
     .st-name-cell.st-present .st-state-dot { background: #16A34A; }
     .st-name-cell.st-absent .st-state-dot { background: #EAB308; }
+    /* v17.2: 특근미참석자 강조 — 연빨강 #FEE2E2 배경 · 빨강 #DC2626 테두리 · 글자는 검정(#111827) 굵게
+       (사람 이름 빨간 글씨 금지 — 동양권에서 빨간 이름은 고인을 뜻하므로 배경·테두리로만 구분) */
+    .st-name-cell.st-absent.st-ot-absent { background: #FEE2E2; color: #111827 !important; box-shadow: inset 0 0 0 2.5px #DC2626; font-weight: 800; }
+    .st-name-cell.st-absent.st-ot-absent .st-vchar { color: #111827 !important; font-weight: 800; }
+    .st-name-cell.st-absent.st-ot-absent .st-state-dot { background: #DC2626; box-shadow: 0 0 0 2px #FEF2F2; }
     .st-name-cell.st-off .st-state-dot { background: #111317; }
     .st-name-cell.st-none .st-state-dot { background: #CBD5E1; }
     .st-note-mark { position: absolute; top: 1px; right: 1px; font-size: 9px; line-height: 1; }
@@ -4069,10 +4112,10 @@
     .st-indirect-wrap { grid-column: 1 / span 13; min-width: 0; }
     .st-floor2-wrap { grid-column: 18 / span 1; min-width: 0; }
     .st-indirect .st-ind-role { font-size: 9.5px; font-weight: 600; height: 17px; white-space: nowrap; padding: 0 !important; }
-    .st-indirect .st-ind-name { font-size: 14px; font-weight: 500; height: 66px; line-height: 1.05; }
+    .st-indirect .st-ind-name { font-size: 13px; font-weight: 500; height: 48px; line-height: 1; }
     .st-indirect .st-blank { height: 16px; }
     .st-floor2 .st-floor2-head { font-size: 10px; font-weight: 600; height: 17px; }
-    .st-floor2 .st-floor2-name { font-size: 14px; font-weight: 500; height: 66px; line-height: 1.05; }
+    .st-floor2 .st-floor2-name { font-size: 13px; font-weight: 500; height: 48px; line-height: 1; }
     .st-floor2 .st-blank { height: 16px; }
     .st-cell.is-drag-over { outline: 3px solid #F59E0B; outline-offset: -3px; }
     .st-cell.is-drag-src { opacity: 0.3; }
@@ -4082,11 +4125,12 @@
     .st-edit-modal .field { margin-bottom: 7px; }
     .st-edit-modal .field-label { margin: 0 0 3px; }
     @media print {
-      @page { size: A4 landscape; margin: 7mm; }
+      @page { size: A4 landscape; margin: 14mm 10mm 14mm 10mm; }
       html, body { background: #FFFFFF !important; }
       body * { visibility: hidden !important; }
       #stPrintArea, #stPrintArea * { visibility: visible !important; }
-      #stPrintArea { position: absolute; left: 0; top: 0; width: 100%; min-width: 0 !important; }
+      /* v17.1: A4 가로 위아래 14mm 여백 · 페이지 내용 높이 안에서 세로 가운데 정렬 */
+      #stPrintArea { position: absolute; left: 0; top: 0; width: 100%; height: 100%; min-width: 0 !important; display: flex; flex-direction: column; justify-content: center; }
       .st-sheet-wrap { overflow: visible !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; background: #FFFFFF !important; }
       #stView { display: block !important; }
       .st-print-area, .st-sheet-main, .st-indirect, .st-floor2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -4094,15 +4138,16 @@
       .st-print-area { --st-label-w: 34px; }
       .st-title { font-size: 26pt !important; letter-spacing: 2px; padding: 0 0 3px !important; }
       .st-meta-dept, .st-meta-date { font-size: 13pt !important; padding: 0 0 2px !important; }
-      .st-name-v, .st-empty-cell { height: 104px !important; font-size: 17pt !important; }
-      .st-st { font-size: 11.5pt !important; height: 26px !important; }
-      .st-sub { font-size: 10.5pt !important; height: 23px !important; }
-      .st-process { font-size: 9pt !important; height: 46px !important; }
+      /* v17.1: 인쇄 성명 104→74px(-29%) · 간접/2층 96→70px(-27%) · 줄간격 1로 촘촘히 */
+      .st-name-v, .st-empty-cell { height: 74px !important; font-size: 15pt !important; line-height: 1 !important; }
+      .st-st { font-size: 11.5pt !important; height: 24px !important; }
+      .st-sub { font-size: 10.5pt !important; height: 21px !important; }
+      .st-process { font-size: 9pt !important; height: 40px !important; }
       .st-label { font-size: 13pt !important; }
-      .st-indirect .st-ind-role, .st-floor2 .st-floor2-head { font-size: 9.5pt !important; height: 24px !important; }
-      .st-indirect .st-ind-name, .st-floor2 .st-floor2-name { height: 96px !important; font-size: 15pt !important; }
-      .st-indirect .st-blank, .st-floor2 .st-blank { height: 16px !important; }
-      .st-gap td { height: 18px !important; }
+      .st-indirect .st-ind-role, .st-floor2 .st-floor2-head { font-size: 9.5pt !important; height: 22px !important; }
+      .st-indirect .st-ind-name, .st-floor2 .st-floor2-name { height: 70px !important; font-size: 14pt !important; line-height: 1 !important; }
+      .st-indirect .st-blank, .st-floor2 .st-blank { height: 14px !important; }
+      .st-gap td { height: 14px !important; }
     }
   </style>
 </head>
@@ -4402,7 +4447,7 @@
           <button id="boardGeoBtn" class="btn small" type="button" hidden>📍 회사 위치/반경 설정</button>
         </div>
         <p id="boardDragHint" class="field-hint board-drag-hint" hidden>✋ 드래그 모드: 명찰을 끌어 원하는 자리에 놓으면 그 자리에 들어가고 기존 카드는 한 칸씩 뒤로 밀려요. 카드를 톡 누르면 ← 앞으로 · → 뒤로 · 📍 위치 지정 이동 · 맨 앞 · 맨 뒤 · 삭제 메뉴가 떠요.</p>
-        <p id="boardAdminTip" class="field-hint board-admin-tip" hidden>명찰 카드를 누르면 메뉴가 떠요. 원하는 항목에 체크(✓)하고 ‘저장하기’를 누르면 바로 바뀌어요. ‘📥 사전부재 불러오기’는 출근기록부에 미리 넣어 둔 연차·출장 같은 일정을 노란 카드로 한꺼번에 옮겨요.</p>
+        <p id="boardAdminTip" class="field-hint board-admin-tip" hidden>v17: 카드를 눌러 뜨던 ‘카드 부재 팝업’은 없앴어요. 부재·특근미참석은 📅 사전 년차에서 등록하면 🏭 S/T 배치표에 선택한 날짜 기준으로 자동 표시돼요. ‘📥 사전부재 불러오기’는 사전 년차에 미리 넣어 둔 연차·출장 같은 일정을 노란 카드로 한꺼번에 옮겨요.</p>
 
         <div id="boardGeoPanel" class="board-geo-panel" hidden>
           <h3 class="att-sec-title">📍 회사 위치 / 반경 설정 <span class="board-admin-only-tag">관리자 전용</span></h3>
@@ -4431,7 +4476,7 @@
           <div class="board-board-head">
             <div class="board-board-head-left">
               <h3 class="board-board-title">🪪 출근 명찰판</h3>
-              <span class="board-board-sub">명찰 카드를 누르면 관리자·근태운영자가 상태를 바꿔요</span>
+              <span class="board-board-sub">부재·특근미참석은 📅 사전 년차에 등록하면 S/T 배치표에 날짜별로 자동 표시돼요</span>
             </div>
             <div id="boardColsToggle" class="board-cols-toggle" role="group" aria-label="명찰판 보기 방식">
               <button id="boardCols7Btn" class="board-cols-btn is-active" type="button" data-board-cols="7" aria-pressed="true">7열 한눈에</button>
@@ -4471,7 +4516,16 @@
             <p id="stStatusLine" class="field-hint"></p>
           </div>
         </div>
+        <div class="st-date-bar" aria-label="S/T 배치표 기준 날짜 선택">
+          <span class="st-date-label">📅 기준 날짜</span>
+          <button id="stDatePrev" class="st-date-nav" type="button" aria-label="이전 날짜">‹</button>
+          <input id="stDateInput" class="st-date-input" type="date" aria-label="S/T 배치표 기준 날짜" />
+          <button id="stDateNext" class="st-date-nav" type="button" aria-label="다음 날짜">›</button>
+          <button id="stDateToday" class="st-date-today" type="button">오늘</button>
+          <span id="stDateHint" class="st-date-hint" role="status"></span>
+        </div>
         <div id="stLegend" class="st-legend" aria-label="출근 상태 색 안내"></div>
+        <div id="stAbsentBar" class="st-absent-bar" role="status" aria-label="선택한 날짜의 부재·특근미참석 현황"></div>
         <div class="st-actions">
           <button id="stExcelBtn" class="btn small primary" type="button">📥 엑셀 저장 (.xlsx)</button>
           <button id="stPrintBtn" class="btn small" type="button">🖨️ 인쇄하기 (A4 가로 1장)</button>
@@ -5753,11 +5807,12 @@
         { key: "edu", label: "교육/출장/검진", excel: "교육/훈련/공가/출장/파견/검진/검진결과/보건", color: "#0D9488",
           items: ["조합파견", "교육", "훈련", "공가", "출장", "파견", "검진", "검진결과", "보건"] },
         { key: "etc", label: "기타/회의", excel: "기타", color: "#D97706",
-          items: ["회의유급", "조퇴", "기타"] }
+          items: ["회의유급", "부서회의", "조퇴", "기타", "특근미참석"] }   /* v17: 부서회의 · 특근미참석 추가(둘 다 부재 인원·부재율 포함) */
       ];
       var ATT_SPECIAL_TYPE = "특근";   /* 부재율에서 제외 · 표 하단 별도 구간 */
-      var ATT_TYPE_OVERRIDE_COLOR = { "특근": "#E11D48", "회의유급": "#4F46E5", "조퇴": "#EA580C" };
-      var ATT_QUICK_TYPES = ["년차", "월차", "특근", "힐링휴가", "검진", "검진결과", "출장", "교육", "경조", "장기근속", "조퇴", "회의유급", "기타"];
+      /* v17.1: 특근 = 파랑(#2563EB) · 특근미참석 = 빨강(#DC2626) · 빠른 항목에서 두 단추를 나란히 */
+      var ATT_TYPE_OVERRIDE_COLOR = { "특근": "#2563EB", "회의유급": "#4F46E5", "조퇴": "#EA580C", "특근미참석": "#DC2626" };
+      var ATT_QUICK_TYPES = ["년차", "월차", "특근", "특근미참석", "힐링휴가", "검진", "검진결과", "출장", "교육", "경조", "장기근속", "조퇴", "회의유급", "부서회의", "기타"];
       var ATT_TYPES = [];
       (function () {
         for (var c = 0; c < ATT_CATEGORIES.length; c++) {
@@ -10530,13 +10585,12 @@
           grp.appendChild(make("p", "att-type-group-label", cat.label));
           var row = document.createElement("div");
           row.className = "att-type-chips";
+          var etcSp = cat.key === "etc" ? attTypeMeta(ATT_SPECIAL_TYPE) : null;
           for (var i = 0; i < cat.items.length; i++) {
+            /* v17.1: 기타/회의에서 특근(파랑) 바로 옆에 특근미참석(빨강)이 나란히 오도록 특근을 그 앞에 꺼워 넣는다 */
+            if (etcSp && cat.items[i] === "특근미참석") row.appendChild(makeAttTypeChip(etcSp));
             var t = attTypeMeta(cat.items[i]);
             if (t) row.appendChild(makeAttTypeChip(t));
-          }
-          if (cat.key === "etc") {
-            var sp = attTypeMeta(ATT_SPECIAL_TYPE);
-            if (sp) row.appendChild(makeAttTypeChip(sp));
           }
           grp.appendChild(row);
           el.attTypeGroupChips.appendChild(grp);
@@ -11834,7 +11888,7 @@
         { cat: "vacation", label: "년월차/의무휴/대휴/힐링",           rows: ["년차", "월차", "힐링휴가"] },
         { cat: "family",   label: "경조/근속/정년",                    rows: ["장기근속", "근무면제"] },
         { cat: "edu",      label: "교육/훈련/공가/출장/파견/검진/보건", rows: ["조합파견", "교육", "출장", "검진"] },
-        { cat: "etc",      label: "기타",                              rows: ["검진결과", "회의유급"] }
+        { cat: "etc",      label: "기타",                              rows: ["검진결과", "회의유급", "부서회의", "특근미참석"] }
       ];
 
       /* 시트1(유일한 시트): '{YY}년{MM}월 사전휴가 및 부재현황' — 사진 양식 그대로 */
@@ -12307,7 +12361,8 @@
         "검진": "사외검진",
         "검진결과": "사외검진",
         "조합파견": "조합교육",
-        "회의유급": "부서회의"
+        "회의유급": "부서회의",
+        "특근미참석": "특근 미참석"
       };
 
       /* ---------- 실물 출근판 서열 순서 (7열 × 8행 + 9행 인턴1·인턴2 = 58칸) ----------
@@ -13494,48 +13549,85 @@
       function boardReasonIsLong(reason) {
         return String(reason || "").replace(/\s/g, "").length >= 5;
       }
+
+      /* v17.2: 카드판 개인정보 최소화 — 근속년(입사년도 · 근속 N년) 문자열 */
+      function boardTenureText(empNo, name) {
+        var info = memberInfoFor(empNo, name);
+        if (!info || !info.hire_date) return "";
+        var t = computeTenure(info.hire_date);
+        if (!t) return "";
+        var hy = String(info.hire_date).slice(0, 4);
+        var serving = t.years > 0 ? ("근속 " + t.years + "년") : (t.months + "개월");
+        return hy ? (hy + "년 · " + serving) : serving;
+      }
+      function boardTenureTitle(empNo, name) {
+        var info = memberInfoFor(empNo, name);
+        if (!info || !info.hire_date) return "";
+        var t = computeTenure(info.hire_date);
+        return "근속 " + (t ? t.text : "") + " · 입사 " + info.hire_date;
+      }
       function buildBoardTile(st, slot) {
         var btn = document.createElement("button");
         btn.type = "button";
+        /* v17.2: 일반 정회원(!isBoardManager)은 근속년·이름·부재 사유만 · 사번·전화·출근 시간·거리·기준후·태그·일정·메모는 관리자·근태운영자만 */
+        var manager = isBoardManager();
         var flipNow = !!(board.flipEmp && String(board.flipEmp) === String(st.emp_no) && (Date.now() - (board.flipAt || 0) < 900));
-        btn.className = "board-tile state-" + st.state + (st.isMe ? " is-me" : "") + (st.afterStart ? " is-late" : "") + (slot && slot.tag ? " has-tag" : "") + (flipNow ? " is-flipping" : "");
+        btn.className = "board-tile state-" + st.state + (st.isMe ? " is-me" : "") + (st.afterStart ? " is-late" : "") + (manager ? "" : " is-member-view") + (slot && slot.tag ? " has-tag" : "") + (flipNow ? " is-flipping" : "");
         btn.setAttribute("data-emp", st.emp_no);
         btn.setAttribute("data-state", st.state);
         btn.setAttribute("data-name", st.name);
+        btn.setAttribute("data-view", manager ? "manager" : "member");
         btn.setAttribute("data-slot", String((slot && typeof slot.index === "number") ? slot.index + 1 : ""));
         btn.setAttribute("role", "listitem");
-        var aria = st.name + " · " + (BOARD_STATE_LABEL[st.state] || "미출근");
-        if (st.state === "present" && st.timeText) aria += " " + st.timeText + (st.afterStart ? " 기준후" : "");
-        if (st.state === "present" && st.distance_m !== null && st.distance_m !== undefined && isFinite(st.distance_m)) aria += " · 거리 " + boardFormatNumber(st.distance_m) + "m";
+        var tenTxt = boardTenureText(st.emp_no, st.name);
+        var aria = st.name + (tenTxt ? " · " + tenTxt : "") + " · " + (BOARD_STATE_LABEL[st.state] || "미출근");
+        /* 부재 사유는 일반 정회원도 본다 (현황판) */
         if (st.state === "absent" && st.reason) aria += " " + st.reason;
-        if (slot && slot.tag) aria = slot.tag + " " + aria;
+        if (manager) {
+          if (st.state === "present" && st.timeText) aria += " " + st.timeText + (st.afterStart ? " 기준후" : "");
+          if (st.state === "present" && st.distance_m !== null && st.distance_m !== undefined && isFinite(st.distance_m)) aria += " · 거리 " + boardFormatNumber(st.distance_m) + "m";
+          if (slot && slot.tag) aria = slot.tag + " " + aria;
+        }
         btn.setAttribute("aria-label", aria);
+        if (tenTxt) btn.title = boardTenureTitle(st.emp_no, st.name);
 
         var photoUrl = (st.state !== "absent") ? getBoardPhoto(st.emp_no) : "";
         var face = appendBadgeBase(btn, { shade: st.state === "off", photo: photoUrl });
         if (st.isMe) face.appendChild(make("span", "badge-me", "나"));
 
+        function pushTenure(parent) {
+          if (tenTxt) parent.appendChild(make("span", "board-tile-tenure", tenTxt));
+        }
+        function pushName(parent) {
+          if (manager && slot && slot.frameTag) parent.appendChild(makeBoardFrame(slot.frameTag, st.name));
+          else parent.appendChild(make("span", "board-tile-name", st.name));
+        }
+
         if (st.state === "present") {
           var body = make("span", "badge-body");
-          body.appendChild(make("span", "board-tile-name", st.name));
-          var status = make("span", "badge-status");
-          var pill = make("span", "badge-pill");
-          pill.appendChild(make("i", "badge-dot"));
-          pill.appendChild(make("span", "badge-state", "출근"));
-          status.appendChild(pill);
-          status.appendChild(make("span", "board-tile-time", st.timeText || "--:--"));
-          body.appendChild(status);
-          var distTxt = (st.distance_m !== null && st.distance_m !== undefined && isFinite(st.distance_m))
-            ? ("거리 " + boardFormatNumber(st.distance_m) + "m")
-            : (st.source === "daily" ? "직접 확인" : "");
-          if (distTxt || st.afterStart) {
-            var sub = make("span", "badge-sub");
-            if (distTxt) sub.appendChild(make("span", "board-tile-sub", distTxt));
-            if (st.afterStart) sub.appendChild(make("span", "board-late-tag", "기준후"));
-            body.appendChild(sub);
+          pushTenure(body);
+          pushName(body);
+          if (manager) {
+            var status = make("span", "badge-status");
+            var pill = make("span", "badge-pill");
+            pill.appendChild(make("i", "badge-dot"));
+            pill.appendChild(make("span", "badge-state", "출근"));
+            status.appendChild(pill);
+            status.appendChild(make("span", "board-tile-time", st.timeText || "--:--"));
+            body.appendChild(status);
+            var distTxt = (st.distance_m !== null && st.distance_m !== undefined && isFinite(st.distance_m))
+              ? ("거리 " + boardFormatNumber(st.distance_m) + "m")
+              : (st.source === "daily" ? "직접 확인" : "");
+            if (distTxt || st.afterStart) {
+              var sub = make("span", "badge-sub");
+              if (distTxt) sub.appendChild(make("span", "board-tile-sub", distTxt));
+              if (st.afterStart) sub.appendChild(make("span", "board-late-tag", "기준후"));
+              body.appendChild(sub);
+            }
           }
           face.appendChild(body);
         } else if (st.state === "absent") {
+          /* v17.2 보완(설빔 님): 부재 사유는 현황판에 꼭 필요한 정보라 일반 정회원에게도 그대로 보여 준다 */
           var yel = make("span", "badge-yellow");
           var ylogo = make("span", "badge-logo");
           ylogo.setAttribute("aria-hidden", "true");
@@ -13547,21 +13639,21 @@
           yel.appendChild(rbox);
           face.appendChild(yel);
           var ab = make("span", "badge-absent-bottom");
-          if (slot && slot.frameTag) ab.appendChild(makeBoardFrame(slot.frameTag, st.name));
-          else ab.appendChild(make("span", "board-tile-name", st.name));
+          pushTenure(ab);
+          pushName(ab);
           face.appendChild(ab);
         } else if (st.state === "off") {
           var ob = make("span", "badge-off-bottom");
-          ob.appendChild(make("span", "board-tile-offword", "퇴근"));
-          if (slot && slot.frameTag) ob.appendChild(makeBoardFrame(slot.frameTag, st.name));
-          else ob.appendChild(make("span", "board-tile-name", st.name));
-          ob.appendChild(make("span", "board-tile-sub board-tile-thanks", "수고하셨습니다"));
+          if (manager) ob.appendChild(make("span", "board-tile-offword", "퇴근"));
+          pushTenure(ob);
+          pushName(ob);
+          if (manager) ob.appendChild(make("span", "board-tile-sub board-tile-thanks", "수고하셨습니다"));
           face.appendChild(ob);
         } else {
           var nb = make("span", "badge-body");
-          if (slot && slot.frameTag) nb.appendChild(makeBoardFrame(slot.frameTag, st.name));
-          else nb.appendChild(make("span", "board-tile-name", st.name));
-          nb.appendChild(make("span", "badge-state-none", "미출근"));
+          pushTenure(nb);
+          pushName(nb);
+          if (manager) nb.appendChild(make("span", "badge-state-none", "미출근"));
           face.appendChild(nb);
         }
         btn.addEventListener("click", function () { onBoardTileClick(st.emp_no); });
@@ -14165,20 +14257,8 @@
           else toast("관리자나 근태운영자만 명찰을 바꿀 수 있어요.");
           return;
         }
-        var st = boardFindState(empNo);
-        if (!st) return;
-        board.editEmp = empNo;
-        board.editState = st.state === "none" ? "" : st.state;
-        board.editReason = st.state === "absent" ? (st.reason || "") : "";
-        board.editCustom = (st.state === "absent" && board.editReason !== "" && !boardReasonIsPreset(board.editReason));
-        board.editError = "";
-        board.editPhotoMsg = "";
-        renderBoardEditModal();
-        showOverlay(el.boardEditModal);
-        try {
-          var checkedRow = el.boardEditModal.querySelector(".board-pick-row.is-checked");
-          if (checkedRow && typeof checkedRow.scrollIntoView === "function") checkedRow.scrollIntoView({ block: "nearest" });
-        } catch (e) { /* ignore */ }
+        /* v17: 출근판 카드 부재 팝업 제거 — 부재·특근미참석은 📅 사전 년차에서 등록하고 S/T 배치표에 자동 표시 */
+        toast("부재·특근미참석은 📅 사전 년차에서 등록해 주세요. (카드 부재 팝업은 없앴어요)");
       }
       function closeBoardEditModal() {
         if (!el.boardEditModal || el.boardEditModal.hidden) return;
@@ -15213,6 +15293,64 @@
         if (stObj.state === "absent" && stObj.reason) lbl += " · " + stObj.reason;
         return lbl;
       }
+      /* ===== v17: S/T 배치표 날짜 연동 · 특근미참석 강조 도우미 ===== */
+      function stDatePretty(ymd) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ""));
+        if (!m) return String(ymd || "");
+        var wd = ["일", "월", "화", "수", "목", "금", "토"][new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10)).getDay()];
+        return m[1] + "." + m[2] + "." + m[3] + " (" + wd + ")";
+      }
+      function stIsOtAbsentState(so) {
+        if (!so || so.state !== "absent") return false;
+        if (String(so.scheduleType || "") === "특근미참석") return true;
+        return String(so.reason || "").replace(/\s+/g, "") === "특근미참석";
+      }
+      function stSetDate(ymd) {
+        var v = String(ymd || "").slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { renderStLayout(); return; }
+        if (board.date === v && board.loadedKey === v && !board.loading) { renderStLayout(); return; }
+        board.date = v;
+        board.loadedKey = "";
+        board.error = null;
+        board.loading = false;
+        board.checkMsg = "";
+        board.checkMsgError = false;
+        board.adminMsg = "";
+        board.rows = [];
+        board.scheduleRows = [];
+        renderStLayout();
+        loadBoard(true);
+      }
+      function renderStAbsentBar(stateMap) {
+        var bar = el.stAbsentBar;
+        if (!bar) return;
+        clear(bar);
+        var L = getStLayout();
+        var sel = /^\d{4}-\d{2}-\d{2}$/.test(String(board.date || "")) ? board.date : todayStr();
+        var seen = {}, normal = [], ot = [];
+        function look(nm) {
+          if (!nm || seen[nm]) return;
+          seen[nm] = true;
+          var so = stateMap[nm];
+          if (!so || so.state !== "absent") return;
+          if (stIsOtAbsentState(so)) ot.push(nm);
+          else normal.push(nm + "(" + (so.reason || "부재") + ")");
+        }
+        L.rh.concat(L.lh, L.indirect, L.floor2).forEach(function (it) { if (it && it.name) look(it.name); });
+        if (!normal.length && !ot.length) {
+          bar.className = "st-absent-bar is-empty";
+          bar.appendChild(make("span", "st-absent-pill", "✅ " + stDatePretty(sel) + " 부재 없음"));
+          return;
+        }
+        bar.className = "st-absent-bar";
+        bar.appendChild(make("span", "st-date-label", "📋 " + stDatePretty(sel) + " 부재 현황"));
+        bar.appendChild(make("span", "st-absent-pill is-normal", "🟡 부재 " + normal.length + "명" + (normal.length ? " — " + normal.join(", ") : "")));
+        /* v17.2: 라벨(특근미참석)만 빨강, 사람 이름은 검정 글씨 */
+        var otPill = make("span", "st-absent-pill is-ot");
+        otPill.appendChild(make("span", "st-pill-ot-label", "🔴 특근미참석 " + ot.length + "명"));
+        if (ot.length) otPill.appendChild(document.createTextNode(" — " + ot.join(", ")));
+        bar.appendChild(otPill);
+      }
 
       function enterStView() {
         if (!isMember()) { toast("정회원만 S/T 배치표를 볼 수 있어요."); return; }
@@ -15249,6 +15387,7 @@
           }
           leg("present", "출근");
           leg("absent", "부재");
+          leg("ot", "특근미참석 (강조)");
           leg("off", "퇴근");
           leg("none", "미출근");
           leg("out", "명단 외(미등록)");
@@ -15261,22 +15400,26 @@
         var L = getStLayout();
         var stateMap = stBoardStateByName();
         var manager = isBoardManager();
+        var selYmd = /^\d{4}-\d{2}-\d{2}$/.test(String(board.date || "")) ? board.date : todayStr();
+        var selDow = new Date(parseInt(selYmd.slice(0, 4), 10), parseInt(selYmd.slice(5, 7), 10) - 1, parseInt(selYmd.slice(8, 10), 10)).getDay();
         stSyncUi();
-        var allNames = {}, present = 0, absent = 0, off = 0, none = 0, out = 0, total = 0;
+        if (el.stDateInput) { try { el.stDateInput.value = selYmd; } catch (eD1) { /* ignore */ } }
+        if (el.stDateHint) el.stDateHint.textContent = (selYmd === todayStr() ? "오늘" : "") + (selDow === 6 ? (selYmd === todayStr() ? " · " : "") + "토요일 · 특근일" : (selDow === 0 ? "일요일" : ""));
+        var allNames = {}, present = 0, absent = 0, otAbsent = 0, off = 0, none = 0, out = 0, total = 0;
         function countName(nm) {
           if (!nm) return;
           total++;
           var so = stateMap[nm];
           if (!so) out++;
           else if (so.state === "present") present++;
-          else if (so.state === "absent") absent++;
+          else if (so.state === "absent") { absent++; if (stIsOtAbsentState(so)) otAbsent++; }
           else if (so.state === "off") off++;
           else none++;
         }
         L.rh.concat(L.lh, L.indirect, L.floor2).forEach(function (it) { if (it && it.name) countName(it.name); });
         if (el.stStatusLine) {
-          var when = attDateLong(board.date || todayStr());
-          el.stStatusLine.textContent = when + " 출근 기준 · 🟢 출근 " + present + " · 🟡 부재 " + absent + " · ⚫ 퇴근 " + off + " · ⚪ 미출근 " + none + " · 미등록 " + out + " (총 " + total + "칸)";
+          var when = attDateLong(selYmd);
+          el.stStatusLine.textContent = when + (board.loading ? " (불러오는 중…)" : "") + " 출근 기준 · 🟢 출근 " + present + " · 🟡 부재 " + absent + (otAbsent ? " (특근미참석 " + otAbsent + ")" : "") + " · ⚫ 퇴근 " + off + " · ⚪ 미출근 " + none + " · 미등록 " + out + " (총 " + total + "칸)";
         }
 
         clear(el.stSheetHost);
@@ -15331,13 +15474,14 @@
         tr = document.createElement("tr");
         var deptSpan = Math.max(2, Math.floor(totalCols / 2));
         tr.appendChild(makeTd({ cls: "st-meta-dept", text: L.dept, colSpan: deptSpan }));
-        tr.appendChild(makeTd({ cls: "st-meta-date", text: L.base_date, colSpan: totalCols - deptSpan }));
+        tr.appendChild(makeTd({ cls: "st-meta-date", text: stDatePretty(selYmd) + (selDow === 6 ? " · 특근일" : ""), colSpan: totalCols - deptSpan }));
         table.appendChild(tr);
 
         /* v16.1: 세로 성명 — 글자마다 <span class="st-vchar">를 만들어 1자 폭 상자 안에 위→아래 한 줄로 쌓는다 */
         function fillStVertical(td, text) {
           var wrap = make("span", "st-vname");
           var s = String(text == null ? "" : text);
+          if (s.length >= 4 && td.classList.contains("st-name-cell")) wrap.classList.add("st-vlong");   /* v17.1: 4글자 이상 성명만 글자 살짝 축소(‘간접인원’ 라벨 제외) */
           for (var vi = 0; vi < s.length; vi++) wrap.appendChild(make("span", "st-vchar", s.charAt(vi)));
           td.appendChild(wrap);
         }
@@ -15355,6 +15499,7 @@
             var hasName = !!it.name;
             var so = hasName ? stateMap[it.name] : null;
             var stCls = !hasName ? "st-empty" : stStateClassFromState(so);
+            if (hasName && stIsOtAbsentState(so)) stCls += " st-ot-absent";
             var clickable = manager || hasName;
             var nc = makeTd({ cls: "st-name-v st-name-cell " + stCls, kind: lineKey, index: c, field: "name", name: it.name || "", clickable: clickable });
             if (hasName) {
@@ -15451,6 +15596,7 @@
               var iHas = !!(indIt && indIt.name);
               var iSo = iHas ? stateMap[indIt.name] : null;
               var iCls = br === 1 ? (!iHas ? "st-empty" : stStateClassFromState(iSo)) : "";
+              if (iHas && stIsOtAbsentState(iSo)) iCls += " st-ot-absent";
               var inc = makeTd({ cls: "st-ind-name st-name-cell " + iCls, kind: (manager || iHas) ? "indirect" : null, index: ic, field: "name", name: iHas ? indIt.name : "", clickable: manager || iHas });
               if (iHas) {
                 fillStVertical(inc, indIt.name);
@@ -15485,6 +15631,7 @@
               var fHas = !!(fit && fit.name);
               var fSo = fHas ? stateMap[fit.name] : null;
               var fCls = !fHas ? "st-empty" : stStateClassFromState(fSo);
+              if (fHas && stIsOtAbsentState(fSo)) fCls += " st-ot-absent";
               var fn = makeTd({ cls: "st-floor2-name st-name-cell " + fCls, kind: (manager || fHas) ? "floor2" : null, index: fc, field: "name", name: fHas ? fit.name : "", clickable: manager || fHas });
               if (fHas) {
                 fillStVertical(fn, fit.name);
@@ -15502,6 +15649,7 @@
         bottom.appendChild(fWrap);
 
         el.stSheetHost.appendChild(bottom);
+        renderStAbsentBar(stateMap);
       }
 
       function stOnCellClick(kind, index, field) {
@@ -15790,14 +15938,20 @@
           '<font><sz val="8"/><name val="맑은 고딕"/></font>',           /* 7 process */
           '<font><sz val="9"/><name val="맑은 고딕"/></font>',           /* 8 role */
           '<font><sz val="11"/><name val="맑은 고딕"/></font>',          /* 9 date */
-          '<font><sz val="13"/><name val="맑은 고딕"/></font>'           /* 10 name (regular) */
+          '<font><sz val="11"/><name val="맑은 고딕"/></font>',          /* 10 v17.1 name (regular · 13→11pt) */
+          '<font><b/><sz val="11"/><color rgb="FF111827"/><name val="맑은 고딕"/></font>',  /* 11 v17.2 특근미참석 강조 글자(검정 굵게 — 사람 이름 빨간 글씨 금지) */
+          '<font><sz val="9"/><color rgb="FF7C2D12"/><name val="맑은 고딕"/></font>'         /* 12 v17 안내 줄 */
         ];
         var fills = [
           '<fill><patternFill patternType="none"/></fill>',
           '<fill><patternFill patternType="gray125"/></fill>',
-          '<fill><patternFill patternType="solid"><fgColor rgb="FFE3E5E8"/><bgColor indexed="64"/></patternFill></fill>'
+          '<fill><patternFill patternType="solid"><fgColor rgb="FFE3E5E8"/><bgColor indexed="64"/></patternFill></fill>',  /* 2 shade */
+          '<fill><patternFill patternType="solid"><fgColor rgb="FFFEE2E2"/><bgColor indexed="64"/></patternFill></fill>',  /* 3 v17.1 특근미참석 강조(연빨강) */
+          '<fill><patternFill patternType="solid"><fgColor rgb="FFFEF08A"/><bgColor indexed="64"/></patternFill></fill>'   /* 4 v17 일반 부재 */
         ];
         var border = '<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>';
+        /* v17.2: 특근미참석 강조 테두리 — 사람 이름은 검정 글씨 · 강조는 연빨강 배경(#FEE2E2) + 빨강 테두리(#DC2626)로만 */
+        var borderRed = '<border><left style="medium"><color rgb="FFDC2626"/></left><right style="medium"><color rgb="FFDC2626"/></right><top style="medium"><color rgb="FFDC2626"/></top><bottom style="medium"><color rgb="FFDC2626"/></bottom><diagonal/></border>';
         var c = '<alignment horizontal="center" vertical="center"/>';
         /* v16.1: textRotation=255(세로 회전)는 앱마다 눕거나 거꾸로 보일 수 있어, 글자 사이 "\n" 줄바꿈 + wrapText로 위→아래 1열로 쌓는다 */
         var v = '<alignment horizontal="center" vertical="center" wrapText="1"/>';
@@ -15817,26 +15971,52 @@
           '<xf numFmtId="0" fontId="8" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">' + c + '</xf>',                   /* 11 role (shade) */
           '<xf numFmtId="0" fontId="10" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1">' + v + '</xf>',                                 /* 12 indirect/floor2 name vertical */
           '<xf numFmtId="0" fontId="0" fillId="2" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1">' + c + '</xf>',                                 /* 13 blank shaded */
-          '<xf numFmtId="0" fontId="4" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">' + c + '</xf>'                    /* 14 label shaded */
+          '<xf numFmtId="0" fontId="4" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">' + c + '</xf>',                   /* 14 label shaded */
+          '<xf numFmtId="0" fontId="11" fillId="3" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">' + v + '</xf>',                  /* 15 v17.2 특근미참석 강조 성명(검정 굵은 글씨 · 연빨강 배경 · 빨강 테두리) */
+          '<xf numFmtId="0" fontId="10" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">' + v + '</xf>',                  /* 16 v17 일반 부재 성명 */
+          '<xf numFmtId="0" fontId="12" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>'         /* 17 v17 안내 줄 */
         ];
         var out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
         out += '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
         out += '<fonts count="' + fonts.length + '">' + fonts.join("") + '</fonts>';
         out += '<fills count="' + fills.length + '">' + fills.join("") + '</fills>';
-        out += '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' + border + '</borders>';
+        out += '<borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border>' + border + borderRed + '</borders>';
         out += '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>';
         out += '<cellXfs count="' + xfs.length + '">' + xfs.join("") + '</cellXfs>';
         out += '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>';
+        /* v17.2: 조건부 서식(dxf) — 이름이 처음 특근미참석자와 달라지면 연한 파랑(#DBEAFE) 배경 + 검정 굵은 글씨(파란 글씨 대신) */
+        out += '<dxfs count="1"><dxf><font><b/><sz val="11"/><color rgb="FF111827"/></font><fill><patternFill patternType="solid"><fgColor rgb="FFDBEAFE"/><bgColor rgb="FFDBEAFE"/></patternFill></fill></dxf></dxfs>';
         out += '</styleSheet>';
         return out;
       }
-      function buildStLayoutXlsx(layout, stateMap) {
+      function buildStLayoutXlsx(layout, stateMap, selDate) {
         var L = sanitizeStLayout(layout);
         var cols = Math.max(L.rh.length, L.lh.length, 1);
         var totalCols = cols + 1;
         var lastColL = attColLetter(totalCols);
         var rows = [];
         var merges = [];
+        /* v17: 선택한 날짜(특근일) 기준 — 파일명·표 제목 날짜 + 특근미참석 강조 + 조건부 서식(dxf 0) */
+        var dateYmd = /^\d{4}-\d{2}-\d{2}$/.test(String(selDate || "")) ? String(selDate) : todayStr();
+        var dateDow = new Date(parseInt(dateYmd.slice(0, 4), 10), parseInt(dateYmd.slice(5, 7), 10) - 1, parseInt(dateYmd.slice(8, 10), 10)).getDay();
+        var dateLabel = stDatePretty(dateYmd) + (dateDow === 6 ? " · 특근일" : "");
+        var otAbsentSet = {}, absentSet = {};
+        if (stateMap) {
+          for (var nmK in stateMap) {
+            if (!Object.prototype.hasOwnProperty.call(stateMap, nmK)) continue;
+            var soK = stateMap[nmK];
+            if (!soK || soK.state !== "absent") continue;
+            if (stIsOtAbsentState(soK)) otAbsentSet[nmK] = true;
+            else absentSet[nmK] = true;
+          }
+        }
+        var otCellRefs = [];   /* 처음 특근미참석자 이름이 들어 있던 셀 → 조건부 서식 대상 */
+        function nameStyle(nm, baseStyle) {
+          if (!nm) return baseStyle;
+          if (otAbsentSet[nm]) return 15;
+          if (absentSet[nm]) return 16;
+          return baseStyle;
+        }
         function addRow(rn, ht, xml) {
           rows.push('<row r="' + rn + '" ht="' + ht + '" customHeight="1">' + xml + '</row>');
         }
@@ -15846,51 +16026,68 @@
           var s = String(text == null ? "" : text);
           return s ? s.split("").join("\n") : "";
         }
+        /* v17.1: 세로 성명 행 높이 — 기본 50pt(70→50, -29%), 4글자 성명이 있으면 잘리지 않게 그 행만 +24% */
+        function stNameRowHt(list, baseHt) {
+          for (var ni = 0; ni < list.length; ni++) {
+            if (list[ni] && String(list[ni].name || "").length >= 4) return Math.round(baseHt * 1.24);
+          }
+          return baseHt;
+        }
         /* 1행: 제목 */
-        addRow(r, 30, xxlCell("A" + r, 1, L.title));
+        addRow(r, 26, xxlCell("A" + r, 1, L.title));
         merges.push("A" + r + ":" + lastColL + r);
         r++;
         /* 2행: 부서(왼쪽) · 기준일(오른쪽) */
         var deptSpan = Math.max(2, Math.floor(totalCols / 2));
-        addRow(r, 17, xxlCell("A" + r, 2, L.dept) + xxlCell(attColLetter(deptSpan + 1) + r, 3, L.base_date));
+        addRow(r, 16, xxlCell("A" + r, 2, L.dept) + xxlCell(attColLetter(deptSpan + 1) + r, 3, dateLabel));
         merges.push("A" + r + ":" + attColLetter(deptSpan) + r);
         merges.push(attColLetter(deptSpan + 1) + r + ":" + lastColL + r);
         r++;
         /* RH 성명 · ST · 서브 2행 */
         xml = xxlCell("A" + r, 5, stXlStack("성명"));
-        for (c = 0; c < cols; c++) { it = L.rh[c]; xml += xxlCell(attColLetter(c + 2) + r, 6, it ? stXlStack(it.name) : ""); }
-        addRow(r, 70, xml); r++;
+        for (c = 0; c < cols; c++) {
+          it = L.rh[c];
+          var refRh = attColLetter(c + 2) + r;
+          xml += xxlCell(refRh, nameStyle(it && it.name, 6), it ? stXlStack(it.name) : "");
+          if (it && it.name && otAbsentSet[it.name]) otCellRefs.push({ ref: refRh, name: it.name });
+        }
+        addRow(r, stNameRowHt(L.rh, 50), xml); r++;
         xml = xxlCell("A" + r, 14, "ST");
         for (c = 0; c < cols; c++) { it = L.rh[c]; xml += xxlCell(attColLetter(c + 2) + r, 7, it ? (it.st || ("RH" + (c + 1))) : ""); }
-        addRow(r, 19, xml); r++;
+        addRow(r, 17, xml); r++;
         xml = xxlCell("A" + r, 13, "");
         for (c = 0; c < cols; c++) { it = L.rh[c]; xml += xxlCell(attColLetter(c + 2) + r, 8, it ? it.sub_role : ""); }
-        addRow(r, 17, xml); r++;
+        addRow(r, 15, xml); r++;
         xml = xxlCell("A" + r, 13, "");
         for (c = 0; c < cols; c++) { it = L.rh[c]; xml += xxlCell(attColLetter(c + 2) + r, 8, it ? it.sub_name : ""); }
-        addRow(r, 17, xml); r++;
+        addRow(r, 15, xml); r++;
         /* 공정명 행 (RH·LH 공통) */
         xml = xxlCell("A" + r, 10, "");
         for (c = 0; c < cols; c++) {
           var pr = (L.rh[c] && L.rh[c].process) || (L.lh[c] && L.lh[c].process) || "";
           xml += xxlCell(attColLetter(c + 2) + r, 9, pr);
         }
-        addRow(r, 35, xml); r++;
+        addRow(r, 30, xml); r++;
         /* LH 성명 · ST · 서브 2행 */
         xml = xxlCell("A" + r, 5, stXlStack("성명"));
-        for (c = 0; c < cols; c++) { it = L.lh[c]; xml += xxlCell(attColLetter(c + 2) + r, 6, it ? stXlStack(it.name) : ""); }
-        addRow(r, 70, xml); r++;
+        for (c = 0; c < cols; c++) {
+          it = L.lh[c];
+          var refLh = attColLetter(c + 2) + r;
+          xml += xxlCell(refLh, nameStyle(it && it.name, 6), it ? stXlStack(it.name) : "");
+          if (it && it.name && otAbsentSet[it.name]) otCellRefs.push({ ref: refLh, name: it.name });
+        }
+        addRow(r, stNameRowHt(L.lh, 50), xml); r++;
         xml = xxlCell("A" + r, 14, "ST");
         for (c = 0; c < cols; c++) { it = L.lh[c]; xml += xxlCell(attColLetter(c + 2) + r, 7, it ? (it.st || ("LH" + (c + 1))) : ""); }
-        addRow(r, 19, xml); r++;
+        addRow(r, 17, xml); r++;
         xml = xxlCell("A" + r, 13, "");
         for (c = 0; c < cols; c++) { it = L.lh[c]; xml += xxlCell(attColLetter(c + 2) + r, 8, it ? it.sub_role : ""); }
-        addRow(r, 17, xml); r++;
+        addRow(r, 15, xml); r++;
         xml = xxlCell("A" + r, 13, "");
         for (c = 0; c < cols; c++) { it = L.lh[c]; xml += xxlCell(attColLetter(c + 2) + r, 8, it ? it.sub_name : ""); }
-        addRow(r, 17, xml); r++;
+        addRow(r, 15, xml); r++;
         /* 빈 간격 행 */
-        addRow(r, 10, ""); r++;
+        addRow(r, 8, ""); r++;
         /* 아래 블록: 왼쪽 간접인원(5행) + 오른쪽 2층(5행) */
         var bottomStart = r;
         var indCols = Math.max(1, L.indirect.length);
@@ -15906,20 +16103,46 @@
             var colI = attColLetter(ic + 2);
             var itI = L.indirect[ic];
             if (br === 0) bx += xxlCell(colI + rn, 11, itI ? (itI.role || "") : "");
-            else if (br === 1) bx += xxlCell(colI + rn, 12, stXlStack(itI ? (itI.name || "") : ""));
+            else if (br === 1) {
+              var itIName = itI ? (itI.name || "") : "";
+              bx += xxlCell(colI + rn, nameStyle(itIName, 12), stXlStack(itIName));
+              if (itIName && otAbsentSet[itIName]) otCellRefs.push({ ref: colI + rn, name: itIName });
+            }
             else bx += xxlCell(colI + rn, br === 2 ? 13 : 10, "");
           }
           for (var fc = 0; fc < fCols; fc++) {
             var colF = attColLetter(fStart + fc);
             var itF = L.floor2[fc];
             if (br === 0) bx += xxlCell(colF + rn, 11, itF ? (itF.role || "2층") : "2층");
-            else if (br === 1) bx += xxlCell(colF + rn, 12, stXlStack(itF ? (itF.name || "") : ""));
+            else if (br === 1) {
+              var itFName = itF ? (itF.name || "") : "";
+              bx += xxlCell(colF + rn, nameStyle(itFName, 12), stXlStack(itFName));
+              if (itFName && otAbsentSet[itFName]) otCellRefs.push({ ref: colF + rn, name: itFName });
+            }
             else bx += xxlCell(colF + rn, br === 2 ? 13 : 10, "");
           }
-          addRow(rn, br === 0 ? 18 : (br === 1 ? 66 : 12), bx);
+          addRow(rn, br === 0 ? 16 : (br === 1 ? stNameRowHt(L.indirect.concat(L.floor2), 47) : 10), bx);
         }
         merges.push("A" + bottomStart + ":A" + (bottomStart + 4));
         var lastRow = bottomStart + 4;
+        /* v17: 안내 줄(색상 범례 · 조건부 서식 · 셀 잠금 없음) */
+        var noteRow = lastRow + 1;
+        addRow(noteRow, 15, xxlCell("A" + noteRow, 17, "※ 연빨강 셀(검정 굵은 글씨) = 특근미참석(처음 이름) · 이름을 다른 사람(파견 인원)으로 고치면 조건부 서식으로 연한 파랑(#DBEAFE) 자동 변경 · 셀 잠금 없음(수기 직접 입력 가능)"));
+        merges.push("A" + noteRow + ":" + lastColL + noteRow);
+        lastRow = noteRow;
+        /* v17: 조건부 서식 — 특근미참석자 이름 셀의 값이 처음 이름과 다르면(다른 이름 입력) 셀 배경 자동 변경 */
+        var cfXml = "";
+        for (var cf = 0; cf < otCellRefs.length; cf++) {
+          var cr = otCellRefs[cf];
+          var origName = String(cr.name || "");
+          var concat = "";
+          for (var ci = 0; ci < origName.length; ci++) {
+            if (ci) concat += "&CHAR(10)&";
+            concat += '"' + origName.charAt(ci).replace(/"/g, '""') + '"';
+          }
+          var cfFormula = "AND(" + cr.ref + '<>"",' + cr.ref + "<>(" + concat + "))";
+          cfXml += '<conditionalFormatting sqref="' + cr.ref + '"><cfRule type="expression" dxfId="0" priority="' + (cf + 1) + '"><formula>' + xmlEscape(cfFormula) + '</formula></cfRule></conditionalFormatting>';
+        }
 
         var colsXml = '<cols><col min="1" max="1" width="4.2" customWidth="1"/><col min="2" max="' + totalCols + '" width="6.2" customWidth="1"/></cols>';
         var mergeXml = '<mergeCells count="' + merges.length + '">';
@@ -15933,8 +16156,9 @@
           colsXml +
           '<sheetData>' + rows.join("") + '</sheetData>' +
           mergeXml +
-          '<printOptions horizontalCentered="1"/>' +
-          '<pageMargins left="0.25" right="0.25" top="0.3" bottom="0.3" header="0.15" footer="0.15"/>' +
+          cfXml +
+          '<printOptions horizontalCentered="1" verticalCentered="1"/>' +
+          '<pageMargins left="0.3" right="0.3" top="0.7" bottom="0.7" header="0.2" footer="0.2"/>' +
           '<pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="1"/>' +
           '</worksheet>';
 
@@ -15969,7 +16193,7 @@
           { name: "xl/styles.xml", data: utf8Bytes(stXlsxStylesXml()) },
           { name: "xl/worksheets/sheet1.xml", data: utf8Bytes(sheetXml) }
         ];
-        var dateDigits = String(L.base_date || "").replace(/[^0-9]/g, "") || "standard";
+        var dateDigits = dateYmd.replace(/[^0-9]/g, "") || "standard";
         return {
           bytes: attZipStore(files),
           filename: "S-T_직간접_인원현황_" + dateDigits + ".xlsx"
@@ -15978,7 +16202,7 @@
       function downloadStLayoutExcel() {
         if (!isMember()) return;
         try {
-          var res = buildStLayoutXlsx(getStLayout(), stBoardStateByName());
+          var res = buildStLayoutXlsx(getStLayout(), stBoardStateByName(), board.date || todayStr());
           var blob = new Blob([res.bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
           var url = URL.createObjectURL(blob);
           var a = document.createElement("a");
@@ -17615,6 +17839,10 @@
         /* 🏭 v16: S/T 직간접 배치표 */
         if (el.stBackBtn) el.stBackBtn.addEventListener("click", function () { enterBoardView(); });
         if (el.stExcelBtn) el.stExcelBtn.addEventListener("click", downloadStLayoutExcel);
+        if (el.stDateInput) el.stDateInput.addEventListener("change", function () { stSetDate(String(el.stDateInput.value || "")); });
+        if (el.stDatePrev) el.stDatePrev.addEventListener("click", function () { stSetDate(boardAddDays(board.date || todayStr(), -1)); });
+        if (el.stDateNext) el.stDateNext.addEventListener("click", function () { stSetDate(boardAddDays(board.date || todayStr(), 1)); });
+        if (el.stDateToday) el.stDateToday.addEventListener("click", function () { stSetDate(todayStr()); });
         if (el.stPrintBtn) el.stPrintBtn.addEventListener("click", stPrintLayout);
         if (el.stEditBtn) el.stEditBtn.addEventListener("click", function () { stSetEditing(!stView.editing); });
         if (el.stEditDoneBtn) el.stEditDoneBtn.addEventListener("click", function () { stSetEditing(false); });
@@ -17780,6 +18008,7 @@
           "stView", "stBackBtn", "stStatusLine", "stLegend", "stExcelBtn", "stPrintBtn", "stEditBtn", "stEditBar", "stDragBtn",
           "stAddRhBtn", "stAddLhBtn", "stAddIndBtn", "stUndoBtn", "stResetBtn", "stEditDoneBtn", "stEditHint", "stMsg",
           "stSheetWrap", "stPrintArea", "stSheetHost",
+          "stDateInput", "stDatePrev", "stDateNext", "stDateToday", "stDateHint", "stAbsentBar",
           "stMemberModal", "stMemberTitle", "stMemberClose", "stMemberWho", "stMemberStation", "stMemberStatus", "stMemberInfo", "stMemberNote", "stMemberEditBtn", "stMemberCloseBtn",
           "stEditModal", "stEditTitle", "stEditClose", "stEditWho", "stEditNameWrap", "stEditName", "stEditStWrap", "stEditSt",
           "stEditProcessWrap", "stEditProcess", "stEditRoleWrap", "stEditRole", "stEditSubRoleWrap", "stEditSubRole",
@@ -18755,6 +18984,9 @@
             openStEditModal: openStEditModal,
             buildStLayoutXlsx: buildStLayoutXlsx,
             stBoardStateByName: stBoardStateByName,
+            stSetDate: stSetDate,
+            stDatePretty: stDatePretty,
+            stIsOtAbsentState: stIsOtAbsentState,
             appendLinkedText: appendLinkedText,
             trimAutoLinkUrl: trimAutoLinkUrl,
             openLightbox: openLightbox,
