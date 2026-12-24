@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 기아공지 v16 (2026-12-24) -->
+<!-- 기아공지 v16.1 (2026-12-24) -->
 <html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -4040,9 +4040,12 @@
     .st-meta-dept { border: 0 !important; text-align: left !important; font-size: 13px; font-weight: 800; padding: 0 0 3px 2px !important; }
     .st-meta-date { border: 0 !important; text-align: right !important; font-size: 13px; font-weight: 700; padding: 0 4px 3px 0 !important; }
     .st-label { font-size: 12px; font-weight: 800; }
-    .st-label-v { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 3px; line-height: 1; }
-    .st-name-v { writing-mode: vertical-rl; text-orientation: upright; font-size: 15px; font-weight: 500; line-height: 1; letter-spacing: 4px; height: 70px; }
-    .st-empty-cell { height: 70px; }
+    /* v16.1: 세로 성명 — writing-mode 대신 글자별 span을 1자 폭 상자에 위→아래로 쌓는다 (삼성 브라우저에서 3글자가 오른쪽→왼쪽 2열로 꺾이던 버그 수정) */
+    .st-vname { display: inline-block; width: 1.05em; text-align: center; line-height: 1.05; vertical-align: middle; }
+    .st-vchar { display: inline-block; width: 1em; line-height: 1.05; }
+    .st-label-v { font-size: 12px; font-weight: 800; line-height: 1.05; }
+    .st-name-v { font-size: 15px; font-weight: 500; line-height: 1.05; height: 78px; }
+    .st-empty-cell { height: 78px; }
     .st-st { font-size: 11px; font-weight: 700; letter-spacing: -0.02em; height: 19px; white-space: nowrap; padding: 0 !important; }
     .st-sub { font-size: 9.5px; font-weight: 500; height: 17px; white-space: nowrap; overflow: hidden; letter-spacing: -0.02em; padding: 0 !important; }
     .st-process { font-size: 8.5px; font-weight: 500; line-height: 1.15; height: 32px; padding: 1px 0 !important; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; overflow: hidden; }
@@ -4066,10 +4069,10 @@
     .st-indirect-wrap { grid-column: 1 / span 13; min-width: 0; }
     .st-floor2-wrap { grid-column: 18 / span 1; min-width: 0; }
     .st-indirect .st-ind-role { font-size: 9.5px; font-weight: 600; height: 17px; white-space: nowrap; padding: 0 !important; }
-    .st-indirect .st-ind-name { font-size: 14px; font-weight: 500; writing-mode: vertical-rl; text-orientation: upright; height: 58px; letter-spacing: 4px; line-height: 1; }
+    .st-indirect .st-ind-name { font-size: 14px; font-weight: 500; height: 66px; line-height: 1.05; }
     .st-indirect .st-blank { height: 16px; }
     .st-floor2 .st-floor2-head { font-size: 10px; font-weight: 600; height: 17px; }
-    .st-floor2 .st-floor2-name { font-size: 14px; font-weight: 500; writing-mode: vertical-rl; text-orientation: upright; height: 58px; letter-spacing: 4px; line-height: 1; }
+    .st-floor2 .st-floor2-name { font-size: 14px; font-weight: 500; height: 66px; line-height: 1.05; }
     .st-floor2 .st-blank { height: 16px; }
     .st-cell.is-drag-over { outline: 3px solid #F59E0B; outline-offset: -3px; }
     .st-cell.is-drag-src { opacity: 0.3; }
@@ -4091,13 +4094,13 @@
       .st-print-area { --st-label-w: 34px; }
       .st-title { font-size: 26pt !important; letter-spacing: 2px; padding: 0 0 3px !important; }
       .st-meta-dept, .st-meta-date { font-size: 13pt !important; padding: 0 0 2px !important; }
-      .st-name-v, .st-empty-cell { height: 98px !important; font-size: 17pt !important; letter-spacing: 5px; }
+      .st-name-v, .st-empty-cell { height: 104px !important; font-size: 17pt !important; }
       .st-st { font-size: 11.5pt !important; height: 26px !important; }
       .st-sub { font-size: 10.5pt !important; height: 23px !important; }
       .st-process { font-size: 9pt !important; height: 46px !important; }
       .st-label { font-size: 13pt !important; }
       .st-indirect .st-ind-role, .st-floor2 .st-floor2-head { font-size: 9.5pt !important; height: 24px !important; }
-      .st-indirect .st-ind-name, .st-floor2 .st-floor2-name { height: 76px !important; font-size: 15pt !important; letter-spacing: 4px; }
+      .st-indirect .st-ind-name, .st-floor2 .st-floor2-name { height: 96px !important; font-size: 15pt !important; }
       .st-indirect .st-blank, .st-floor2 .st-blank { height: 16px !important; }
       .st-gap td { height: 18px !important; }
     }
@@ -15331,9 +15334,18 @@
         tr.appendChild(makeTd({ cls: "st-meta-date", text: L.base_date, colSpan: totalCols - deptSpan }));
         table.appendChild(tr);
 
+        /* v16.1: 세로 성명 — 글자마다 <span class="st-vchar">를 만들어 1자 폭 상자 안에 위→아래 한 줄로 쌓는다 */
+        function fillStVertical(td, text) {
+          var wrap = make("span", "st-vname");
+          var s = String(text == null ? "" : text);
+          for (var vi = 0; vi < s.length; vi++) wrap.appendChild(make("span", "st-vchar", s.charAt(vi)));
+          td.appendChild(wrap);
+        }
         function appendNameCells(lineKey, list) {
           var trN = document.createElement("tr");
-          trN.appendChild(makeTd({ cls: "st-label st-label-v", text: "성명" }));
+          var trLbl = makeTd({ cls: "st-label st-label-v" });
+          fillStVertical(trLbl, "성명");
+          trN.appendChild(trLbl);
           for (var c = 0; c < cols; c++) {
             var it = list[c];
             if (!it) {
@@ -15346,7 +15358,7 @@
             var clickable = manager || hasName;
             var nc = makeTd({ cls: "st-name-v st-name-cell " + stCls, kind: lineKey, index: c, field: "name", name: it.name || "", clickable: clickable });
             if (hasName) {
-              nc.appendChild(document.createTextNode(it.name));
+              fillStVertical(nc, it.name);
               nc.appendChild(make("span", "st-state-dot"));
               if (it.note) {
                 var nk = make("span", "st-note-mark", "📝");
@@ -15430,7 +15442,7 @@
         indWrap.style.gridColumn = "1 / span " + Math.min(indCols + 1, totalCols);
         for (var br = 0; br < 5; br++) {
           var btr = document.createElement("tr");
-          if (br === 0) btr.appendChild(makeTd({ cls: "st-label st-label-v", text: "간접인원", rowSpan: 5 }));
+          if (br === 0) { var indLbl = makeTd({ cls: "st-label st-label-v", rowSpan: 5 }); fillStVertical(indLbl, "간접인원"); btr.appendChild(indLbl); }
           for (var ic = 0; ic < indCols; ic++) {
             var indIt = L.indirect[ic];
             if (br === 0) {
@@ -15441,7 +15453,7 @@
               var iCls = br === 1 ? (!iHas ? "st-empty" : stStateClassFromState(iSo)) : "";
               var inc = makeTd({ cls: "st-ind-name st-name-cell " + iCls, kind: (manager || iHas) ? "indirect" : null, index: ic, field: "name", name: iHas ? indIt.name : "", clickable: manager || iHas });
               if (iHas) {
-                inc.appendChild(document.createTextNode(indIt.name));
+                fillStVertical(inc, indIt.name);
                 inc.appendChild(make("span", "st-state-dot"));
                 if (indIt.note) { var ink = make("span", "st-note-mark", "📝"); ink.title = indIt.note; inc.appendChild(ink); }
                 inc.setAttribute("aria-label", indIt.name + " · " + (indIt.role || "간접") + " · " + stStateLabelOf(iSo));
@@ -15475,7 +15487,7 @@
               var fCls = !fHas ? "st-empty" : stStateClassFromState(fSo);
               var fn = makeTd({ cls: "st-floor2-name st-name-cell " + fCls, kind: (manager || fHas) ? "floor2" : null, index: fc, field: "name", name: fHas ? fit.name : "", clickable: manager || fHas });
               if (fHas) {
-                fn.appendChild(document.createTextNode(fit.name));
+                fillStVertical(fn, fit.name);
                 fn.appendChild(make("span", "st-state-dot"));
                 fn.setAttribute("aria-label", fit.name + " · 2층 · " + stStateLabelOf(fSo));
               }
@@ -15787,7 +15799,8 @@
         ];
         var border = '<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>';
         var c = '<alignment horizontal="center" vertical="center"/>';
-        var v = '<alignment horizontal="center" vertical="center" textRotation="255"/>';
+        /* v16.1: textRotation=255(세로 회전)는 앱마다 눕거나 거꾸로 보일 수 있어, 글자 사이 "\n" 줄바꿈 + wrapText로 위→아래 1열로 쌓는다 */
+        var v = '<alignment horizontal="center" vertical="center" wrapText="1"/>';
         var w = '<alignment horizontal="center" vertical="center" wrapText="1"/>';
         var xfs = [
           '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>',                                                                                              /* 0 */
@@ -15828,6 +15841,11 @@
           rows.push('<row r="' + rn + '" ht="' + ht + '" customHeight="1">' + xml + '</row>');
         }
         var r = 1, c, it, xml;
+        /* v16.1: 세로 성명을 글자별 줄바꿈("임\n소\n정")으로 쌓아 엑셀·한셀·구글 시트에서 모두 위→아래 1열로 보이게 */
+        function stXlStack(text) {
+          var s = String(text == null ? "" : text);
+          return s ? s.split("").join("\n") : "";
+        }
         /* 1행: 제목 */
         addRow(r, 30, xxlCell("A" + r, 1, L.title));
         merges.push("A" + r + ":" + lastColL + r);
@@ -15839,8 +15857,8 @@
         merges.push(attColLetter(deptSpan + 1) + r + ":" + lastColL + r);
         r++;
         /* RH 성명 · ST · 서브 2행 */
-        xml = xxlCell("A" + r, 4, "성명");
-        for (c = 0; c < cols; c++) { it = L.rh[c]; xml += xxlCell(attColLetter(c + 2) + r, 6, it ? it.name : ""); }
+        xml = xxlCell("A" + r, 5, stXlStack("성명"));
+        for (c = 0; c < cols; c++) { it = L.rh[c]; xml += xxlCell(attColLetter(c + 2) + r, 6, it ? stXlStack(it.name) : ""); }
         addRow(r, 70, xml); r++;
         xml = xxlCell("A" + r, 14, "ST");
         for (c = 0; c < cols; c++) { it = L.rh[c]; xml += xxlCell(attColLetter(c + 2) + r, 7, it ? (it.st || ("RH" + (c + 1))) : ""); }
@@ -15859,8 +15877,8 @@
         }
         addRow(r, 35, xml); r++;
         /* LH 성명 · ST · 서브 2행 */
-        xml = xxlCell("A" + r, 4, "성명");
-        for (c = 0; c < cols; c++) { it = L.lh[c]; xml += xxlCell(attColLetter(c + 2) + r, 6, it ? it.name : ""); }
+        xml = xxlCell("A" + r, 5, stXlStack("성명"));
+        for (c = 0; c < cols; c++) { it = L.lh[c]; xml += xxlCell(attColLetter(c + 2) + r, 6, it ? stXlStack(it.name) : ""); }
         addRow(r, 70, xml); r++;
         xml = xxlCell("A" + r, 14, "ST");
         for (c = 0; c < cols; c++) { it = L.lh[c]; xml += xxlCell(attColLetter(c + 2) + r, 7, it ? (it.st || ("LH" + (c + 1))) : ""); }
@@ -15882,23 +15900,23 @@
         for (var br = 0; br < 5; br++) {
           var rn = bottomStart + br;
           var bx = "";
-          if (br === 0) bx += xxlCell("A" + rn, 5, "간접인원");
+          if (br === 0) bx += xxlCell("A" + rn, 5, stXlStack("간접인원"));
           else bx += xxlCell("A" + rn, 10, "");
           for (var ic = 0; ic < indCols; ic++) {
             var colI = attColLetter(ic + 2);
             var itI = L.indirect[ic];
             if (br === 0) bx += xxlCell(colI + rn, 11, itI ? (itI.role || "") : "");
-            else if (br === 1) bx += xxlCell(colI + rn, 12, itI ? (itI.name || "") : "");
+            else if (br === 1) bx += xxlCell(colI + rn, 12, stXlStack(itI ? (itI.name || "") : ""));
             else bx += xxlCell(colI + rn, br === 2 ? 13 : 10, "");
           }
           for (var fc = 0; fc < fCols; fc++) {
             var colF = attColLetter(fStart + fc);
             var itF = L.floor2[fc];
             if (br === 0) bx += xxlCell(colF + rn, 11, itF ? (itF.role || "2층") : "2층");
-            else if (br === 1) bx += xxlCell(colF + rn, 12, itF ? (itF.name || "") : "");
+            else if (br === 1) bx += xxlCell(colF + rn, 12, stXlStack(itF ? (itF.name || "") : ""));
             else bx += xxlCell(colF + rn, br === 2 ? 13 : 10, "");
           }
-          addRow(rn, br === 0 ? 18 : (br === 1 ? 57 : 12), bx);
+          addRow(rn, br === 0 ? 18 : (br === 1 ? 66 : 12), bx);
         }
         merges.push("A" + bottomStart + ":A" + (bottomStart + 4));
         var lastRow = bottomStart + 4;
